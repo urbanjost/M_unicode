@@ -11,7 +11,7 @@ public :: html_entities_fixed
 ! entities.
 !
 ! As of this writing HTML entities are a fixed set not intended to
-! be expanded anymore
+! be expanded anymore so this is appropriate
 !
 type html_entities_fixed
    character(len=31)   :: name

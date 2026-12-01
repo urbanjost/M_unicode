@@ -13,7 +13,7 @@ contains
 !==================================================================================================================================!
 $BLOCK COMMENT -file random_string.3m_unicode.man
 NAME
-   random_string(3f) - [M_random] create random string composed of
+   random_string(3f) - [M_unicode] create random string composed of
                        provided characters of specified length
    (LICENSE:MIT)
 

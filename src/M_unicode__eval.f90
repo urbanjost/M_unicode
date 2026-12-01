@@ -1207,7 +1207,7 @@ contains
 !>
 !!### NAME
 !!
-!!    differentiate_compiled(3f) — [M_unicode:EVAL ]symbolically
+!!    differentiate_compiled(3f) — [M_unicode:EVAL]symbolically
 !!    differentiate a compiled expression
 !!    (LICENSE:PD)
 !!

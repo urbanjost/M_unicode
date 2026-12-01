@@ -32,7 +32,7 @@ $ENDBLOCK
 $!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 $BLOCK COMMENT --file M_unicode__regex.3m_unicode.man
 NAME
-  M_unicode__regex(3f) - [M_unicode:REGULAR EXPRESSIONS] Overview
+  M_unicode__regex(3f) - [M_unicode:REGEX] Overview
   of UTF-8 codepoint Regular Expression engine
   (LICENSE:MIT)
 
