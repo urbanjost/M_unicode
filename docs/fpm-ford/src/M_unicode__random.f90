@@ -13,7 +13,7 @@ contains
 !==================================================================================================================================!
 !>
 !!### NAME
-!!    random_string(3f) - [M_random] create random string composed of
+!!    random_string(3f) - [M_unicode] create random string composed of
 !!                        provided characters of specified length
 !!    (LICENSE:MIT)
 !!

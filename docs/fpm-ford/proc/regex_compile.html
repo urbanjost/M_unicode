@@ -189,7 +189,7 @@
  (accented Latin, CJK, emoji, symbols) are indexed and matched as single
  characters without splitting byte sequences.</p>
 <p>For convenience the procedures are generic and two other types are allowed
- &ndash; TYPE(UNICODE_TYPE) variables and CHARACTER variables may be used whee
+ &ndash; TYPE(UNICODE_TYPE) variables and CHARACTER variables may be used where
  CODEPOINTS(integer arrays composed of valid Unicode codepoint values).
  ae used.</p>
 <p>For the CHARACTER mode the same entities are all CHARACTER variables.</p>
@@ -207,12 +207,40 @@
              re%valid = .false. without aborting.</p>
 <h3 id="example">EXAMPLE</h3>
 <p>Sample program</p>
-<div class="codehilite"><pre><span></span><code><span class="n">program</span><span class="w"> </span><span class="n">demo_regex_compile</span>
-<span class="k">end</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_regex_compile</span>
+<div class="codehilite"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">demo_regex_compile</span>
+<span class="nx">use</span><span class="w"> </span><span class="nx">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="p">:</span><span class="w"> </span><span class="nx">int32</span>
+<span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode__regex</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">regex_t</span><span class="p">,</span><span class="w"> </span><span class="nx">match_t</span>
+<span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode__regex</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">regex_compile</span><span class="p">,</span><span class="w"> </span><span class="nx">regex_search</span><span class="p">,</span><span class="w"> </span><span class="nx">regex_replace</span>
+<span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode__convert</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">utoc</span><span class="p">,</span><span class="w"> </span><span class="nx">ctou</span>
+<span class="nx">implicit</span><span class="w"> </span><span class="nx">none</span>
+<span class="k">type</span><span class="p">(</span><span class="nx">regex_t</span><span class="p">)</span><span class="w">                </span><span class="o">::</span><span class="w"> </span><span class="nx">re</span>
+<span class="k">type</span><span class="p">(</span><span class="nx">match_t</span><span class="p">)</span><span class="w">                </span><span class="o">::</span><span class="w"> </span><span class="nx">m</span>
+<span class="nx">integer</span><span class="p">(</span><span class="nx">int32</span><span class="p">),</span><span class="w"> </span><span class="nx">allocatable</span><span class="w">  </span><span class="o">::</span><span class="w"> </span><span class="nx">txt</span><span class="p">(:),</span><span class="w"> </span><span class="nx">out</span><span class="p">(:)</span>
+<span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=:),</span><span class="nx">allocatable</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">pat</span>
+<span class="nx">integer</span><span class="w">                      </span><span class="o">::</span><span class="w"> </span><span class="nx">i</span>
+<span class="w">   </span><span class="nx">pat</span><span class="p">=</span><span class="sc">'🛸'</span>
+<span class="w">   </span><span class="nx">re</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">regex_compile</span><span class="p">(</span><span class="nx">utoc</span><span class="p">(</span><span class="nx">pat</span><span class="p">))</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(.</span><span class="k">not</span><span class="p">.</span><span class="w"> </span><span class="nx">re</span><span class="o">%</span><span class="nx">valid</span><span class="p">)</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="nx">stop</span><span class="w"> </span><span class="err">'</span><span class="nx">Invalid</span><span class="w"> </span><span class="nx">pattern</span><span class="err">'</span>
+<span class="w">   </span><span class="nx">txt</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">utoc</span><span class="p">(</span><span class="err">'</span><span class="nx">here</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="err">🛸</span><span class="p">,</span><span class="w"> </span><span class="nx">there</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="err">🛸</span><span class="p">,</span><span class="w"> </span><span class="nx">everywhere</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="err">🛸</span><span class="w"> </span><span class="err">🛸'</span><span class="p">)</span>
+<span class="w">   </span><span class="nx">m</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">regex_search</span><span class="p">(</span><span class="nx">re</span><span class="p">,</span><span class="w"> </span><span class="nx">txt</span><span class="p">)</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="o">%</span><span class="nx">matched</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">      </span><span class="nx">print</span><span class="w"> </span><span class="err">'</span><span class="p">(</span><span class="nx">A</span><span class="p">)</span><span class="err">'</span><span class="p">,</span><span class="w"> </span><span class="nx">ctou</span><span class="p">(</span><span class="nx">txt</span><span class="p">)</span>
+<span class="w">      </span><span class="nx">do</span><span class="w"> </span><span class="nx">i</span><span class="p">=</span><span class="mi">0</span><span class="p">,</span><span class="nx">size</span><span class="p">(</span><span class="nx">m</span><span class="o">%</span><span class="nx">start_pos</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
+<span class="w">         </span><span class="k">if</span><span class="p">(</span><span class="nx">m</span><span class="o">%</span><span class="nx">end_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">).</span><span class="nx">lt</span><span class="p">.</span><span class="nx">m</span><span class="o">%</span><span class="nx">start_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">))</span><span class="nx">exit</span>
+<span class="w">         </span><span class="nx">print</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="o">%</span><span class="nx">start_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="nx">m</span><span class="o">%</span><span class="nx">end_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">)</span>
+<span class="w">         </span><span class="nx">print</span><span class="w"> </span><span class="err">'</span><span class="p">(</span><span class="nx">A</span><span class="p">)</span><span class="err">'</span><span class="p">,</span><span class="w"> </span><span class="nx">ctou</span><span class="p">(</span><span class="nx">txt</span><span class="p">(</span><span class="nx">m</span><span class="o">%</span><span class="nx">start_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">):</span><span class="nx">m</span><span class="o">%</span><span class="nx">end_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">)))</span>
+<span class="w">      </span><span class="nx">enddo</span>
+<span class="w">   </span><span class="nx">endif</span>
+<span class="w">   </span><span class="nx">out</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">regex_replace</span><span class="p">(</span><span class="nx">re</span><span class="p">,</span><span class="w"> </span><span class="nx">txt</span><span class="p">,</span><span class="w"> </span><span class="nx">utoc</span><span class="p">(</span><span class="err">'</span><span class="nx">ship</span><span class="err">'</span><span class="p">))</span>
+<span class="w">   </span><span class="nx">print</span><span class="w"> </span><span class="err">'</span><span class="p">(</span><span class="nx">A</span><span class="p">)</span><span class="err">'</span><span class="p">,</span><span class="w"> </span><span class="nx">ctou</span><span class="p">(</span><span class="nx">out</span><span class="p">)</span>
+<span class="nx">end</span><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_regex_compile</span>
 </code></pre></div>
 
 <p>Expected Output</p>
-<div class="codehilite"><pre><span></span><code> &gt;
+<div class="codehilite"><pre><span></span><code> &gt; here a 🛸, there a 🛸, everywhere a 🛸 🛸
+ &gt; 8 8
+ &gt; 🛸
+ &gt; here a ship, there a ship, everywhere a ship ship
 </code></pre></div>
 
 <h3 id="see-also">SEE ALSO</h3>
@@ -232,7 +260,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-pattern~6"></span>
+              <span class="anchor" id="variable-pattern"></span>
               integer(kind=int32),
             </td>
 <td>intent(in)</td>
@@ -250,7 +278,7 @@
 
       <h3>Return Value
         <small>
-          <span class="anchor" id="variable-re~22"></span>
+          <span class="anchor" id="variable-re~3"></span>
           type(<a href='../type/regex_t.html'>regex_t</a>)
         </small>
       </h3>
@@ -323,7 +351,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-01 13:28 +0000             </p>
+ on 2026-12-01 13:43 +0000             </p>
           </div>
         </div>
         <br>
