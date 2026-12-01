@@ -12,11 +12,11 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   ctou(3f) - [M_unicode:CONVERSION] convert codepoints to UTF-8 CHARACTER string
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    pure function ctou(codepoints) result(utf8)
@@ -24,16 +24,16 @@ contains
 !!     integer,allocatable,intent(in) :: codepoints(:)
 !!     character(len=*),intent(out)   :: utf8
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + CODEPOINTS is of default INTEGER kind
 !!   + UTF8 is a CHARACTER variable
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !!   ctou(3f) takes an integer array of Unicode codepoint
 !!   values and generates a scalar CHARACTER variable
 !!   containing bytes representing UTF-8-encoded data.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
 !!    + CODEPOINTS :  An INTEGER array of Unicode codepoint values
 !!                    representing the glyphs to be encoded as UTF-8 data
@@ -42,7 +42,7 @@ contains
 !!              containing a stream of bytes containing data encoded as
 !!              UTF-8 text.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -78,17 +78,17 @@ contains
 !!     > length in glyphs   18
 !!     > length in bytes    20
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), repeat(3), trim(3),
 !!     ctou(3), utf8_to_codepoints(3), codepoints_to_utf8(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!   + John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !       utoc(str) result(cp)
 !
@@ -146,11 +146,11 @@ end function utoc
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   utoc(3f) - [M_unicode:CONVERSION] convert UTF-8 CHARACTER string to Unicode codepoints
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    pure function utoc(utf8) result(codepoints)
@@ -158,16 +158,16 @@ end function utoc
 !!     character(len=*),intent(in) :: utf8
 !!     integer,allocatable         :: codepoints(:)
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + UTF8 is a CHARACTER variable
 !!   + CODEPOINTS is of default INTEGER kind
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !!   utoc(3f) takes a scalar CHARACTER variable containing a stream of
 !!   bytes representing UTF-8-encoded data and generates an integer array
 !!   of Unicode codepoint values.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
 !!    + UTF8 :  Scalar CHARACTER variable containing a stream of bytes
 !!              containing data encoded as UTF-8 text.
@@ -175,7 +175,7 @@ end function utoc
 !!    + CODEPOINTS :  An INTEGER array of Unicode codepoint values
 !!                    representing the glyphs to be encoded as UTF-8 data
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -209,17 +209,17 @@ end function utoc
 !!     > length in bytes   20
 !!     > PASSED
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), repeat(3), trim(3),
 !!     utoc(3), utf8_to_codepoints(3), codepoints_to_utf8(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!   + John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !-----------------------------------------------------------------------------------------------------------------------------------
 !       ctou(cp) result(str)

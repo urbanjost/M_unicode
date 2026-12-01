@@ -2,12 +2,12 @@
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    M_unicode__eval(3f) - [M_unicode:QUERY] evaluate strings represented
 !!    as Unicode codepoints
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    Public Types
@@ -21,7 +21,7 @@
 !!              & differentiate_compiled
 !!     public :: utoc, ctou
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! M_unicode__eval is a standard-conforming Fortran 2008 module for
 !! compiling, evaluating, and symbolically differentiating mathematical
@@ -117,7 +117,7 @@
 !!       15      Incompatible array shapes during broadcasting or dot()
 !!       16      Unsupported construct for symbolic differentiation
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program
@@ -191,7 +191,7 @@
 !!   >
 !!   >
 !!
-!!##PASSING ARRAYS
+!!### PASSING ARRAYS
 !!
 !! Part 2: Passing Arrays To and From the Module in a Larger Code
 !!
@@ -305,17 +305,17 @@
 !! pointer :: val(:)) to var_value so large host arrays can be passed into
 !! eval_compiled without copying memory on every call?
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!    compile_expr_cp(3), eval_compiled(3), differentiate_compiled(3),
 !!    utoc(3), ctou(3), M_unicode(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##CONTRIBUTORS
+!!### CONTRIBUTORS
 !!    Developed with coding and debugging assistance from Gemini (Google).
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 module M_unicode__eval
    use, intrinsic :: iso_fortran_env, only: int32, real64
@@ -463,12 +463,12 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    compile_expr_cp(3f) - [M_unicode:EVAL] compile a Unicode codepoint
 !!    expression into stack-based bytecode
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    subroutine compile_expr_cp(expr_cp, prog, ierr, var_names, ufuncs)
@@ -479,7 +479,7 @@ contains
 !!     type(cp_string), intent(in), optional :: var_names(:)
 !!     type(user_func), intent(in), optional :: ufuncs(:)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! compile_expr_cp parses the mathematical expression stored in expr_cp
 !! (a 1D array of 32-bit Unicode codepoints) and emits a flat array of
@@ -491,17 +491,17 @@ contains
 !! + ufuncs registers custom Fortran callback functions (user_func structs
 !!   containing name%cp, nargs, and procedure pointer fn).
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     expr_cp       The expression to be compiled
 !!     var_names(:)  variable names
 !!     ufuncs        user-defined functions
 !!
-!!##RETURNS
+!!### RETURNS
 !!    prog  the compiled expression
 !!
 !!    ierr  Set to 0 on success, or a non-zero error code (1–11) on failure.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program
@@ -514,17 +514,17 @@ contains
 !!   >
 !!   >
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!    compile_expr_cp(3), eval_compiled(3), differentiate_compiled(3),
 !!    utoc(3), ctou(3), M_unicode(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##CONTRIBUTORS
+!!### CONTRIBUTORS
 !!    Developed with coding and debugging assistance from Gemini (Google).
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
    subroutine compile_expr_cp(expr_cp, prog, ierr, var_names, ufuncs)
       integer(int32), intent(in) :: expr_cp(:)
@@ -915,14 +915,14 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!
-!!##NAME
+!!### NAME
 !!    eval_compiled(3f) - [M_unicode:EVAL] execute a compiled bytecode
 !!    expression with scalar or array variables
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     subroutine eval_compiled(prog, result, ierr, vars)
@@ -932,7 +932,7 @@ contains
 !!      integer, intent(out) :: ierr
 !!      type(var_value), intent(in), optional :: vars(:)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! eval_compiled executes the instruction stream in prog without
 !! recursion. Each element vars(i)%val(:) supplies the runtime value for
@@ -942,15 +942,15 @@ contains
 !!  + Arrays of length N broadcast automatically against scalars, producing
 !!    an output array result of length N.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
-!!##RETURN VALUE
+!!### RETURN VALUE
 !!
 !! Allocates result with the computed scalar (length 1) or array (length
 !! N) and sets ierr = 0. On runtime errors (such as division by zero or
 !! out-of-bounds indexing), ierr is set to 3, 10, or 12–15.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program
@@ -963,17 +963,17 @@ contains
 !!   >
 !!   >
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!    compile_expr_cp(3), eval_compiled(3), differentiate_compiled(3),
 !!    utoc(3), ctou(3), M_unicode(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##CONTRIBUTORS
+!!### CONTRIBUTORS
 !!    Developed with coding and debugging assistance from Gemini (Google).
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
    subroutine eval_compiled(prog, result, ierr, vars)
       type(compiled_expr), intent(in) :: prog
@@ -1205,13 +1205,13 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!
 !!    differentiate_compiled(3f) — [M_unicode:EVAL ]symbolically
 !!    differentiate a compiled expression
 !!    (LICENSE:PD)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    subroutine differentiate_compiled(prog, var_idx, dprog, ierr)
@@ -1221,7 +1221,7 @@ contains
 !!     type(compiled_expr), intent(out) :: dprog
 !!     integer, intent(out)             :: ierr
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! differentiate_compiled(3) reconstructs an abstract syntax tree (AST) from
 !! prog, computes its exact analytical partial derivative with respect to
@@ -1233,15 +1233,15 @@ contains
 !! trigonometric/hyperbolic/exponential/logarithmic functions, sum(),
 !! and piecewise if().
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
-!!##RETURN VALUE
+!!### RETURN VALUE
 !!
 !! Populates dprog and sets ierr = 0. Sets ierr = 16 if prog contains
 !! non-differentiable operators (such as floor or custom user_func
 !! callbacks).
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program
@@ -1253,13 +1253,13 @@ contains
 !!   >
 !!   >
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!     NAME1(3f), NAME2(3f)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
     subroutine differentiate_compiled(prog, var_idx, dprog, ierr)
         type(compiled_expr), intent(in) :: prog

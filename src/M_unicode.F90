@@ -10,11 +10,11 @@
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     M_unicode(3f) - [M_unicode::INTRO] Unicode string module
 !!     (LICENSE:MIT)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    The M_unicode(3f) module is a collection of Fortran string methods
 !!    that work with UTF-8 encoded text not just ASCII-7 data.
 !!
@@ -71,7 +71,7 @@
 !!    such as REPLACE(3f) and CHARACTER(3f) and SUB(3f) provide similar
 !!    functionality.
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!   public methods:
@@ -216,7 +216,7 @@
 !!     module provides an alternative interface to all the same procedures
 !!     except for SORT(3f) and CHAR(3f).
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!     All the procedure descriptions are conglomerated into the single file
 !!     "manual.txt" for simple access not requiring access to man-pages or
 !!     browsers.
@@ -226,7 +226,7 @@
 !!     (M_random, M_uuid), lists (M_list), and interfacing with the C regular
 !!     expression library (M_regex).
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!     Each of the procedures includes an example program in the example/
@@ -311,10 +311,10 @@
 !!     > АБВГҐДЕЄЖЗИІЇЙ--------ТУФХЦЧШЩЬЮЯ0123456789 ...
 !!     > абвгґдеєжзиіїй--------туфхцчшщьюя
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
@@ -333,20 +333,21 @@ use,intrinsic :: iso_fortran_env, only : int8, int16, int32, int64
 use,intrinsic :: iso_fortran_env, only : real32, real64, real128
 
 ! from modules
-use M_unicode__float,   only : str_to_real
-use M_unicode__random,  only : random_string_codes => random_string
-use M_unicode__regex,   only : regex_t, match_t
-use M_unicode__regex,   only : regex_compile_codes => regex_compile
-use M_unicode__regex,   only : regex_search_codes  => regex_search
-use M_unicode__regex,   only : regex_replace_codes => regex_replace
-use M_unicode__convert, only : ctou, utoc
-use M_unicode__eval,    only : cp_string, var_value, user_func, user_func_iface, compiled_expr ! Public Types
-use M_unicode__eval,    only : compile_expr_cp, eval_compiled, differentiate_compiled          ! Public Procedures
+use M_unicode__float,   only       : str_to_real
+use M_unicode__random,  only       : random_string_codes => random_string
+use M_unicode__regex,   only       : regex_t, match_t
+use M_unicode__regex,   only       : regex_compile_codes => regex_compile
+use M_unicode__regex,   only       : regex_search_codes  => regex_search
+use M_unicode__regex,   only       : regex_replace_codes => regex_replace
+use M_unicode__convert, only       : ctou, utoc
+use M_unicode__eval,    only       : cp_string, var_value, user_func, user_func_iface, compiled_expr ! Public Types
+use M_unicode__eval,    only       : compile_expr_cp, eval_compiled, differentiate_compiled          ! Public Procedures
+use M_unicode__html_entities, only : html_entities_fixed, entities_fixed
 
-!use M_unicode__get,     only : get_arg_general     => get_arg
-!use M_unicode__get,     only : get_env_general     => get_env
-use M_unicode__get,     only : get_env_character, get_env_integer, get_env_real, get_env_double, get_env_logical
-use M_unicode__get,     only : get_arg_character, get_arg_integer, get_arg_real, get_arg_double, get_arg_logical
+!use M_unicode__get,    only       : get_arg_general => get_arg
+!use M_unicode__get,    only       : get_env_general => get_env
+use M_unicode__get,     only       : get_env_character, get_env_integer, get_env_real, get_env_double, get_env_logical
+use M_unicode__get,     only       : get_arg_character, get_arg_integer, get_arg_real, get_arg_double, get_arg_logical
 
 implicit none
 
@@ -435,12 +436,12 @@ private :: atoi
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     isascii(3f) - [M_unicode:QUERY] returns .true. if all the
 !!     characters of a string are in the set from CHAR(0) to CHAR(127).
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    function isascii(str)
@@ -451,17 +452,17 @@ private :: atoi
 !!
 !!     logical :: isascii
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     isascii(3f) returns .true. if all the characters in the string are
 !!     ASCII-7 characters (ie. in the range char(0) to char(127).
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    str  character variable or string to test
 !!
-!!##RETURNS
+!!### RETURNS
 !!    isascii  logical value returns true if all the characters in the
 !!             string represent ASCII-7 characters.
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!  Sample program
 !!
@@ -511,22 +512,22 @@ private :: atoi
 !!     > CHARACTER     F Portez ce vieux whisky au juge blond qui a fumé.
 !!     > UNICODE_TYPE: F Portez ce vieux whisky au juge blond qui a fumé.
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  isascii;  module  procedure  isascii_a,isascii_u;  end  interface  isascii
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     isblank(3f) - [M_unicode:COMPARE] returns .true. if character is a
 !!     Unicode or ASCII-7 blank character (space or horizontal tab) .
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    elemental function isblank(onechar)
@@ -537,17 +538,17 @@ interface  isascii;  module  procedure  isascii_a,isascii_u;  end  interface  is
 !!
 !!     logical              :: isblank
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     isblank(3f) returns .true. if all characters are a blank character (ASCII-7
 !!     space or Unicode blank character) or horizontal tab.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    str  variable to test
 !!
-!!##RETURNS
+!!### RETURNS
 !!    isblank  logical value returns true if character is a "blank"
 !!             ( an ASCII space or Unicode blank) or horizontal tab character.
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program:
 !!
@@ -579,22 +580,22 @@ interface  isascii;  module  procedure  isascii_a,isascii_u;  end  interface  is
 !!     > BLANKS:  32 160 8192 8193 8194 8195 8196 8197 8198 8199 8200 8201
 !!     > 8202 8239 8287 8288 12288
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  isblank;  module  procedure  isblank_a,isblank_u;  end  interface  isblank
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     isspace(3f) - [M_unicode:COMPARE] returns .true. if character is a
 !!     null, space, tab, carriage return, new line, vertical tab, or formfeed
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    elemental function isspace(onechar)
@@ -602,17 +603,17 @@ interface  isblank;  module  procedure  isblank_a,isblank_u;  end  interface  is
 !!     character,intent(in) :: onechar
 !!     logical              :: isspace
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     isspace(3f) returns .true. if character is a null, space, tab,
 !!     carriage return, new line, vertical tab, or formfeed
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    onechar  character to test
 !!
-!!##RETURNS
+!!### RETURNS
 !!    isspace  returns true if character is ASCII white space
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!  Sample program:
 !!
@@ -629,21 +630,21 @@ interface  isblank;  module  procedure  isblank_a,isblank_u;  end  interface  is
 !!
 !!     > ISSPACE:  0 9 10 11 12 13 32
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  isspace;  module  procedure  isspace_a,isspace_u;  end  interface  isspace
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!  issensitive(3f) - [M_unicode:CASE] determine if character is case-sensitive
 !!  (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     pure elemental function issensitive(str) result (mask)
@@ -651,18 +652,18 @@ interface  isspace;  module  procedure  isspace_a,isspace_u;  end  interface  is
 !!      type(unicode_type),intent(in) :: str
 !!      logical                       :: mask
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    issensitive(string) returns true if the character is considered to be
 !!    case-sensitive, else it returns false.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     str    string to query, only first character is tested.
 !!
-!!##RETURNS
+!!### RETURNS
 !!     mask   returns true if character is considered case-sensitive;
 !!            otherwise is returns false.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample program:
@@ -759,21 +760,21 @@ interface  isspace;  module  procedure  isspace_a,isspace_u;  end  interface  is
 !!   > SENSITIVE     :vHkdqyUBmlEwöJAfS
 !!   > NOT SENSITIVE ::~🌟🌬🌀,[]8🌷(}🍍3
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  issensitive;    module  procedure  issensitive_a,issensitive_u;      end  interface  issensitive
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!  reverse(3f) - [M_unicode:CASE] reverse order of glyphs on a line
 !!  (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     pure elemental function reverse(str) result (string)
@@ -781,18 +782,18 @@ interface  issensitive;    module  procedure  issensitive_a,issensitive_u;      
 !!      type(unicode_type),intent(in) :: str
 !!      type(unicode_type)            :: string
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    reverse(string) returns a copy of the input string with all characters
 !!    in reverse position on the line.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     str    string to reverse
 !!
-!!##RETURNS
+!!### RETURNS
 !!     reverse  copy of the input string with order of characters on the
 !!              line reversed.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample program:
@@ -823,21 +824,21 @@ interface  issensitive;    module  procedure  issensitive_a,issensitive_u;      
 !!     > 말국한
 !!     > 七十五
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  reverse;  module  procedure  reverse_a,reverse_u;  end  interface  reverse
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!  UPPER(3f) - [M_unicode:CASE] changes a string to uppercase
 !!  (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     pure elemental function upper(str) result (string)
@@ -845,18 +846,18 @@ interface  reverse;  module  procedure  reverse_a,reverse_u;  end  interface  re
 !!      type(unicode_type),intent(in) :: str
 !!      type(unicode_type)            :: string
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    upper(string) returns a copy of the input string with all characters
 !!    converted to uppercase, assuming Unicode character sets are being used.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     str    string to convert to uppercase
 !!
-!!##RETURNS
+!!### RETURNS
 !!     upper  copy of the input string with all characters converted to
 !!            uppercase.
 !!
-!!##TRIVIA
+!!### TRIVIA
 !!     The terms "uppercase" and "lowercase" date back to the early days of
 !!     the mechanical printing press. Individual metal alloy casts of each
 !!     needed letter, or punctuation symbol, were meticulously added to a
@@ -866,7 +867,7 @@ interface  reverse;  module  procedure  reverse_a,reverse_u;  end  interface  re
 !!     lower cases of the work bench. The less often needed, capitalized,
 !!     majuscule letters, ended up in the harder to reach upper cases.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample program:
@@ -930,22 +931,22 @@ interface  reverse;  module  procedure  reverse_a,reverse_u;  end  interface  re
 !!   > PŘÍLIŠ ŽLUŤOUČKÝ KŮŇ ÚPĚL ĎÁBELSKÉ ÓDY.
 !!   > PASSED
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  upper;    module  procedure  upper_a,upper_u;      end  interface  upper
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     LOWER(3f) - [M_unicode:CASE] changes a string to lowercase over
 !!     specified range
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     pure elemental function lower(str) result (string)
@@ -953,18 +954,18 @@ interface  upper;    module  procedure  upper_a,upper_u;      end  interface  up
 !!      type(unicode_type),intent(in) :: str
 !!      type(unicode_type)            :: string
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!       lower(str) returns a copy of the input string with all
 !!       characters converted to miniscule (ie. "lowercase").
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     str    string to convert to miniscule
 !!
-!!##RETURNS
+!!### RETURNS
 !!     lower  copy of the entire input string with all characters converted
 !!            to miniscule.
 !!
-!!##TRIVIA
+!!### TRIVIA
 !!    The terms "uppercase" and "lowercase" date back to the early days
 !!    of the mechanical printing press. Individual metal alloy casts of
 !!    each needed letter or punctuation symbol were meticulously added to a
@@ -974,7 +975,7 @@ interface  upper;    module  procedure  upper_a,upper_u;      end  interface  up
 !!    the work bench. The less often needed, capitalized, majuscule letters,
 !!    ended up in the harder to reach upper cases.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program:
@@ -1036,22 +1037,22 @@ interface  upper;    module  procedure  upper_a,upper_u;      end  interface  up
 !!      > příliš žluťoučký kůň úpěl ďábelské ódy.
 !!      > PASSED
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface  lower;    module  procedure  lower_a,lower_u;      end  interface  lower
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     SORT(3f) - [M_unicode:SORT] indexed hybrid quicksort of
 !!     an array
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     subroutine sort(data,index,comparison_func)
@@ -1060,7 +1061,7 @@ interface  lower;    module  procedure  lower_a,lower_u;      end  interface  lo
 !!         integer,intent(out)                     :: indx(size(data))
 !!         procedure(unicode_comparator), optional :: comparison_func
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    A rank hybrid quicksort. The data is not moved. An integer array is
 !!    generated instead with values that are indices to the sorted order
 !!    of the data. This requires a second array the size of the input
@@ -1083,7 +1084,7 @@ interface  lower;    module  procedure  lower_a,lower_u;      end  interface  lo
 !!           end function unicode_comparator
 !!        end interface
 !!
-!!##BACKGROUND
+!!### BACKGROUND
 !!     From Leonard J. Moss of SLAC:
 !!
 !!     Here's a hybrid QuickSort I wrote a number of years ago. It's based
@@ -1121,7 +1122,7 @@ interface  lower;    module  procedure  lower_a,lower_u;      end  interface  lo
 !!       John S. Urban 20210110
 !!     o type(unicode_type) version JSU 2025-09-20. See M_sort for other types.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Note that the custom German dictionary collate function found below
@@ -1407,10 +1408,10 @@ interface  lower;    module  procedure  lower_a,lower_u;      end  interface  lo
 !!     > CHECK TEST WORDS: T T T T T T T T T T T T T T T T T T
 !!     > PASSED
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface sort
    module procedure :: sort_quick_rx
@@ -1419,87 +1420,6 @@ end interface sort
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
-!>
-!!##NAME
-!!  expand_html(3f) - [M_unicode:ENCODE] expand HTML character entities ("&NAME;" strings)
-!!  (LICENSE:MIT)
-!!
-!!##SYNOPSIS
-!!
-!!
-!!     pure elemental function expand_html(str) result (string)
-!!
-!!      type(unicode_type),intent(in),optional :: str
-!!      !  or
-!!      character(len=*),intent(in),optional   :: str
-!!
-!!      type(unicode_type)                     :: string
-!!
-!!##DESCRIPTION
-!!    expand_html(string) returns a copy of the input string with all HTML
-!!    character entities ( "&NAME;" and "&#NUMBER;") expanded
-!!
-!!##OPTIONS
-!!     str    string containing HTML character entities to expand.
-!!
-!!            If STR is not present a table of all the HTML character entity
-!!            names and the characer they represent and its decimal and
-!!            hexadecimal value(s) is written to stdout
-!!
-!!##RETURNS
-!!     expand_html  copy of the input string with all HTML character entities
-!!                  expanded
-!!##EXAMPLES
-!!
-!!
-!!   Sample program:
-!!
-!!    program demo_expand_html
-!!    use iso_fortran_env, only : stdout => output_unit
-!!    use M_unicode,       only : expand_html, unicode_type, assignment(=)
-!!    use M_unicode,       only : ut => unicode_type, operator(==)
-!!    use M_unicode,       only : ch => character
-!!    implicit none
-!!    character(len=*),parameter :: g='(*(g0))'
-!!    integer                    :: i
-!!    character(len=*),parameter :: data(*)=[character(len=132) :: &
-!!    '             HTML Character Entity Test Page', &
-!!    '   Description     Entity  Entity  Rendered ', &
-!!    '                   Name    Number  Result', &
-!!    'Less than          &amp;lt;    &amp;#60;   <&lt;&#60;', &
-!!    'Greater than       &amp;gt;    &amp;#62;   >&gt;&#62;', &
-!!    'Ampersand          &amp;amp;   &amp;#38;   &amp;&amp;&#38;', &
-!!    'Copyright          &amp;copy;  &amp;#169;  ©&copy;&#169;', &
-!!    'Registered         &amp;reg;   &amp;#174;  ®&reg;&#174;', &
-!!    'Trademark          &amp;trade; &amp;#8482; ™&trade;&#8482;', &
-!!    'Euro               &amp;euro;  &amp;#8364; €&euro;&#8364;', &
-!!    'Pound              &amp;pound; &amp;#163;  £&pound;&#163;', &
-!!    'Non-breaking space &amp;nbsp;  &amp;#160;  Before &nbsp;&#160;After']
-!!       do i=1,size(data)
-!!          write(stdout,g)trim(ch(expand_html(data(i))))
-!!       enddo
-!!    end program demo_expand_html
-!!
-!!  Expected output
-!!
-!!   >              HTML Character Entity Test Page
-!!   >    Description     Entity  Entity  Rendered
-!!   >                    Name    Number  Result
-!!   > Less than          &lt;    &#60;   <<<
-!!   > Greater than       &gt;    &#62;   >>>
-!!   > Ampersand          &amp;   &#38;   &&&
-!!   > Copyright          &copy;  &#169;  ©©©
-!!   > Registered         &reg;   &#174;  ®®®
-!!   > Trademark          &trade; &#8482; ™™™
-!!   > Euro               &euro;  &#8364; €€€
-!!   > Pound              &pound; &#163;  £££
-!!   > Non-breaking space &nbsp;  &#160;  Before   After
-!!
-!!##AUTHOR
-!!     John S. Urban
-!!
-!!##LICENSE
-!!     MIT
 interface expand_html
    module procedure :: expand_html_uu
    module procedure :: expand_html_au
@@ -1509,12 +1429,12 @@ end interface expand_html
 !===================================================================================================================================
 !>
 !!
-!!##NAME
+!!### NAME
 !!   VERIFY(3f) - [M_unicode:SEARCH] Position of a character in a string of
 !!   characters that does not appear in a given set of characters.
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = verify(string, set [,back] [,kind] )
 !!
@@ -1528,14 +1448,14 @@ end interface expand_html
 !!
 !!             logical,intent(in),optional   :: back
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!
 !!   +  STRING  must be of type string
 !!   +  SET  must be of type string or character.
 !!   +  BACK shall be of type logical.
 !!   +  A default integer kind is returned.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   VERIFY(3f) verifies that all the characters in STRING belong to the set of
 !!   characters in SET by identifying the position of the first character in the
 !!   string that is not in the set.
@@ -1547,7 +1467,7 @@ end interface expand_html
 !!   ISPUNCT(3c), ISSPACE(3c), ISUPPER(3c), and ISXDIGIT(3c); but for a string as
 !!   well as an array of strings.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   +  STRING : The string to search in for an unmatched character.
 !!
 !!   +  SET : The set of characters that must be matched.
@@ -1557,7 +1477,7 @@ end interface expand_html
 !!      .false., which causes the position of the right‐most unmatched character
 !!      to be returned instead of the left‐most unmatched character.
 !!
-!!##RESULT
+!!### RESULT
 !!   If all characters of STRING are found in SET, the result is zero.
 !!
 !!   If STRING is of zero length a zero (0) is always returned.
@@ -1566,7 +1486,7 @@ end interface expand_html
 !!   last (if BACK is .false.) unmatched character in STRING is returned, starting
 !!   with position one on the left end of the string.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program I:
 !!
@@ -1915,7 +1835,7 @@ end interface expand_html
 !!      >  blank 8
 !!      >  1 2 1
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   Functions that perform operations on character strings, return
 !!   lengths of arguments, and search for certain arguments:
 !!
@@ -1923,10 +1843,10 @@ end interface expand_html
 !!
 !!   +  NONELEMENTAL: LEN_TRIM(3), LEN(3), REPEAT(3), TRIM(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !===================================================================================================================================
 interface verify
@@ -1938,11 +1858,11 @@ end interface verify
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    expand_env(3f) - [M_unicode:QUERY] implements basic shell-style variable expansion
 !!    (LICENSE:PD)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!    function expand_env(in) result(out)
 !!
@@ -1954,7 +1874,7 @@ end interface verify
 !!     type(unicode_type),intent(in)  :: in
 !!     type(unicode_type),allocatable :: out
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! expand_env(3f) implements basic shell-style variable expansion for
 !! environment variables and some pre-defined names.  That is, it scans for
@@ -1979,16 +1899,16 @@ end interface verify
 !!          difference with respect to Coordinated Universal Time (UTC)
 !!  o TIMESTAMP:  CCYY-MM-DDTHH:MM:SS
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    A string containing names of the syntax $VAR or ${VAR} in addition to
 !!    plain text not to be expanded.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    A string where $VAR and ${VAR} are replaced with the value of the
 !!    environment variable. If the returned value is null several predefined
 !!    variable names will be expanded per the table above.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!    Sample program
 !!
@@ -2006,7 +1926,7 @@ end interface verify
 !!     testsa = [ character(len=80) :: &
 !!     "-------------- Testing Pure Fortran Word Expansion --------------",&
 !!     " scratch space is $TMP for $USER with home directory  ${HOME}",    &
-!!     " DATE is $DATE TIME is 09:11:46 ZONE is $ZONE TIMESTAMP $TIMESTAMP",&
+!!     " DATE is $DATE TIME is 22:54:01 ZONE is $ZONE TIMESTAMP $TIMESTAMP",&
 !!     " FILE is $FILE ARGS: 0: $0 1: $1 2: $2 3: $3",                     &
 !!     " COMPILER is $COMPILER COMPILER_OPTIONS are ${COMPILER_OPTIONS}",  &
 !!     " ${0} versus M_unicode.FF  $0 versus $FILE",                            &
@@ -2094,11 +2014,11 @@ end interface verify
 !!                       -fimplicit-none
 !!                       -ffree-form
 !!                       -J build/gfortran_DD609D2CDA6636FC
-!!##SEE ALSO
+!!### SEE ALSO
 !!    wordexp(3c) and POSIX shell string expansion
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 interface expand_env
    module procedure :: expand_env_aa
@@ -2126,11 +2046,11 @@ end interface get_env
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     expand_backslash(3f) - [M_unicode:CONVERSION] expand C++ escape sequences
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    function expand_backslash(line,protect) result(out)
@@ -2145,7 +2065,7 @@ end interface get_env
 !!
 !!     type(unicode_type)                     :: out
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    expand_backslash(3f) expands commonly used C++ escape sequences that represent
 !!    glyphs or control characters.
 !!
@@ -2180,13 +2100,13 @@ end interface get_env
 !!   The default escape character is the backslash, but this may be
 !!   changed using the optional parameter PROTECT.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     LINE    An ASCII bytestream optionally containing UTF-8 encoded data
 !!             or a UNICODE_TYPE() string to convert to an ASCII string
 !!             containing C-style backslash escape sequences.
 !!    PROTECT  A single character designating the escape prefix. Defaults
 !!             to a backslash ("\")
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -2257,10 +2177,10 @@ end interface get_env
 !!      > THREE
 !!      > \
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 
 interface expand_backslash
@@ -2273,11 +2193,11 @@ end interface expand_backslash
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     add_border(3f) - [M_unicode:EDITING] add border of UTF8-encoded box characters
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!  syntax:
@@ -2288,26 +2208,26 @@ end interface expand_backslash
 !!       type(unicode_type)|character(len=*),intent(in),optional :: style
 !!       type(unicode_type),allocatable :: winout(:)
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + WIN can be a scaler or vector of CHARACTER or TYPE(UNICODE_TYPE)
 !!     strings.
 !!   + WINOUT elements will all have the length of the longest element
 !!     of WIN
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !!    Add a border of box characters around character or string
 !!    (ie. type(unicode_type)) scalar or vector text.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!      win         input array to be changed
 !!      style       may be "light", "bold", or "double". Default is
 !!                  "bold".
 !!
-!!##RETURNS
+!!### RETURNS
 !!      winout     an array of strings with a box character border added
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -2397,9 +2317,9 @@ end interface expand_backslash
 !!      > │To be or not to be!│
 !!      > └───────────────────┘
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface add_border
    module procedure :: add_border_u
@@ -2411,11 +2331,11 @@ end interface add_border
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     pound_to_box(3f) - [M_unicode:EDITING] convert pound character to box characters
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!  syntax:
@@ -2426,26 +2346,26 @@ end interface add_border
 !!       type(unicode_type)|character(len=*),intent(in),optional :: style
 !!       type(unicode_type),allocatable :: winout(:)
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + WINOUT elements will all have the length of the longest element
 !!     of WIN
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !!     The pound character ("#") may be used to construct boxed text
 !!     with the restriction that lines must be seperated by at least
 !!     one character from other lines.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!      win         input array to be changed
 !!      style       may be "light", "bold", or "double". Default is
 !!                  "bold".
 !!
-!!##RETURNS
+!!### RETURNS
 !!      winout     an array of strings with box characters substituted
 !!                 for adjacent pound characters.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -2536,9 +2456,9 @@ end interface add_border
 !!     >    ║ WARNING, WARNING, Will Robinson ║
 !!     >    ╚═════════════════════════════════╝
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface pound_to_box
    module procedure :: pound_to_box_u
@@ -2548,12 +2468,12 @@ end interface pound_to_box
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     ADD_HTML(3f) - [M_unicode:CONVERSION] Convert UTF-8 encoded data to
 !!     ASCII-7 HTML decimal code representation
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    function add_html(line) result(out)
@@ -2564,7 +2484,7 @@ end interface pound_to_box
 !!
 !!     character(len=:),allocatable  :: out
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    ADD_HTML(3f) returns a string with non-printable ASCII-7 characters
 !!    and UTF8 (ie. non-ASCII-7) characters encoded as HTML
 !!
@@ -2574,17 +2494,17 @@ end interface pound_to_box
 !!
 !!     where NNNNNN is the Unicode codepoint value in decimal.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     LINE   An ASCII bytestream optionally containing UTF-8 encoded data
 !!            or a UNICODE_TYPE() string to convert to an ASCII string
 !!            containing HTML codes
-!!##RETURNS
+!!### RETURNS
 !!
 !!    The return value is the input line with all characters not representing
 !!    printable ASCII characters converted to their HTML equivalents
 !!    sequences.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -2686,10 +2606,10 @@ end interface pound_to_box
 !!      > Jura, mais un peu tard, qu&#8217;on ne l&#8217;y prendrait plus.
 !!      >  -- Jean de la Fontaine
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface add_html
    module procedure :: add_html_u_ascii
@@ -2701,12 +2621,12 @@ end interface add_html
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     ADD_BACKSLASH(3f) - [M_unicode:CONVERSION] Convert UTF-8 encoded data to
 !!     ASCII-7 C-style backslash escape sequences
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    function add_backslash(line) result(out)
@@ -2717,7 +2637,7 @@ end interface add_html
 !!
 !!     character(len=:),allocatable  :: out
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    ADD_BACKSLASH(3f) replaces non-printable ASCII-7 characters
 !!    and UTF-8 non-ASCII-7 characters to ASCII-7 escape sequences.
 !!
@@ -2744,17 +2664,17 @@ end interface add_html
 !!     uZZZZ      Unicode codepoint value from FF+1 to FFFF.
 !!     UZZZZZZZZ  Unicode codepoint value from FFFF+1 to FFFFFFFF.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     LINE   An ASCII bytestream optionally containing UTF-8 encoded data
 !!            or a UNICODE_TYPE() string to convert to an ASCII string
 !!            containing C-style backslash escape sequences.
-!!##RETURNS
+!!### RETURNS
 !!
 !!    The return value is the input line with all characters not representing
 !!    printable ASCII characters converted to their C-style backslash escape
 !!    sequences.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -2856,10 +2776,10 @@ end interface add_html
 !!      > Jura, mais un peu tard, qu\u2019on ne l\u2019y prendrait plus.
 !!      >  -- Jean de la Fontaine
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 
 interface add_backslash
@@ -2872,12 +2792,12 @@ end interface add_backslash
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   SCAN(3f) - [M_unicode:SEARCH] Scan a string for the presence of a
 !!   set of characters
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = scan( string, set, [,back] )
 !!
@@ -2891,7 +2811,7 @@ end interface add_backslash
 !!
 !!     logical,intent(in),optional   :: back
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   +  STRING is a string of type unicode_type
 !!
 !!   +  SET must be a string of type unicode_type or character
@@ -2900,7 +2820,7 @@ end interface add_backslash
 !!
 !!   +  the result is an integer of default kind.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   SCAN(3f) scans a STRING for any of the characters in a SET of characters.
 !!
 !!   If BACK is either absent or equals .false., this function returns the
@@ -2908,7 +2828,7 @@ end interface add_backslash
 !!   equals .true., the rightmost position is returned. If no character of
 !!   SET is found in STRING, the result is zero.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   +  STRING : the string to be scanned
 !!
 !!   +  SET : the set of characters which will be matched
@@ -2916,7 +2836,7 @@ end interface add_backslash
 !!   +  BACK : if .true. the position of the rightmost character matched
 !!      is returned, instead of the leftmost.
 !!
-!!##RESULT
+!!### RESULT
 !!   If BACK is absent or is present with the value false and if STRING
 !!   contains at least one character that is in SET, the value of the result
 !!   is the position of the leftmost character of STRING that is in SET.
@@ -2928,7 +2848,7 @@ end interface add_backslash
 !!   The value of the result is zero if no character of STRING is in SET
 !!   or if the length of STRING or SET is zero.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program:
 !!
@@ -2973,7 +2893,7 @@ end interface add_backslash
 !!     > 8
 !!     > 15
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   Functions that perform operations on character strings, return lengths
 !!   of arguments, and search for certain arguments:
 !!
@@ -2981,10 +2901,10 @@ end interface add_backslash
 !!
 !!   +  LEN_TRIM(3), LEN(3), REPEAT(3), TRIM(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface scan
    module procedure :: scan_uu
@@ -2994,10 +2914,10 @@ end interface scan
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     FMT(3f) - [M_unicode:CONVERSION] convert any intrinsic to a string using specified format
 !!     (LICENSE:MIT)
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     function fmt(value,format) result(string)
@@ -3009,10 +2929,10 @@ end interface scan
 !!      type(unicode_type),intent(in),optional :: format
 !!
 !!      type(unicode_type)                     :: string
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     FMT(3f) converts any standard intrinsic value to a string using the specified
 !!     format.
-!!##OPTIONS
+!!### OPTIONS
 !!     value    value to print the value of. May be of type INTEGER, LOGICAL,
 !!              REAL, DOUBLEPRECISION, COMPLEX, or CHARACTER as well as
 !!              TYPE(UNICODE_TYPE).
@@ -3021,9 +2941,9 @@ end interface scan
 !!              surrounded by parenthesis. If not present a default is selected
 !!              similar to what would be produced with free format, with
 !!              trailing zeros removed.
-!!##RETURNS
+!!### RETURNS
 !!     string   A string value
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!    Sample program:
@@ -3056,10 +2976,10 @@ end interface scan
 !!     > result is The final answer is [T]
 !!     > result is [A B C]
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface fmt
    module procedure :: fmt_ga, fmt_gs
@@ -3068,12 +2988,12 @@ end interface fmt
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   UTF8_TO_CODEPOINTS(3f) - [M_unicode:CONVERSION] Convert UTF-8-encoded
 !!   data to Unicode codepoints
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    pure subroutine utf8_to_codepoints(utf8,codepoints,nerr)
@@ -3085,31 +3005,31 @@ end interface fmt
 !!     integer,allocatable,intent(out) :: codepoints(:)
 !!     integer,intent(out)             :: nerr
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + UTF8 is a scalar CHARACTER variable or array of single-byte
 !!     CHARACTER values
 !!   + the returned values in CODEPOINTS are of default INTEGER kind
 !!   + the error flag NERR is default integer kind
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   UTF8_TO_CODEPOINTS(3f) takes either a scalar CHARACTER variable or
 !!   an array of CHARACTER(LEN=1) bytes which are treated as a stream of
 !!   bytes representing UTF-8-encoded data and converted to an INTEGER
 !!   array containing Unicode codepoint values for each glyph.
 !!
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + UTF8 :  Scalar CHARACTER string or single-character array of CHARACTER
 !!             variables assumed to represent a stream of bytes containing
 !!             data encoded as UTF-8 text.
 !!
-!!##OUTPUT
+!!### OUTPUT
 !!   + CODEPOINTS :  An INTEGER array of Unicode codepoint values
 !!                   representing the glyphs found in STRING
 !!   + NERR :  Zero if no error occurred. If not zero the stream of bytes
 !!             could not be completely converted to UTF-8 characters.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -3168,17 +3088,17 @@ end interface fmt
 !!     > How long is this string in bytes?
 !!     > 20
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), repeat(3), trim(3), codepoints_to_utf8(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!   + John S. Urban
 !!   + Francois Jacq - enhancements and optional Latin support from Francois Jacq, 2025-08
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface utf8_to_codepoints
    module procedure utf8_to_codepoints_str,utf8_to_codepoints_chars
@@ -3187,12 +3107,12 @@ end interface utf8_to_codepoints
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   CODEPOINTS_TO_UTF8(3f) - [M_unicode:CONVERSION] convert codepoints
 !!   to CHARACTER
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    pure subroutine codepoints_to_utf8(codepoints,utf8,nerr)
@@ -3205,23 +3125,23 @@ end interface utf8_to_codepoints
 !!     !
 !!     integer,intent(out)            :: nerr
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + UTF8 is a scalar or array CHARACTER variable
 !!   + CODEPOINTS is of default INTEGER kind
 !!   + NERR is of default INTEGER kind
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   CODEPOINTS_TO_UTF8(3f) takes an integer array of Unicode codepoint
 !!   values and generates either a scalar CHARACTER variable or an array
 !!   of bytes (AKA. CHARACTER(LEN=1)) which are assumed to contain a stream
 !!   of bytes representing UTF-8-encoded data.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
 !!    + CODEPOINTS :  An INTEGER array of Unicode codepoint values representing
 !!                    the glyphs to be encoded as UTF-8 data
 !!
-!!##OUPUT
+!!### OUPUT
 !!    + UTF8 :  Scalar or single-character array CHARACTER variables
 !!              to contain a stream of bytes containing data encoded as
 !!              UTF-8 text.
@@ -3229,7 +3149,7 @@ end interface utf8_to_codepoints
 !!    + NERR :  Zero if no error occurred. If not zero the stream of bytes
 !!              could not be completely converted to UTF-8 characters.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -3286,18 +3206,18 @@ end interface utf8_to_codepoints
 !!     > How long is this string in bytes?
 !!     > 20
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), repeat(3), trim(3),
 !!                    codepoints_to_utf8(3), utf8_to_codepoints(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!   + John S. Urban
 !!   + Francois Jacq - enhancements from Francois Jacq, 2025-08
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 
 interface codepoints_to_utf8
@@ -3307,12 +3227,12 @@ end interface codepoints_to_utf8
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()=
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     REPLACE(3f) - [M_unicode:EDITING] function replaces one
 !!     substring for another in string
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!  syntax:
@@ -3341,16 +3261,16 @@ end interface codepoints_to_utf8
 !!       logical,intent(in),optional            :: back
 !!       character(len=:),allocatable           :: newline
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + TARGET,OLD and NEW may be a string or a character variable.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     Replace old substring with new value in string. Either a
 !!     old and new string is specified, or a new string and a
 !!     column range indicating the position of the text to replace
 !!     is specified.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!      target      input line to be changed
 !!      old         old substring to replace
 !!      new         new substring
@@ -3366,11 +3286,11 @@ end interface codepoints_to_utf8
 !!                  to .false. .
 !!      back        if true start replacing moving from the right end of the
 !!                  string moving left instead of from the left to the right.
-!!##RETURNS
+!!### RETURNS
 !!      newline     allocatable string returned
 !!      changes     count of changes made.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -3436,9 +3356,9 @@ end interface codepoints_to_utf8
 !!     > myf90stuff.f90.for
 !!     > myforstuff.for.f90
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !===================================================================================================================================
 interface replace
@@ -3450,12 +3370,12 @@ end interface replace
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     transliterate(3f) - [M_unicode:EDITING] replace characters from old
 !!                         set with new set
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     impure elemental &
@@ -3466,15 +3386,15 @@ end interface replace
 !!      type(unicode_type),intent(in)  :: new_set
 !!      type(unicode_type)             :: outstr
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!
 !!    Although a conversion might occur on each call, the input values
 !!    may be CHARACTER as well as TYPE(UNICODE_TYPE).
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Translate or delete characters from an input string.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   instr    input string to change
 !!   old_set  list of glyphs to change in INSTR if found
 !!
@@ -3489,10 +3409,10 @@ end interface replace
 !!            in NEW_SET is used to replace the remaining glyphs
 !!            in NEW_SET.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    outstr  INSTR with substitutions applied
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -3573,10 +3493,10 @@ end interface replace
 !!      > Α·Β·Γ·Δ·Ε·Ζ·Η·Θ·Ι·Κ·Λ·Μ·Ν·Ξ·Ο·Π·Ρ·Σ·ςΤ·Υ·Φ·Χ·Ψ·Ω·
 !!      > Α·Β·Γ·Δ·Ε·Ζ·Η·Θ·Ι·Κ·Λ·Μ·Ν·Ξ·Ο·Π·Ρ·Σ·ςΤ·Υ·Φ·Χ·Ψ·Ω·
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface transliterate
    module procedure :: transliterate_uuu, transliterate_uua, transliterate_uaa, transliterate_uau
@@ -3586,12 +3506,12 @@ end interface transliterate
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    glob(3f) - [M_unicode:COMPARE] compare given string for match to
 !!    a pattern which may contain globbing wildcard characters
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!    logical function glob(string, pattern ) result (uline)
 !!
@@ -3605,7 +3525,7 @@ end interface transliterate
 !!
 !!     logical                       :: uline
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    glob(3f) compares an (entire) STRING for a match to a PATTERN which
 !!    may contain basic wildcard "globbing" characters.
 !!
@@ -3629,7 +3549,7 @@ end interface transliterate
 !!    not occur in the pattern. Typically a NULL is used (char(0)), as it is
 !!    here. So searching for b*ba\0 in babababa\0 matches the entire string.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    string   the input string to be tested for a match to the pattern.
 !!    pattern  the globbing pattern to search for. The following simple
 !!             globbing rules apply:
@@ -3642,7 +3562,7 @@ end interface transliterate
 !!             o There is no escape character, so matching strings with
 !!               a literal question mark and asterisk is problematic.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Example program
 !!
@@ -3811,14 +3731,14 @@ end interface transliterate
 !!  >  PASSED
 !!  >  PASSED
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!   John S. Urban
 !!
-!!##REFERENCES
+!!### REFERENCES
 !!   The article "Matching Wildcards: An Empirical Way to Tame an Algorithm"
 !!   in Dr Dobb's Journal, By Kirk J. Krauss, October 07, 2014
 !!
-!!##LICENSE
+!!### LICENSE
 !!   MIT
 
 interface glob
@@ -3828,12 +3748,12 @@ end interface glob
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    CHARACTER(3f) - [M_unicode:CONVERSION] convert type(unicode_type)
 !!    string  to a CHARACTER variable
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!     result = character(STRING,start,end,inc)
 !!      or
@@ -3847,18 +3767,18 @@ end interface glob
 !!       integer,intent(in)            :: inc
 !!       character(len=*)              :: result
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING is a scalar or array string variable
 !!   + the returned value is a CHARACTER scalar or array
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   CHARACTER(3f) returns a CHARACTER variable given a string variable
 !!   of type type(unicode_type).
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + STRING : A scalar or array string to convert to intrinsic CHARACTER
 !!              type.
-!!##RESULT
+!!### RESULT
 !!   The result converts each string to bytes stored in CHARACTER variables.
 !!   All elements will be padded to the same length of the longest element;
 !!   as all elements of a CHARACTER array are required to be of the same length.
@@ -3866,7 +3786,7 @@ end interface glob
 !!   Commonly used to pass data to procedures requiring CHARACTER variables
 !!   or for printing when the DT format is not used..
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -3991,16 +3911,16 @@ end interface glob
 !!     > [to think without learning is to be in danger".              ]
 !!     > [
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), len(3), repeat(3), trim(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 interface character
    module procedure :: str_to_char,            strs_to_chars
@@ -4196,6 +4116,9 @@ interface unicode_type
    end function new_codes
 
 end interface unicode_type
+!===================================================================================================================================
+!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
+!===================================================================================================================================
 
 type html_entities
    character(len=31)   :: name
@@ -4203,7 +4126,10 @@ type html_entities
 end type html_entities
 
 type(html_entities),save :: entities(2125)
-
+!===================================================================================================================================
+!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
+!===================================================================================================================================
+!
 ! space U+0020 32 Common Basic Latin Separator, Most common (normal
 ! ASCII space)
 !
@@ -5926,11 +5852,11 @@ end function new_codes
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   LEN(3f) - [M_unicode:WHITESPACE] Length of a string
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = len(string)
 !!
@@ -5938,11 +5864,11 @@ end function new_codes
 !!
 !!     type(unicode_type),intent(in) :: string
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING is a scalar or array string variable
 !!   + the returned value is of default INTEGER kind
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   LEN(3f) returns the length of a type(unicode_type) string.
 !!
 !!   Note that unlike the intrinsic of the same name STRING needs to be
@@ -5950,16 +5876,16 @@ end function new_codes
 !!   and the KIND parameter is not available for specifying the kind of the
 !!   integer returned.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + STRING : A scalar or array string to return the length(s) of in glyph
 !!     counts. If it is an unallocated allocatable variable or a pointer that
 !!     is not associated, its length type parameter shall not be deferred.
 !!
-!!##RESULT
+!!### RESULT
 !!   The result has a value equal to the number of glyphs in STRING if
 !!   it is scalar or the elements of STRING if it is an array.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program
 !!
@@ -6006,16 +5932,16 @@ end function new_codes
 !!     > length from type parameter inquiry=38
 !!     > length of passed value is 11
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings:
 !!
 !!   + elemental: adjustl(3), adjustr(3), index(3), scan(3), verify(3)
 !!   + non-elemental: len_trim(3), len(3), repeat(3), trim(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 ! Returns the length of the character sequence represented by the string.
 elemental function len_str(string) result(length)
@@ -6033,11 +5959,11 @@ end function len_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   REPEAT(3f) - [M_unicode:PAD] Repeated string concatenation
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = repeat(string, ncopies)
 !!
@@ -6046,24 +5972,24 @@ end function len_str
 !!     type(unicode_type),intent(in)   :: string
 !!     integer(kind=**),intent(in)   :: ncopies
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!
 !!   + STRING is a scalar string of type(unicode_type).
 !!   + NCOPIES is a scalar integer.
 !!   + the result is a new scalar string of type type(unicode_type)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   REPEAT(3f) concatenates copies of a string.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   +  STRING : The input string to repeat
 !!   +  NCOPIES : Number of copies to make of STRING, greater than or equal to
 !!      zero (0).
 !!
-!!##RESULT
+!!### RESULT
 !!   A new string built up from NCOPIES copies of STRING.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program:
 !!
@@ -6083,17 +6009,17 @@ end function len_str
 !!     >1234567890123456789012345678901234567890123456789012345678901234567890
 !!     >         |         |         |         |         |         |         |
 !!
-!!##STANDARD
+!!### STANDARD
 !!   Fortran 95
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   Functions that perform operations on character strings:
 !!
 !!   + ELEMENTAL: ADJUSTL(3), ADJUSTR(3), INDEX(3), SCAN(3), VERIFY(3)
 !!   + NON-ELEMENTAL: LEN_TRIM(3), LEN(3), REPEAT(3), TRIM(3)
 !!
 !!   Fortran descriptions (license: MIT) @urbanjost
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 ! Repeats the character sequence held by the string by the number of specified copies.
 ! This method is elemental and returns a scalar character value.
@@ -6110,12 +6036,12 @@ end function repeat_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   LEN_TRIM(3f) - [M_unicode:WHITESPACE] string length without trailing blank
 !!   characters
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = len_trim(string)
 !!
@@ -6123,24 +6049,24 @@ end function repeat_str
 !!
 !!           character(len=*),intent(in) :: string
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + string is of type type(unicode_type)
 !!   + the return value is of type default integer.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   len_trim(3f) returns the length of a string, ignoring any trailing
 !!   blanks.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + string : the input string whose length is to be measured.
 !!
-!!##RESULT
+!!### RESULT
 !!   the result equals the number of glyphs remaining after any trailing
 !!   blanks in string are removed.
 !!
 !!   if the input argument is of zero length or all blanks the result is zero.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   sample program
 !!
@@ -6188,7 +6114,7 @@ end function repeat_str
 !!     >  trimmed length=              25          13
 !!     >  sum trimmed length=          38
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   functions that perform operations on character strings, return lengths of
 !!   arguments, and search for certain arguments:
 !!
@@ -6196,10 +6122,10 @@ end function repeat_str
 !!
 !!   + nonelemental: repeat(3), len(3), trim(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 ! Returns length of character sequence without trailing spaces represented by the string.
 !
@@ -6221,12 +6147,12 @@ end function len_trim_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   ICHAR(3f) - [M_unicode:CONVERSION] character-to-integer Unicode codepoint conversion
 !!   function
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = ichar(c)
 !!
@@ -6234,12 +6160,12 @@ end function len_trim_str
 !!
 !!      type(unicode_type),intent(in) :: c
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   •  c is a scalar character
 !!
 !!   •  the return value is of default integer kind.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   This overload of ichar(3f) only returns values from input type
 !!   unicode_type.  This is because the intrinsic ichar(3f) returns the
 !!   code for the character in the system's native character set. the
@@ -6249,10 +6175,10 @@ end function len_trim_str
 !!
 !!   See IACHAR(3f) for specifically working with the ASCII character set.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   +  C : The input character to determine the Unicode codepoint of.
 !!
-!!##RESULT
+!!### RESULT
 !!    The codepoint in the Unicode character set for the character being
 !!    queried is returned.
 !!
@@ -6266,7 +6192,7 @@ end function len_trim_str
 !!    C <= D is true if and only if ICHAR(C) <= ICHAR(D) is true and C ==
 !!    D is true if and only if ICHAR(C) == ICHAR(D) is true.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   sample program:
 !!
@@ -6350,7 +6276,7 @@ end function len_trim_str
 !!     > ELEMENTAL:3B5 1F55 3C1 3B7 3BA 3B1 21
 !!     > OOPS:     3B5 1F55 3C1 3B7 3BA 3B1 21
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   achar(3), char(3), iachar(3),
 !!   utf8_to_codepoints(3f),
 !!   STRING%codepoint(start,end,inc)
@@ -6363,10 +6289,10 @@ end function len_trim_str
 !!
 !!   +  nonelemental: len_trim(3), len(3), repeat(3), trim(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !
 ! Return code value of first character of string like intrinsic ichar()
@@ -6386,12 +6312,12 @@ end function ichar_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   TRIM(3f) - [M_unicode:WHITESPACE] remove trailing blank characters from
 !!              a string
 !!              (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = trim(string)
 !!
@@ -6399,23 +6325,23 @@ end function ichar_str
 !!
 !!     type(unicode_type),intent(in) :: string
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!
 !!   + the result is a string.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   trim(3f) removes trailing blank characters from a string.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + string : a string to trim
 !!
-!!##RESULT
+!!### RESULT
 !!   the result is the same as string except trailing blanks are removed.
 !!
 !!   if string is composed entirely of blanks or has zero length, the
 !!   result has zero length.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   sample program:
 !!
@@ -6465,7 +6391,7 @@ end function ichar_str
 !!     > [Z] [ a b c] [ABC] []
 !!     > [Z] [ a b c] [ABC] []
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   Functions that perform operations on character strings, return
 !!   lengths of arguments, and search for certain arguments:
 !!
@@ -6473,10 +6399,10 @@ end function ichar_str
 !!
 !!   + nonelemental: len_trim(3), len(3), repeat(3), trim(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 ! This method is elemental and returns a scalar character value.
 elemental function trim_str(string) result(trimmed_str)
@@ -6492,11 +6418,11 @@ end function trim_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   ADJUSTR(3f) - [M_unicode:WHITESPACE] right-justify a string
 !!                 (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = adjustr(string,glyphs)
 !!
@@ -6506,26 +6432,26 @@ end function trim_str
 !!     type(unicode_type),intent(in) :: string
 !!     integer,intent(in),optional   :: glyphs
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING is a string variable
 !!   + GLYPHS is a default integer
 !!   + the return value is a string variable
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   ADJUSTR(3f) right-justifies a string by removing trailing spaces. Spaces
 !!   are inserted at the start of the string as needed to retain the
 !!   original length unless an explicit return length is specified by the
 !!   GLYPHS parameter.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + STRING : the string to right-justify
 !!   + GLYPHS : length in glyphs to extend to or truncate to
 !!
-!!##RESULT
+!!### RESULT
 !!   trailing spaces are removed and the same number of spaces are then
 !!   inserted at the start of string.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  sample program:
@@ -6648,13 +6574,13 @@ end function trim_str
 !!     > [)]
 !!     > [)]
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   ADJUSTL(3), TRIM(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 pure elemental function adjustr_str(string,glyphs) result(adjusted)
 
@@ -6697,11 +6623,11 @@ end function adjustr_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   ADJUSTL(3f) - [M_unicode:WHITESPACE] Left-justified a string
 !!                 (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = adjustl(string,glyphs)
 !!
@@ -6711,27 +6637,27 @@ end function adjustr_str
 !!     integer,intent(in),optional   :: glyphs
 !!     type(unicode_type)            :: out
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING is a string variable of type(unicode_type)
 !!   + GLYPHS is a default integer
 !!   + The return value is a string variable of type(unicode_type)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   adjustl(3f) will left-justify a string by removing leading spaces. Spaces
 !!   are inserted at the end of the string as needed to keep the number of
 !!   glyphs on output the same as the number on input unless overridden by
 !!   the GLYPHS parameter.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   +  STRING : the string to left-justify
 !!   +  GLYPHS : the length of the output in glyphs
 !!
-!!##RESULT
+!!### RESULT
 !!   A copy of STRING where leading spaces are removed and the same
 !!   number of spaces are inserted on the end of STRING unless GLYPHS is
 !!   specified. Note using GLYPHS can cause in string truncation.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program:
 !!
@@ -6776,13 +6702,13 @@ end function adjustr_str
 !!     > trimmed:  [sample string]
 !!     > substring:[sample string]
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   ADJUSTR(3), TRIM(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !left-justify string by  moving leading spaces to end of string so length is retained even if spaces are of varied width
 elemental function adjustl_str(string,glyphs) result(adjusted)
@@ -7071,11 +6997,11 @@ end function lgt_char_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   INDEX(3f) - [M_unicode:SEARCH] Position of a substring within a string
 !!               (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   result = index( string, substring [,back] [,kind] )
 !!
@@ -7086,7 +7012,7 @@ end function lgt_char_str
 !!     logical(kind=**),intent(in),optional :: back
 !!     integer(kind=**),intent(in),optional :: kind
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING     is a character variable of any kind
 !!
 !!   + SUBSTRING  is a character variable of the same kind as STRING
@@ -7095,12 +7021,12 @@ end function lgt_char_str
 !!
 !!   + KIND       is a scalar integer constant expression.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   INDEX(3f) returns the position of the start of the leftmost or
 !!   rightmost occurrence of string SUBSTRING in STRING, counting from
 !!   one. If SUBSTRING is not present in STRING, zero is returned.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + STRING : string to be searched for a match
 !!
 !!   + SUBSTRING : string to attempt to locate in STRING
@@ -7113,7 +7039,7 @@ end function lgt_char_str
 !!     by the value of KIND; otherwise the kind type parameter is
 !!     that of default integer type.
 !!
-!!##RESULT
+!!### RESULT
 !!   The result is the starting position of the first substring SUBSTRING
 !!   found in STRING.
 !!
@@ -7130,7 +7056,7 @@ end function lgt_char_str
 !!
 !!   Otherwise, if no match is found zero is returned.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Example program
 !!
@@ -7176,7 +7102,7 @@ end function lgt_char_str
 !!     > T
 !!     > T
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   Functions that perform operations on character strings, return lengths
 !!   of arguments, and search for certain arguments:
 !!
@@ -7184,10 +7110,10 @@ end function lgt_char_str
 !!
 !!   +  NONELEMENTAL: LEN_TRIM(3), LEN(3), REPEAT(3), TRIM(3)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 ! find location of substring within string
 
@@ -7331,12 +7257,12 @@ end function index_char_str
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     JOIN(3f) - [M_unicode:EDITING] append CHARACTER variable array into
 !!     a single CHARACTER variable with specified separator
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     impure function join(str,sep,clip) result (string)
@@ -7346,25 +7272,25 @@ end function index_char_str
 !!      logical,intent(in),optional            :: clip
 !!      type(unicode_type),allocatable         :: string
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    JOIN(3f) appends the elements of a CHARACTER array into a single
 !!    CHARACTER variable, with elements 1 to N joined from left to right.
 !!    By default each element is trimmed of trailing spaces and the
 !!    default separator is a null string.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!       STR     array of variables to be joined
 !!       SEP     separator string to place between each variable. defaults
 !!               to a null string.
 !!       CLIP    option to trim each element of STR of trailing and leading
 !!               spaces. Defaults to .TRUE.
 !!
-!!##RETURNS
+!!### RETURNS
 !!       STRING  CHARACTER variable composed of all of the elements of STR()
 !!               appended together with the optional separator SEP placed
 !!               between the elements.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample program:
@@ -7423,10 +7349,10 @@ end function index_char_str
 !!     > NO TRIMMING:
 !!     >  United         we             stand,         divided        we fall.
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 impure function join(str,sep,clip) result (string)
 
@@ -7467,11 +7393,11 @@ end function join
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   SPLIT(3f) - [M_unicode:PARSE] parse a string into tokens, one at a time.
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   call split (string, set, pos [, back])
 !!
@@ -7480,11 +7406,11 @@ end function join
 !!    integer,intent(inout)         :: pos
 !!    logical,intent(in),optional   :: back
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   + STRING is a scalar character variable
 !!   + SET is a scalar string variable
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   Find the extent of consecutive tokens in a string. given a string and
 !!   a position to start looking for a token return the position of the
 !!   end of the token. a set of separator characters may be specified as
@@ -7493,7 +7419,7 @@ end function join
 !!   typically consecutive calls are used to parse a string into a set of
 !!   tokens by stepping through the start and end positions of each token.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   + STRING : the string to search for tokens in.
 !!
 !!   + SET : Each character in set is a token delimiter. a sequence of
@@ -7535,7 +7461,7 @@ end function join
 !!     less than the value of POS on invocation, and starting position one
 !!     greater than the value of POS  on return.
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!   sample program:
 !!
@@ -7604,28 +7530,28 @@ end function join
 !!      > OOP
 !!      > [Más][vale][pájaro][en][mano,][que][ciento][volando.]
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   + tokenize(3) - parse a string into tokens
 !!   + index(3) - position of a substring within a string
 !!   + scan(3) - scan a string for the presence of a set of characters
 !!   + verify(3)  -  position  of a character in a string of characters that does
 !!     not appear in a given set of characters.
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     Milan Curcic, "milancurcic@hey.com"
 !!     John S. Urban -- UTF-8 version
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !===================================================================================================================================
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!   TOKENIZE(3f) - [M_unicode:PARSE] Parse a string into tokens.
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   TOKEN form (returns array of strings)
 !!
@@ -7645,7 +7571,7 @@ end function join
 !!     integer,allocatable,intent(out) :: first(:)
 !!     integer,allocatable,intent(out) :: last(:)
 !!
-!!##CHARACTERISTICS
+!!### CHARACTERISTICS
 !!   +  STRING ‐ a scalar of type string. It is an INTENT(IN)
 !!      argument.
 !!
@@ -7662,7 +7588,7 @@ end function join
 !!      one. It is an INTENT(OUT) argument. It shall not be a coarray or a
 !!      coindexed object.
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!   TOKENIZE(3f) parses a string into tokens. There are two forms of the
 !!   subroutine TOKENIZE(3f).
 !!
@@ -7680,7 +7606,7 @@ end function join
 !!   The array bounds form retains information regarding the exact token
 !!   length even when padded by spaces.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!   •  STRING : The string to parse into tokens.
 !!
 !!   +  SET :  Each character in SET is a token delimiter. A
@@ -7720,7 +7646,7 @@ end function join
 !!      If a token has zero length, the ending position is one less than
 !!      the starting position.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample of uses
@@ -7893,7 +7819,7 @@ end function join
 !!      > LAST=5,12,13,20
 !!      > HAS LENGTH=T,T,F,T
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!   +  SPLIT(3) ‐ return tokens from a string, one at a time
 !!
 !!   +  INDEX(3) ‐ Position of a substring within a string
@@ -7903,11 +7829,11 @@ end function join
 !!   +  VERIFY(3) ‐ Position of a character in a string of characters
 !!                  that does not appear in a given set of characters.
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     Milan Curcic, "milancurcic@hey.com"
 !!     John S. Urban -- UTF-8 version
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 impure subroutine split_tokens(string, set, tokens, separator)
 ! Splits a string into tokens using characters in set as token delimiters.
@@ -8111,12 +8037,12 @@ end subroutine split_pos_uail
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    PAD(3f) - [M_unicode:PAD] return string padded to at least
 !!    specified length
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    function pad(str,length,pattern,right,clip) result(out)
@@ -8128,12 +8054,12 @@ end subroutine split_pos_uail
 !!     logical,intent(in),optional                :: right
 !!     logical,intent(in),optional                :: clip
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    pad(3f) pads a string with a pattern to at least the specified
 !!    length. If the trimmed input string is longer than the requested
 !!    length the trimmed string is returned.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    str      the input string to return trimmed, but then padded to
 !!             the specified length if shorter than length
 !!    length   The minimum string length to return
@@ -8142,12 +8068,12 @@ end subroutine split_pos_uail
 !!             to true.
 !!    clip     trim spaces from input string ends. Defaults to .true.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    out  The input string padded to the requested length or
 !!         the trimmed input string if the input string is
 !!         longer than the requested length.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample Program:
@@ -8234,13 +8160,13 @@ end subroutine split_pos_uail
 !!      > 12345
 !!      > 2345
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!      adjustl(3f), adjustr(3f), repeat(3f), trim(3f), len_trim(3f), len(3f)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 !===================================================================================================================================
 impure elemental function pad(line,length,pattern,right,clip) result(out)
@@ -8295,11 +8221,11 @@ end function pad
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     EXPANDTABS(3f) - [M_unicode:WHITESPACE] function to expand tab characters
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     elemental function expandtabs(INSTR,TABSIZE) result(OUT)
@@ -8308,18 +8234,18 @@ end function pad
 !!      integer,intent(in),optional     :: TAB_SIZE
 !!      type(unicode_type)              :: OUT
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    EXPANDTABS(3f) expands tabs in INSTR to spaces in OUT. It assumes a
 !!    tab is set every 8 characters by default. Trailing spaces are removed.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    instr     Input line to remove tabs from
 !!    tab_size  spacing between tab stops.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    out       Output string with tabs expanded.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program:
@@ -8360,10 +8286,10 @@ end function pad
 !!     > [  this is my string]
 !!     > [thisismystring]
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!      John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 elemental function expandtabs(instr,tab_size) result(out)
 
@@ -8406,11 +8332,11 @@ end function expandtabs
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    SUB(3f) - [M_unicode:EDITING] Return substring
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    impure elemental function sub(str,left,right,step) result(section)
@@ -8421,10 +8347,10 @@ end function expandtabs
 !!     integer,intent(in),optional :: step
 !!     type(unicode_type)          :: section
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    sub(3f) returns a substring from one column to another.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    str           the input string to return a section of
 !!    left          column number of str starting section of str to return.
 !!                  Defaults to 1 when STEP is positive, or right end of
@@ -8435,10 +8361,10 @@ end function expandtabs
 !!    step          step to take from left column to right column.
 !!                  Defaults to 1.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    section  The specified subsection of the input string
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample Program:
@@ -8479,13 +8405,13 @@ end function expandtabs
 !!     > reverse string:[jihgfedcba]
 !!     >
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!      adjustl(3f), adjustr(3f), repeat(3f), trim(3f), len_trim(3f), len(3f)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 impure elemental function sub(str,start,end,step) result(section)
 type(unicode_type),intent(in) :: str
@@ -9022,19 +8948,19 @@ end function oop_eq
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     READLINE(3f) - [M_unicode:IO] read a line from specified LUN into
 !!                    string up to line length limit
 !!                    (LICENSE:MIT)
 !!
-!!##SYNTAX
+!!### SYNTAX
 !!    function readline(lun,iostat) result(line)
 !!
 !!     integer,intent(in),optional  :: lun
 !!     integer,intent(out),optional :: iostat
 !!     type(unicode_type)           :: line
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Read a line of any length up to programming environment maximum
 !!    line length. Requires Fortran 2003+.
 !!
@@ -9050,16 +8976,16 @@ end function oop_eq
 !!    inefficient, as it could reallocate and allocate memory used for
 !!    the output string with each buffer read.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     LUN     optional LUN (Fortran logical I/O unit) number. Defaults
 !!             to stdin.
 !!     IOSTAT  status returned by READ(IOSTAT=IOS). If not zero, an error
 !!             occurred or an end-of-file or end-of-record was encountered.
-!!##RETURNS
+!!### RETURNS
 !!     LINE    line read.
 !!             if IOSTAT is not zero, LINE returns the I/O error message.
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!
 !!  Sample program:
@@ -9211,10 +9137,10 @@ end function oop_eq
 !! 32  116 111 32 111 116 104 101 114 115  ...
 !! 34  58
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 function readline(lun,iostat) result(line)
 
@@ -9260,11 +9186,11 @@ end function readline
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    slurp(3f) - [M_unicode:IO] read formatted UTF-8 file into a
 !!    TYPE(UNICODE_TYPE) string array
 !!    (LICENSE:MIT)
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   function slurp(filename,iomsg) result(text)
 !!
@@ -9275,7 +9201,7 @@ end function readline
 !!    character(len=*),intent(out),optional,allocatable :: iomsg
 !!
 !!    type(unicode_type),allocatable,intent(out)        :: text(:)
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Uses READLINE(3f) to read an entire formatted UTF-8 encoded file into
 !!    a TYPE(UNICODE_TYPE) string array, each line of the file becoming an
 !!    element of the output array.
@@ -9286,16 +9212,16 @@ end function readline
 !!    per line or in smaller units; as large files can consume unreasonable
 !!    amounts of memory.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!       filename   filename to read into memory. If the filename is absent
 !!                  stdin will be read.
 !!
 !!       iomsg      if an error occurs iomsg will contain an error message,
 !!                  else it will be a null string.
-!!##RETURNS
+!!### RETURNS
 !!       text       array of characters that holds contents of the file
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!   Sample program, which  creates test input file "inputfile" and
@@ -9378,9 +9304,9 @@ end function readline
 !!  > vatu u džepu nošnje.
 !!  >
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 function slurp(filename,iomsg) result(text)
 use,intrinsic :: iso_fortran_env, only : iostat_end
@@ -9457,12 +9383,12 @@ end function slurp
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    atoi(3f) - [M_strings:TYPE] function returns a 32-bit
 !!    integer value from a string
 !!    (LICENSE:PD)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!    pure elemental function atoi (string) result(val)
@@ -9470,17 +9396,17 @@ end function slurp
 !!     character(len=*),intent(in)              :: string
 !!     integer(kind=int32),intent(out) :: val
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    function atoi(3f) converts a string representing an integer value
 !!    to a numeric 32-bit integer value.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    str   holds string assumed to represent a numeric integer value
 !!
-!!##RETURNS
+!!### RETURNS
 !!    val   returned INTEGER.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!    Sample Program:
@@ -9517,10 +9443,10 @@ end function slurp
 !!   > STRING: 1 2 1 2 1 . 0  :VALUE: 1
 !!   > STRING: WHAT?          :VALUE: 0
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 pure elemental function atoi (string) result(val)    ! Convert STRING to an integer value
 integer(kind=int32) :: val
@@ -9566,27 +9492,27 @@ end function atoi
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     TRIMZEROS_(3fp) - [M_unicode:EDITING] Delete trailing zeros from
 !!     numeric decimal string
 !!     (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!     subroutine trimzeros_(str)
 !!
 !!      character(len=*)  :: str
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     TRIMZEROS_(3f) deletes trailing zeros from a string representing a
 !!     number. If the resulting string would end in a decimal point, one
 !!     trailing zero is added.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!     str   input string will be assumed to be a numeric value and have
 !!           trailing zeros removed
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!     Sample program:
@@ -9615,10 +9541,10 @@ end function atoi
 !!      > 12345
 !!      > 12345e3
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!     John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!     MIT
 subroutine trimzeros_(string)
 
@@ -9745,11 +9671,11 @@ end subroutine write_formatted
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    keyword_expand(3f) - [M_unicode] substitute HTML-like keywords with other strings
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!      function keyword_expand(string) result (expanded)
 !!
@@ -9768,7 +9694,7 @@ end subroutine write_formatted
 !!        ! or array
 !!        type(unicode_type),allocatable :: expanded(*)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Strings of the form <name> are replaced with another string.
 !!    Use this HTML-like syntax for purposes such as:
 !!
@@ -9792,21 +9718,21 @@ end subroutine write_formatted
 !!    More than one keyword may be enclosed. Numeric keywords are assumed
 !!    to be Unicode codepoints.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    string        case-sensitive input string  of form
 !!
 !!                      "arbitrary text<keyword>arbitrary text"
-!!##OUTPUT
+!!### OUTPUT
 !!                  A string with all "<keyword>" strings expanded
 !!                  or optionally left as-is
 !!
-!!##LIMITATIONS
+!!### LIMITATIONS
 !!    o you should use "<gt>" and "<lt>" instead of ">" and "<" in an string
 !!      processed by keyword_expand(3f) so that the raw mode will create correct
 !!      input for the keyword_expand(3f) function if read back in.
 !!    o keywords are case-sensitive
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!    Sample program
 !!
@@ -9866,13 +9792,13 @@ end subroutine write_formatted
 !!      > ADDING A CUSTOM SEQUENCE:
 !!      > \e[5mItems for Friday\e[25m
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban, 2021
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!    keyword_mode(3f), keyword_update(3f)
 function keyword_scalar_ut(string) result (expanded)
 type(unicode_type),intent(in)  :: string
@@ -9988,57 +9914,6 @@ enddo
 
 end subroutine kludge_bug
 
-!function keyword_key_scalar_ut(string) result (expanded)
-!type(unicode_type),intent(in)  :: string
-!type(unicode_type)             :: expanded
-!integer                        :: i
-!integer                        :: j
-!integer                        :: iout
-!integer                        :: place
-!integer,allocatable            :: ints(:)
-!integer                        :: letter
-!integer,parameter              :: gt=ichar('>'), lt=ichar('<')
-!character(len=:),allocatable   :: name
-!
-!   if(allocated(ints))deallocate(ints)
-!
-!   ! for now, longest name is 31 characters so make large enough to expand anything
-!   allocate(ints(31*(len(string)+2)))
-!
-!   iout=0
-!   do i=1,len(string)
-!      letter=string%codes(i)
-!      select case(letter)
-!       case(32:126)
-!         iout=iout+1
-!         ints(iout)=letter
-!       case(:-1)
-!       case default
-!
-!          call keyword_locate(entities,names(j),place)
-!         place=binary_search_int(entities%codes,letter)
-!
-!         if(place <= 0)then
-!            iout=iout+1
-!            ints(iout)=letter
-!         else
-!            iout=iout+1
-!            ints(iout)=lt
-!
-!            name=entities(place)%name
-!            do j=1,len_trim(name)
-!               iout=iout+1
-!               ints(iout)=ichar(name(j:j))
-!            enddo
-!
-!            iout=iout+1
-!            ints(iout)=gt
-!         endif
-!      end select
-!   enddo
-!   expanded%codes=ints(1:iout)
-!end function keyword_key_scalar_ut
-
 subroutine keyword_load_defaults()
 ! create a dictionary with character keywords, values, and value lengths
 ! using the routines for maintaining a list
@@ -10085,9 +9960,12 @@ integer :: i
    call keyword_update('s9',   '₉')  !  U+2089
 
    ! HTML entities
-   call init_entities()
-   do i=1,size(entities%name)
-      call keyword_update( trim(entities(i)%name), new_codes(entities(i)%codes) )
+   do i=1,size(entities_fixed%name)
+      if(entities_fixed(i)%codes(2)>=0)then
+         call keyword_update( trim(entities_fixed(i)%name), new_codes(entities_fixed(i)%codes) )
+      else
+         call keyword_update( trim(entities_fixed(i)%name), new_codes(entities_fixed(i)%codes(1:1)) )
+      endif
    enddo
 
    ! terminal control sequences
@@ -11689,12 +11567,12 @@ subroutine keyword_japanese()
 
 end subroutine keyword_japanese
 !>
-!!##NAME
+!!### NAME
 !!    keyword_mode(3f) - [M_unicode] select processing mode for output
 !!    from keyword_expand(3f)
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!     subroutine keyword_mode(action)
 !!
@@ -11702,12 +11580,12 @@ end subroutine keyword_japanese
 !!        !or
 !!        type(unicode_type),intent(in) :: action
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    When using the keyword_expand(3f) procedure turn the substitution of strings
 !!    associated with the keywords on or off. That is, turn off string
 !!    processing so keyword_expand(3f) just echos its input.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    ACTION  The current modes and actions supported are
 !!
 !!    raw_mode,raw        echo the input to keyword_expand(3f) as its output
@@ -11721,7 +11599,7 @@ end subroutine keyword_japanese
 !!    wipe                erase keyword dictionary
 !!    japanese            load in romaji-like built-in dictionary
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!    Sample program
 !!
@@ -11789,10 +11667,10 @@ end subroutine keyword_japanese
 !!      > zopf             [𝕫]      [𝕫]
 !!      > zscr             [𝓏]      [𝓏]
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban, 2021
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 subroutine keyword_mode_utf8(action)
 character(len=*),intent(in) :: action
@@ -11847,12 +11725,12 @@ subroutine keyword_wipe_dictionary()
 end subroutine keyword_wipe_dictionary
 
 !>
-!!##NAME
+!!### NAME
 !!    keyword_update(3f) - [M_unicode] update internal dictionary given
 !!    keyword and value
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!    subroutine keyword_update(key,val,plainval)
 !!
@@ -11864,10 +11742,10 @@ end subroutine keyword_wipe_dictionary
 !!        character(len=*),intent(in),optional  :: val
 !!        character(len=*),intent(in),optional  :: plainval
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Update internal dictionary in M_unicode(3f) module.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    key       name of keyword to add, replace, or delete from dictionary
 !!    val       if present add or replace value associated with keyword. If
 !!              not present remove keyword entry from dictionary.
@@ -11876,7 +11754,7 @@ end subroutine keyword_wipe_dictionary
 !!              "plain_mode" via keyword_action(3f). Defaults to the same
 !!              value as VAL.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!    Sample program
 !!
@@ -11930,10 +11808,10 @@ end subroutine keyword_wipe_dictionary
 !!      > CUSTOMIZED: <r>Apple</r>, <<<<Sky>>>>, \e[32mGrass\e[39m
 !!      > \e[0m
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban, 2021
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 subroutine keyword_update_ut(key)
 type(unicode_type),intent(in)          :: key
@@ -12554,19 +12432,23 @@ integer                                :: isz
 integer                                :: lngth
 integer                                :: nerr
 character(len=80)                      :: line
-   call init_entities()
    ! dump table to stdout
    if(.not.present(str))then
-      do i=1,size(entities)
-         call codepoints_to_utf8_str(entities(i)%codes,temp,nerr)
-         !gfortran bug
-         !write(stdout,'(*(g0))',advance='no')entities(i)%name, temp, ' '
-         !write(stdout,'(t25,"|",t1,*(i0:,","))',advance='no')entities(i)%codes
-         !write(stdout,'(2x,*("U+",z0:,","))')entities(i)%codes
+      do i=1,size(entities_fixed)
+         if(entities_fixed(i)%codes(2)>=0)then
+            call codepoints_to_utf8_str(entities_fixed(i)%codes,temp,nerr)
+         else
+            call codepoints_to_utf8_str(entities_fixed(i)%codes(1:1),temp,nerr)
+         endif
          line=' '
-         write(line,     '(*(g0))'             ) entities(i)%name,' ',temp
-         write(line(40:),'(*(i0:,","))'        ) entities(i)%codes
-         write(line(65:),'(2x,*("U+",z0:,","))') entities(i)%codes
+         write(line,     '(*(g0))'             ) entities_fixed(i)%name,' ',temp
+         if(entities_fixed(i)%codes(2)>=0)then
+            write(line(40:),'(*(i0:,","))'        ) entities_fixed(i)%codes
+            write(line(65:),'(2x,*("U+",z0:,","))') entities_fixed(i)%codes
+         else
+            write(line(40:),'(*(i0:,","))'        ) entities_fixed(i)%codes(1:1)
+            write(line(65:),'(2x,*("U+",z0:,","))') entities_fixed(i)%codes(1:1)
+         endif
          write(stdout,'(g0)')trim(line)
       enddo
       return
@@ -12579,7 +12461,7 @@ character(len=80)                      :: line
    i=0
    j=0
    lngth=size(str%codes)
-   scratch=entities%name
+   scratch=entities_fixed%name
    do
       i=i+1
       if(i > lngth ) exit
@@ -12604,8 +12486,13 @@ character(len=80)                      :: line
                pos=binary_search_chr(scratch,token)
                if(pos > 0)then
                j=j+1
-               isz=size(entities(pos)%codes)
-               string%codes(j:j+isz-1) = entities(pos)%codes
+               if(entities_fixed(i)%codes(2)>=0)then
+                  isz=size(entities_fixed(pos)%codes)
+                  string%codes(j:j+isz-1) = entities_fixed(pos)%codes
+               else
+                  isz=size(entities_fixed(pos)%codes(1:1))
+                  string%codes(j:j+isz-1) = entities_fixed(pos)%codes(1:1)
+               endif
                j=j+isz-1
                i=i+len(token)+1
                else ! no match so treat & as regular character
@@ -12630,2138 +12517,6 @@ type(unicode_type)            :: result
    call assign_str_char ( ustring, string ) !ustring=string
    result=expand_html_uu(ustring)
 end function expand_html_au
-!-----------------------------------------------------------------------------------------------------------------------------------
-subroutine init_entities()
-logical,save :: virgin=.true.
-   if(virgin)then
-      virgin=.false.
-      entities(1)     =  html_entities("AElig                          ",  [198])
-      entities(2)     =  html_entities("AMP                            ",  [38])
-      entities(3)     =  html_entities("Aacute                         ",  [193])
-      entities(4)     =  html_entities("Abreve                         ",  [258])
-      entities(5)     =  html_entities("Acirc                          ",  [194])
-      entities(6)     =  html_entities("Acy                            ",  [1040])
-      entities(7)     =  html_entities("Afr                            ",  [120068])
-      entities(8)     =  html_entities("Agrave                         ",  [192])
-      entities(9)     =  html_entities("Alpha                          ",  [913])
-      entities(10)    =  html_entities("Amacr                          ",  [256])
-      entities(11)    =  html_entities("And                            ",  [10835])
-      entities(12)    =  html_entities("Aogon                          ",  [260])
-      entities(13)    =  html_entities("Aopf                           ",  [120120])
-      entities(14)    =  html_entities("ApplyFunction                  ",  [8289])
-      entities(15)    =  html_entities("Aring                          ",  [197])
-      entities(16)    =  html_entities("Ascr                           ",  [119964])
-      entities(17)    =  html_entities("Assign                         ",  [8788])
-      entities(18)    =  html_entities("Atilde                         ",  [195])
-      entities(19)    =  html_entities("Auml                           ",  [196])
-      entities(20)    =  html_entities("Backslash                      ",  [8726])
-      entities(21)    =  html_entities("Barv                           ",  [10983])
-      entities(22)    =  html_entities("Barwed                         ",  [8966])
-      entities(23)    =  html_entities("Bcy                            ",  [1041])
-      entities(24)    =  html_entities("Because                        ",  [8757])
-      entities(25)    =  html_entities("Bernoullis                     ",  [8492])
-      entities(26)    =  html_entities("Beta                           ",  [914])
-      entities(27)    =  html_entities("Bfr                            ",  [120069])
-      entities(28)    =  html_entities("Bopf                           ",  [120121])
-      entities(29)    =  html_entities("Breve                          ",  [728])
-      entities(30)    =  html_entities("Bscr                           ",  [8492])
-      entities(31)    =  html_entities("Bumpeq                         ",  [8782])
-      entities(32)    =  html_entities("CHcy                           ",  [1063])
-      entities(33)    =  html_entities("COPY                           ",  [169])
-      entities(34)    =  html_entities("Cacute                         ",  [262])
-      entities(35)    =  html_entities("Cap                            ",  [8914])
-      entities(36)    =  html_entities("CapitalDifferentialD           ",  [8517])
-      entities(37)    =  html_entities("Cayleys                        ",  [8493])
-      entities(38)    =  html_entities("Ccaron                         ",  [268])
-      entities(39)    =  html_entities("Ccedil                         ",  [199])
-      entities(40)    =  html_entities("Ccirc                          ",  [264])
-      entities(41)    =  html_entities("Cconint                        ",  [8752])
-      entities(42)    =  html_entities("Cdot                           ",  [266])
-      entities(43)    =  html_entities("Cedilla                        ",  [184])
-      entities(44)    =  html_entities("CenterDot                      ",  [183])
-      entities(45)    =  html_entities("Cfr                            ",  [8493])
-      entities(46)    =  html_entities("Chi                            ",  [935])
-      entities(47)    =  html_entities("CircleDot                      ",  [8857])
-      entities(48)    =  html_entities("CircleMinus                    ",  [8854])
-      entities(49)    =  html_entities("CirclePlus                     ",  [8853])
-      entities(50)    =  html_entities("CircleTimes                    ",  [8855])
-      entities(51)    =  html_entities("ClockwiseContourIntegral       ",  [8754])
-      entities(52)    =  html_entities("CloseCurlyDoubleQuote          ",  [8221])
-      entities(53)    =  html_entities("CloseCurlyQuote                ",  [8217])
-      entities(54)    =  html_entities("Colon                          ",  [8759])
-      entities(55)    =  html_entities("Colone                         ",  [10868])
-      entities(56)    =  html_entities("Congruent                      ",  [8801])
-      entities(57)    =  html_entities("Conint                         ",  [8751])
-      entities(58)    =  html_entities("ContourIntegral                ",  [8750])
-      entities(59)    =  html_entities("Copf                           ",  [8450])
-      entities(60)    =  html_entities("Coproduct                      ",  [8720])
-      entities(61)    =  html_entities("CounterClockwiseContourIntegral",  [8755])
-      entities(62)    =  html_entities("Cross                          ",  [10799])
-      entities(63)    =  html_entities("Cscr                           ",  [119966])
-      entities(64)    =  html_entities("Cup                            ",  [8915])
-      entities(65)    =  html_entities("CupCap                         ",  [8781])
-      entities(66)    =  html_entities("DD                             ",  [8517])
-      entities(67)    =  html_entities("DDotrahd                       ",  [10513])
-      entities(68)    =  html_entities("DJcy                           ",  [1026])
-      entities(69)    =  html_entities("DScy                           ",  [1029])
-      entities(70)    =  html_entities("DZcy                           ",  [1039])
-      entities(71)    =  html_entities("Dagger                         ",  [8225])
-      entities(72)    =  html_entities("Darr                           ",  [8609])
-      entities(73)    =  html_entities("Dashv                          ",  [10980])
-      entities(74)    =  html_entities("Dcaron                         ",  [270])
-      entities(75)    =  html_entities("Dcy                            ",  [1044])
-      entities(76)    =  html_entities("Del                            ",  [8711])
-      entities(77)    =  html_entities("Delta                          ",  [916])
-      entities(78)    =  html_entities("Dfr                            ",  [120071])
-      entities(79)    =  html_entities("DiacriticalAcute               ",  [180])
-      entities(80)    =  html_entities("DiacriticalDot                 ",  [729])
-      entities(81)    =  html_entities("DiacriticalDoubleAcute         ",  [733])
-      entities(82)    =  html_entities("DiacriticalGrave               ",  [96])
-      entities(83)    =  html_entities("DiacriticalTilde               ",  [732])
-      entities(84)    =  html_entities("Diamond                        ",  [8900])
-      entities(85)    =  html_entities("DifferentialD                  ",  [8518])
-      entities(86)    =  html_entities("Dopf                           ",  [120123])
-      entities(87)    =  html_entities("Dot                            ",  [168])
-      entities(88)    =  html_entities("DotDot                         ",  [8412])
-      entities(89)    =  html_entities("DotEqual                       ",  [8784])
-      entities(90)    =  html_entities("DoubleContourIntegral          ",  [8751])
-      entities(91)    =  html_entities("DoubleDot                      ",  [168])
-      entities(92)    =  html_entities("DoubleDownArrow                ",  [8659])
-      entities(93)    =  html_entities("DoubleLeftArrow                ",  [8656])
-      entities(94)    =  html_entities("DoubleLeftRightArrow           ",  [8660])
-      entities(95)    =  html_entities("DoubleLeftTee                  ",  [10980])
-      entities(96)    =  html_entities("DoubleLongLeftArrow            ",  [10232])
-      entities(97)    =  html_entities("DoubleLongLeftRightArrow       ",  [10234])
-      entities(98)    =  html_entities("DoubleLongRightArrow           ",  [10233])
-      entities(99)    =  html_entities("DoubleRightArrow               ",  [8658])
-      entities(100)   =  html_entities("DoubleRightTee                 ",  [8872])
-      entities(101)   =  html_entities("DoubleUpArrow                  ",  [8657])
-      entities(102)   =  html_entities("DoubleUpDownArrow              ",  [8661])
-      entities(103)   =  html_entities("DoubleVerticalBar              ",  [8741])
-      entities(104)   =  html_entities("DownArrow                      ",  [8595])
-      entities(105)   =  html_entities("DownArrowBar                   ",  [10515])
-      entities(106)   =  html_entities("DownArrowUpArrow               ",  [8693])
-      entities(107)   =  html_entities("DownBreve                      ",  [785])
-      entities(108)   =  html_entities("DownLeftRightVector            ",  [10576])
-      entities(109)   =  html_entities("DownLeftTeeVector              ",  [10590])
-      entities(110)   =  html_entities("DownLeftVector                 ",  [8637])
-      entities(111)   =  html_entities("DownLeftVectorBar              ",  [10582])
-      entities(112)   =  html_entities("DownRightTeeVector             ",  [10591])
-      entities(113)   =  html_entities("DownRightVector                ",  [8641])
-      entities(114)   =  html_entities("DownRightVectorBar             ",  [10583])
-      entities(115)   =  html_entities("DownTee                        ",  [8868])
-      entities(116)   =  html_entities("DownTeeArrow                   ",  [8615])
-      entities(117)   =  html_entities("Downarrow                      ",  [8659])
-      entities(118)   =  html_entities("Dscr                           ",  [119967])
-      entities(119)   =  html_entities("Dstrok                         ",  [272])
-      entities(120)   =  html_entities("ENG                            ",  [330])
-      entities(121)   =  html_entities("ETH                            ",  [208])
-      entities(122)   =  html_entities("Eacute                         ",  [201])
-      entities(123)   =  html_entities("Ecaron                         ",  [282])
-      entities(124)   =  html_entities("Ecirc                          ",  [202])
-      entities(125)   =  html_entities("Ecy                            ",  [1069])
-      entities(126)   =  html_entities("Edot                           ",  [278])
-      entities(127)   =  html_entities("Efr                            ",  [120072])
-      entities(128)   =  html_entities("Egrave                         ",  [200])
-      entities(129)   =  html_entities("Element                        ",  [8712])
-      entities(130)   =  html_entities("Emacr                          ",  [274])
-      entities(131)   =  html_entities("EmptySmallSquare               ",  [9723])
-      entities(132)   =  html_entities("EmptyVerySmallSquare           ",  [9643])
-      entities(133)   =  html_entities("Eogon                          ",  [280])
-      entities(134)   =  html_entities("Eopf                           ",  [120124])
-      entities(135)   =  html_entities("Epsilon                        ",  [917])
-      entities(136)   =  html_entities("Equal                          ",  [10869])
-      entities(137)   =  html_entities("EqualTilde                     ",  [8770])
-      entities(138)   =  html_entities("Equilibrium                    ",  [8652])
-      entities(139)   =  html_entities("Escr                           ",  [8496])
-      entities(140)   =  html_entities("Esim                           ",  [10867])
-      entities(141)   =  html_entities("Eta                            ",  [919])
-      entities(142)   =  html_entities("Euml                           ",  [203])
-      entities(143)   =  html_entities("Exists                         ",  [8707])
-      entities(144)   =  html_entities("ExponentialE                   ",  [8519])
-      entities(145)   =  html_entities("Fcy                            ",  [1060])
-      entities(146)   =  html_entities("Ffr                            ",  [120073])
-      entities(147)   =  html_entities("FilledSmallSquare              ",  [9724])
-      entities(148)   =  html_entities("FilledVerySmallSquare          ",  [9642])
-      entities(149)   =  html_entities("Fopf                           ",  [120125])
-      entities(150)   =  html_entities("ForAll                         ",  [8704])
-      entities(151)   =  html_entities("Fouriertrf                     ",  [8497])
-      entities(152)   =  html_entities("Fscr                           ",  [8497])
-      entities(153)   =  html_entities("GJcy                           ",  [1027])
-      entities(154)   =  html_entities("GT                             ",  [62])
-      entities(155)   =  html_entities("Gamma                          ",  [915])
-      entities(156)   =  html_entities("Gammad                         ",  [988])
-      entities(157)   =  html_entities("Gbreve                         ",  [286])
-      entities(158)   =  html_entities("Gcedil                         ",  [290])
-      entities(159)   =  html_entities("Gcirc                          ",  [284])
-      entities(160)   =  html_entities("Gcy                            ",  [1043])
-      entities(161)   =  html_entities("Gdot                           ",  [288])
-      entities(162)   =  html_entities("Gfr                            ",  [120074])
-      entities(163)   =  html_entities("Gg                             ",  [8921])
-      entities(164)   =  html_entities("Gopf                           ",  [120126])
-      entities(165)   =  html_entities("GreaterEqual                   ",  [8805])
-      entities(166)   =  html_entities("GreaterEqualLess               ",  [8923])
-      entities(167)   =  html_entities("GreaterFullEqual               ",  [8807])
-      entities(168)   =  html_entities("GreaterGreater                 ",  [10914])
-      entities(169)   =  html_entities("GreaterLess                    ",  [8823])
-      entities(170)   =  html_entities("GreaterSlantEqual              ",  [10878])
-      entities(171)   =  html_entities("GreaterTilde                   ",  [8819])
-      entities(172)   =  html_entities("Gscr                           ",  [119970])
-      entities(173)   =  html_entities("Gt                             ",  [8811])
-      entities(174)   =  html_entities("HARDcy                         ",  [1066])
-      entities(175)   =  html_entities("Hacek                          ",  [711])
-      entities(176)   =  html_entities("Hat                            ",  [94])
-      entities(177)   =  html_entities("Hcirc                          ",  [292])
-      entities(178)   =  html_entities("Hfr                            ",  [8460])
-      entities(179)   =  html_entities("HilbertSpace                   ",  [8459])
-      entities(180)   =  html_entities("Hopf                           ",  [8461])
-      entities(181)   =  html_entities("HorizontalLine                 ",  [9472])
-      entities(182)   =  html_entities("Hscr                           ",  [8459])
-      entities(183)   =  html_entities("Hstrok                         ",  [294])
-      entities(184)   =  html_entities("HumpDownHump                   ",  [8782])
-      entities(185)   =  html_entities("HumpEqual                      ",  [8783])
-      entities(186)   =  html_entities("IEcy                           ",  [1045])
-      entities(187)   =  html_entities("IJlig                          ",  [306])
-      entities(188)   =  html_entities("IOcy                           ",  [1025])
-      entities(189)   =  html_entities("Iacute                         ",  [205])
-      entities(190)   =  html_entities("Icirc                          ",  [206])
-      entities(191)   =  html_entities("Icy                            ",  [1048])
-      entities(192)   =  html_entities("Idot                           ",  [304])
-      entities(193)   =  html_entities("Ifr                            ",  [8465])
-      entities(194)   =  html_entities("Igrave                         ",  [204])
-      entities(195)   =  html_entities("Im                             ",  [8465])
-      entities(196)   =  html_entities("Imacr                          ",  [298])
-      entities(197)   =  html_entities("ImaginaryI                     ",  [8520])
-      entities(198)   =  html_entities("Implies                        ",  [8658])
-      entities(199)   =  html_entities("Int                            ",  [8748])
-      entities(200)   =  html_entities("Integral                       ",  [8747])
-      entities(201)   =  html_entities("Intersection                   ",  [8898])
-      entities(202)   =  html_entities("InvisibleComma                 ",  [8291])
-      entities(203)   =  html_entities("InvisibleTimes                 ",  [8290])
-      entities(204)   =  html_entities("Iogon                          ",  [302])
-      entities(205)   =  html_entities("Iopf                           ",  [120128])
-      entities(206)   =  html_entities("Iota                           ",  [921])
-      entities(207)   =  html_entities("Iscr                           ",  [8464])
-      entities(208)   =  html_entities("Itilde                         ",  [296])
-      entities(209)   =  html_entities("Iukcy                          ",  [1030])
-      entities(210)   =  html_entities("Iuml                           ",  [207])
-      entities(211)   =  html_entities("Jcirc                          ",  [308])
-      entities(212)   =  html_entities("Jcy                            ",  [1049])
-      entities(213)   =  html_entities("Jfr                            ",  [120077])
-      entities(214)   =  html_entities("Jopf                           ",  [120129])
-      entities(215)   =  html_entities("Jscr                           ",  [119973])
-      entities(216)   =  html_entities("Jsercy                         ",  [1032])
-      entities(217)   =  html_entities("Jukcy                          ",  [1028])
-      entities(218)   =  html_entities("KHcy                           ",  [1061])
-      entities(219)   =  html_entities("KJcy                           ",  [1036])
-      entities(220)   =  html_entities("Kappa                          ",  [922])
-      entities(221)   =  html_entities("Kcedil                         ",  [310])
-      entities(222)   =  html_entities("Kcy                            ",  [1050])
-      entities(223)   =  html_entities("Kfr                            ",  [120078])
-      entities(224)   =  html_entities("Kopf                           ",  [120130])
-      entities(225)   =  html_entities("Kscr                           ",  [119974])
-      entities(226)   =  html_entities("LJcy                           ",  [1033])
-      entities(227)   =  html_entities("LT                             ",  [60])
-      entities(228)   =  html_entities("Lacute                         ",  [313])
-      entities(229)   =  html_entities("Lambda                         ",  [923])
-      entities(230)   =  html_entities("Lang                           ",  [10218])
-      entities(231)   =  html_entities("Laplacetrf                     ",  [8466])
-      entities(232)   =  html_entities("Larr                           ",  [8606])
-      entities(233)   =  html_entities("Lcaron                         ",  [317])
-      entities(234)   =  html_entities("Lcedil                         ",  [315])
-      entities(235)   =  html_entities("Lcy                            ",  [1051])
-      entities(236)   =  html_entities("LeftAngleBracket               ",  [10216])
-      entities(237)   =  html_entities("LeftArrow                      ",  [8592])
-      entities(238)   =  html_entities("LeftArrowBar                   ",  [8676])
-      entities(239)   =  html_entities("LeftArrowRightArrow            ",  [8646])
-      entities(240)   =  html_entities("LeftCeiling                    ",  [8968])
-      entities(241)   =  html_entities("LeftDoubleBracket              ",  [10214])
-      entities(242)   =  html_entities("LeftDownTeeVector              ",  [10593])
-      entities(243)   =  html_entities("LeftDownVector                 ",  [8643])
-      entities(244)   =  html_entities("LeftDownVectorBar              ",  [10585])
-      entities(245)   =  html_entities("LeftFloor                      ",  [8970])
-      entities(246)   =  html_entities("LeftRightArrow                 ",  [8596])
-      entities(247)   =  html_entities("LeftRightVector                ",  [10574])
-      entities(248)   =  html_entities("LeftTee                        ",  [8867])
-      entities(249)   =  html_entities("LeftTeeArrow                   ",  [8612])
-      entities(250)   =  html_entities("LeftTeeVector                  ",  [10586])
-      entities(251)   =  html_entities("LeftTriangle                   ",  [8882])
-      entities(252)   =  html_entities("LeftTriangleBar                ",  [10703])
-      entities(253)   =  html_entities("LeftTriangleEqual              ",  [8884])
-      entities(254)   =  html_entities("LeftUpDownVector               ",  [10577])
-      entities(255)   =  html_entities("LeftUpTeeVector                ",  [10592])
-      entities(256)   =  html_entities("LeftUpVector                   ",  [8639])
-      entities(257)   =  html_entities("LeftUpVectorBar                ",  [10584])
-      entities(258)   =  html_entities("LeftVector                     ",  [8636])
-      entities(259)   =  html_entities("LeftVectorBar                  ",  [10578])
-      entities(260)   =  html_entities("Leftarrow                      ",  [8656])
-      entities(261)   =  html_entities("Leftrightarrow                 ",  [8660])
-      entities(262)   =  html_entities("LessEqualGreater               ",  [8922])
-      entities(263)   =  html_entities("LessFullEqual                  ",  [8806])
-      entities(264)   =  html_entities("LessGreater                    ",  [8822])
-      entities(265)   =  html_entities("LessLess                       ",  [10913])
-      entities(266)   =  html_entities("LessSlantEqual                 ",  [10877])
-      entities(267)   =  html_entities("LessTilde                      ",  [8818])
-      entities(268)   =  html_entities("Lfr                            ",  [120079])
-      entities(269)   =  html_entities("Ll                             ",  [8920])
-      entities(270)   =  html_entities("Lleftarrow                     ",  [8666])
-      entities(271)   =  html_entities("Lmidot                         ",  [319])
-      entities(272)   =  html_entities("LongLeftArrow                  ",  [10229])
-      entities(273)   =  html_entities("LongLeftRightArrow             ",  [10231])
-      entities(274)   =  html_entities("LongRightArrow                 ",  [10230])
-      entities(275)   =  html_entities("Longleftarrow                  ",  [10232])
-      entities(276)   =  html_entities("Longleftrightarrow             ",  [10234])
-      entities(277)   =  html_entities("Longrightarrow                 ",  [10233])
-      entities(278)   =  html_entities("Lopf                           ",  [120131])
-      entities(279)   =  html_entities("LowerLeftArrow                 ",  [8601])
-      entities(280)   =  html_entities("LowerRightArrow                ",  [8600])
-      entities(281)   =  html_entities("Lscr                           ",  [8466])
-      entities(282)   =  html_entities("Lsh                            ",  [8624])
-      entities(283)   =  html_entities("Lstrok                         ",  [321])
-      entities(284)   =  html_entities("Lt                             ",  [8810])
-      entities(285)   =  html_entities("Map                            ",  [10501])
-      entities(286)   =  html_entities("Mcy                            ",  [1052])
-      entities(287)   =  html_entities("MediumSpace                    ",  [8287])
-      entities(288)   =  html_entities("Mellintrf                      ",  [8499])
-      entities(289)   =  html_entities("Mfr                            ",  [120080])
-      entities(290)   =  html_entities("MinusPlus                      ",  [8723])
-      entities(291)   =  html_entities("Mopf                           ",  [120132])
-      entities(292)   =  html_entities("Mscr                           ",  [8499])
-      entities(293)   =  html_entities("Mu                             ",  [924])
-      entities(294)   =  html_entities("NJcy                           ",  [1034])
-      entities(295)   =  html_entities("Nacute                         ",  [323])
-      entities(296)   =  html_entities("Ncaron                         ",  [327])
-      entities(297)   =  html_entities("Ncedil                         ",  [325])
-      entities(298)   =  html_entities("Ncy                            ",  [1053])
-      entities(299)   =  html_entities("NegativeMediumSpace            ",  [8203])
-      entities(300)   =  html_entities("NegativeThickSpace             ",  [8203])
-      entities(301)   =  html_entities("NegativeThinSpace              ",  [8203])
-      entities(302)   =  html_entities("NegativeVeryThinSpace          ",  [8203])
-      entities(303)   =  html_entities("NestedGreaterGreater           ",  [8811])
-      entities(304)   =  html_entities("NestedLessLess                 ",  [8810])
-      entities(305)   =  html_entities("NewLine                        ",  [10])
-      entities(306)   =  html_entities("Nfr                            ",  [120081])
-      entities(307)   =  html_entities("NoBreak                        ",  [8288])
-      entities(308)   =  html_entities("NonBreakingSpace               ",  [160])
-      entities(309)   =  html_entities("Nopf                           ",  [8469])
-      entities(310)   =  html_entities("Not                            ",  [10988])
-      entities(311)   =  html_entities("NotCongruent                   ",  [8802])
-      entities(312)   =  html_entities("NotCupCap                      ",  [8813])
-      entities(313)   =  html_entities("NotDoubleVerticalBar           ",  [8742])
-      entities(314)   =  html_entities("NotElement                     ",  [8713])
-      entities(315)   =  html_entities("NotEqual                       ",  [8800])
-      entities(316)   =  html_entities("NotEqualTilde                  ",  [8770,     824])
-      entities(317)   =  html_entities("NotExists                      ",  [8708])
-      entities(318)   =  html_entities("NotGreater                     ",  [8815])
-      entities(319)   =  html_entities("NotGreaterEqual                ",  [8817])
-      entities(320)   =  html_entities("NotGreaterFullEqual            ",  [8807,     824])
-      entities(321)   =  html_entities("NotGreaterGreater              ",  [8811,     824])
-      entities(322)   =  html_entities("NotGreaterLess                 ",  [8825])
-      entities(323)   =  html_entities("NotGreaterSlantEqual           ",  [10878,    824])
-      entities(324)   =  html_entities("NotGreaterTilde                ",  [8821])
-      entities(325)   =  html_entities("NotHumpDownHump                ",  [8782,     824])
-      entities(326)   =  html_entities("NotHumpEqual                   ",  [8783,     824])
-      entities(327)   =  html_entities("NotLeftTriangle                ",  [8938])
-      entities(328)   =  html_entities("NotLeftTriangleBar             ",  [10703,    824])
-      entities(329)   =  html_entities("NotLeftTriangleEqual           ",  [8940])
-      entities(330)   =  html_entities("NotLess                        ",  [8814])
-      entities(331)   =  html_entities("NotLessEqual                   ",  [8816])
-      entities(332)   =  html_entities("NotLessGreater                 ",  [8824])
-      entities(333)   =  html_entities("NotLessLess                    ",  [8810,     824])
-      entities(334)   =  html_entities("NotLessSlantEqual              ",  [10877,    824])
-      entities(335)   =  html_entities("NotLessTilde                   ",  [8820])
-      entities(336)   =  html_entities("NotNestedGreaterGreater        ",  [10914,    824])
-      entities(337)   =  html_entities("NotNestedLessLess              ",  [10913,    824])
-      entities(338)   =  html_entities("NotPrecedes                    ",  [8832])
-      entities(339)   =  html_entities("NotPrecedesEqual               ",  [10927,    824])
-      entities(340)   =  html_entities("NotPrecedesSlantEqual          ",  [8928])
-      entities(341)   =  html_entities("NotReverseElement              ",  [8716])
-      entities(342)   =  html_entities("NotRightTriangle               ",  [8939])
-      entities(343)   =  html_entities("NotRightTriangleBar            ",  [10704,    824])
-      entities(344)   =  html_entities("NotRightTriangleEqual          ",  [8941])
-      entities(345)   =  html_entities("NotSquareSubset                ",  [8847,     824])
-      entities(346)   =  html_entities("NotSquareSubsetEqual           ",  [8930])
-      entities(347)   =  html_entities("NotSquareSuperset              ",  [8848,     824])
-      entities(348)   =  html_entities("NotSquareSupersetEqual         ",  [8931])
-      entities(349)   =  html_entities("NotSubset                      ",  [8834,     8402])
-      entities(350)   =  html_entities("NotSubsetEqual                 ",  [8840])
-      entities(351)   =  html_entities("NotSucceeds                    ",  [8833])
-      entities(352)   =  html_entities("NotSucceedsEqual               ",  [10928,    824])
-      entities(353)   =  html_entities("NotSucceedsSlantEqual          ",  [8929])
-      entities(354)   =  html_entities("NotSucceedsTilde               ",  [8831,     824])
-      entities(355)   =  html_entities("NotSuperset                    ",  [8835,     8402])
-      entities(356)   =  html_entities("NotSupersetEqual               ",  [8841])
-      entities(357)   =  html_entities("NotTilde                       ",  [8769])
-      entities(358)   =  html_entities("NotTildeEqual                  ",  [8772])
-      entities(359)   =  html_entities("NotTildeFullEqual              ",  [8775])
-      entities(360)   =  html_entities("NotTildeTilde                  ",  [8777])
-      entities(361)   =  html_entities("NotVerticalBar                 ",  [8740])
-      entities(362)   =  html_entities("Nscr                           ",  [119977])
-      entities(363)   =  html_entities("Ntilde                         ",  [209])
-      entities(364)   =  html_entities("Nu                             ",  [925])
-      entities(365)   =  html_entities("OElig                          ",  [338])
-      entities(366)   =  html_entities("Oacute                         ",  [211])
-      entities(367)   =  html_entities("Ocirc                          ",  [212])
-      entities(368)   =  html_entities("Ocy                            ",  [1054])
-      entities(369)   =  html_entities("Odblac                         ",  [336])
-      entities(370)   =  html_entities("Ofr                            ",  [120082])
-      entities(371)   =  html_entities("Ograve                         ",  [210])
-      entities(372)   =  html_entities("Omacr                          ",  [332])
-      entities(373)   =  html_entities("Omega                          ",  [937])
-      entities(374)   =  html_entities("Omicron                        ",  [927])
-      entities(375)   =  html_entities("Oopf                           ",  [120134])
-      entities(376)   =  html_entities("OpenCurlyDoubleQuote           ",  [8220])
-      entities(377)   =  html_entities("OpenCurlyQuote                 ",  [8216])
-      entities(378)   =  html_entities("Or                             ",  [10836])
-      entities(379)   =  html_entities("Oscr                           ",  [119978])
-      entities(380)   =  html_entities("Oslash                         ",  [216])
-      entities(381)   =  html_entities("Otilde                         ",  [213])
-      entities(382)   =  html_entities("Otimes                         ",  [10807])
-      entities(383)   =  html_entities("Ouml                           ",  [214])
-      entities(384)   =  html_entities("OverBar                        ",  [8254])
-      entities(385)   =  html_entities("OverBrace                      ",  [9182])
-      entities(386)   =  html_entities("OverBracket                    ",  [9140])
-      entities(387)   =  html_entities("OverParenthesis                ",  [9180])
-      entities(388)   =  html_entities("PartialD                       ",  [8706])
-      entities(389)   =  html_entities("Pcy                            ",  [1055])
-      entities(390)   =  html_entities("Pfr                            ",  [120083])
-      entities(391)   =  html_entities("Phi                            ",  [934])
-      entities(392)   =  html_entities("Pi                             ",  [928])
-      entities(393)   =  html_entities("PlusMinus                      ",  [177])
-      entities(394)   =  html_entities("Poincareplane                  ",  [8460])
-      entities(395)   =  html_entities("Popf                           ",  [8473])
-      entities(396)   =  html_entities("Pr                             ",  [10939])
-      entities(397)   =  html_entities("Precedes                       ",  [8826])
-      entities(398)   =  html_entities("PrecedesEqual                  ",  [10927])
-      entities(399)   =  html_entities("PrecedesSlantEqual             ",  [8828])
-      entities(400)   =  html_entities("PrecedesTilde                  ",  [8830])
-      entities(401)   =  html_entities("Prime                          ",  [8243])
-      entities(402)   =  html_entities("Product                        ",  [8719])
-      entities(403)   =  html_entities("Proportion                     ",  [8759])
-      entities(404)   =  html_entities("Proportional                   ",  [8733])
-      entities(405)   =  html_entities("Pscr                           ",  [119979])
-      entities(406)   =  html_entities("Psi                            ",  [936])
-      entities(407)   =  html_entities("QUOT                           ",  [34])
-      entities(408)   =  html_entities("Qfr                            ",  [120084])
-      entities(409)   =  html_entities("Qopf                           ",  [8474])
-      entities(410)   =  html_entities("Qscr                           ",  [119980])
-      entities(411)   =  html_entities("RBarr                          ",  [10512])
-      entities(412)   =  html_entities("REG                            ",  [174])
-      entities(413)   =  html_entities("Racute                         ",  [340])
-      entities(414)   =  html_entities("Rang                           ",  [10219])
-      entities(415)   =  html_entities("Rarr                           ",  [8608])
-      entities(416)   =  html_entities("Rarrtl                         ",  [10518])
-      entities(417)   =  html_entities("Rcaron                         ",  [344])
-      entities(418)   =  html_entities("Rcedil                         ",  [342])
-      entities(419)   =  html_entities("Rcy                            ",  [1056])
-      entities(420)   =  html_entities("Re                             ",  [8476])
-      entities(421)   =  html_entities("ReverseElement                 ",  [8715])
-      entities(422)   =  html_entities("ReverseEquilibrium             ",  [8651])
-      entities(423)   =  html_entities("ReverseUpEquilibrium           ",  [10607])
-      entities(424)   =  html_entities("Rfr                            ",  [8476])
-      entities(425)   =  html_entities("Rho                            ",  [929])
-      entities(426)   =  html_entities("RightAngleBracket              ",  [10217])
-      entities(427)   =  html_entities("RightArrow                     ",  [8594])
-      entities(428)   =  html_entities("RightArrowBar                  ",  [8677])
-      entities(429)   =  html_entities("RightArrowLeftArrow            ",  [8644])
-      entities(430)   =  html_entities("RightCeiling                   ",  [8969])
-      entities(431)   =  html_entities("RightDoubleBracket             ",  [10215])
-      entities(432)   =  html_entities("RightDownTeeVector             ",  [10589])
-      entities(433)   =  html_entities("RightDownVector                ",  [8642])
-      entities(434)   =  html_entities("RightDownVectorBar             ",  [10581])
-      entities(435)   =  html_entities("RightFloor                     ",  [8971])
-      entities(436)   =  html_entities("RightTee                       ",  [8866])
-      entities(437)   =  html_entities("RightTeeArrow                  ",  [8614])
-      entities(438)   =  html_entities("RightTeeVector                 ",  [10587])
-      entities(439)   =  html_entities("RightTriangle                  ",  [8883])
-      entities(440)   =  html_entities("RightTriangleBar               ",  [10704])
-      entities(441)   =  html_entities("RightTriangleEqual             ",  [8885])
-      entities(442)   =  html_entities("RightUpDownVector              ",  [10575])
-      entities(443)   =  html_entities("RightUpTeeVector               ",  [10588])
-      entities(444)   =  html_entities("RightUpVector                  ",  [8638])
-      entities(445)   =  html_entities("RightUpVectorBar               ",  [10580])
-      entities(446)   =  html_entities("RightVector                    ",  [8640])
-      entities(447)   =  html_entities("RightVectorBar                 ",  [10579])
-      entities(448)   =  html_entities("Rightarrow                     ",  [8658])
-      entities(449)   =  html_entities("Ropf                           ",  [8477])
-      entities(450)   =  html_entities("RoundImplies                   ",  [10608])
-      entities(451)   =  html_entities("Rrightarrow                    ",  [8667])
-      entities(452)   =  html_entities("Rscr                           ",  [8475])
-      entities(453)   =  html_entities("Rsh                            ",  [8625])
-      entities(454)   =  html_entities("RuleDelayed                    ",  [10740])
-      entities(455)   =  html_entities("SHCHcy                         ",  [1065])
-      entities(456)   =  html_entities("SHcy                           ",  [1064])
-      entities(457)   =  html_entities("SOFTcy                         ",  [1068])
-      entities(458)   =  html_entities("Sacute                         ",  [346])
-      entities(459)   =  html_entities("Sc                             ",  [10940])
-      entities(460)   =  html_entities("Scaron                         ",  [352])
-      entities(461)   =  html_entities("Scedil                         ",  [350])
-      entities(462)   =  html_entities("Scirc                          ",  [348])
-      entities(463)   =  html_entities("Scy                            ",  [1057])
-      entities(464)   =  html_entities("Sfr                            ",  [120086])
-      entities(465)   =  html_entities("ShortDownArrow                 ",  [8595])
-      entities(466)   =  html_entities("ShortLeftArrow                 ",  [8592])
-      entities(467)   =  html_entities("ShortRightArrow                ",  [8594])
-      entities(468)   =  html_entities("ShortUpArrow                   ",  [8593])
-      entities(469)   =  html_entities("Sigma                          ",  [931])
-      entities(470)   =  html_entities("SmallCircle                    ",  [8728])
-      entities(471)   =  html_entities("Sopf                           ",  [120138])
-      entities(472)   =  html_entities("Sqrt                           ",  [8730])
-      entities(473)   =  html_entities("Square                         ",  [9633])
-      entities(474)   =  html_entities("SquareIntersection             ",  [8851])
-      entities(475)   =  html_entities("SquareSubset                   ",  [8847])
-      entities(476)   =  html_entities("SquareSubsetEqual              ",  [8849])
-      entities(477)   =  html_entities("SquareSuperset                 ",  [8848])
-      entities(478)   =  html_entities("SquareSupersetEqual            ",  [8850])
-      entities(479)   =  html_entities("SquareUnion                    ",  [8852])
-      entities(480)   =  html_entities("Sscr                           ",  [119982])
-      entities(481)   =  html_entities("Star                           ",  [8902])
-      entities(482)   =  html_entities("Sub                            ",  [8912])
-      entities(483)   =  html_entities("Subset                         ",  [8912])
-      entities(484)   =  html_entities("SubsetEqual                    ",  [8838])
-      entities(485)   =  html_entities("Succeeds                       ",  [8827])
-      entities(486)   =  html_entities("SucceedsEqual                  ",  [10928])
-      entities(487)   =  html_entities("SucceedsSlantEqual             ",  [8829])
-      entities(488)   =  html_entities("SucceedsTilde                  ",  [8831])
-      entities(489)   =  html_entities("SuchThat                       ",  [8715])
-      entities(490)   =  html_entities("Sum                            ",  [8721])
-      entities(491)   =  html_entities("Sup                            ",  [8913])
-      entities(492)   =  html_entities("Superset                       ",  [8835])
-      entities(493)   =  html_entities("SupersetEqual                  ",  [8839])
-      entities(494)   =  html_entities("Supset                         ",  [8913])
-      entities(495)   =  html_entities("THORN                          ",  [222])
-      entities(496)   =  html_entities("TRADE                          ",  [8482])
-      entities(497)   =  html_entities("TSHcy                          ",  [1035])
-      entities(498)   =  html_entities("TScy                           ",  [1062])
-      entities(499)   =  html_entities("Tab                            ",  [9])
-      entities(500)   =  html_entities("Tau                            ",  [932])
-      entities(501)   =  html_entities("Tcaron                         ",  [356])
-      entities(502)   =  html_entities("Tcedil                         ",  [354])
-      entities(503)   =  html_entities("Tcy                            ",  [1058])
-      entities(504)   =  html_entities("Tfr                            ",  [120087])
-      entities(505)   =  html_entities("Therefore                      ",  [8756])
-      entities(506)   =  html_entities("Theta                          ",  [920])
-      entities(507)   =  html_entities("ThickSpace                     ",  [8287,     8202])
-      entities(508)   =  html_entities("ThinSpace                      ",  [8201])
-      entities(509)   =  html_entities("Tilde                          ",  [8764])
-      entities(510)   =  html_entities("TildeEqual                     ",  [8771])
-      entities(511)   =  html_entities("TildeFullEqual                 ",  [8773])
-      entities(512)   =  html_entities("TildeTilde                     ",  [8776])
-      entities(513)   =  html_entities("Topf                           ",  [120139])
-      entities(514)   =  html_entities("TripleDot                      ",  [8411])
-      entities(515)   =  html_entities("Tscr                           ",  [119983])
-      entities(516)   =  html_entities("Tstrok                         ",  [358])
-      entities(517)   =  html_entities("Uacute                         ",  [218])
-      entities(518)   =  html_entities("Uarr                           ",  [8607])
-      entities(519)   =  html_entities("Uarrocir                       ",  [10569])
-      entities(520)   =  html_entities("Ubrcy                          ",  [1038])
-      entities(521)   =  html_entities("Ubreve                         ",  [364])
-      entities(522)   =  html_entities("Ucirc                          ",  [219])
-      entities(523)   =  html_entities("Ucy                            ",  [1059])
-      entities(524)   =  html_entities("Udblac                         ",  [368])
-      entities(525)   =  html_entities("Ufr                            ",  [120088])
-      entities(526)   =  html_entities("Ugrave                         ",  [217])
-      entities(527)   =  html_entities("Umacr                          ",  [362])
-      entities(528)   =  html_entities("UnderBar                       ",  [95])
-      entities(529)   =  html_entities("UnderBrace                     ",  [9183])
-      entities(530)   =  html_entities("UnderBracket                   ",  [9141])
-      entities(531)   =  html_entities("UnderParenthesis               ",  [9181])
-      entities(532)   =  html_entities("Union                          ",  [8899])
-      entities(533)   =  html_entities("UnionPlus                      ",  [8846])
-      entities(534)   =  html_entities("Uogon                          ",  [370])
-      entities(535)   =  html_entities("Uopf                           ",  [120140])
-      entities(536)   =  html_entities("UpArrow                        ",  [8593])
-      entities(537)   =  html_entities("UpArrowBar                     ",  [10514])
-      entities(538)   =  html_entities("UpArrowDownArrow               ",  [8645])
-      entities(539)   =  html_entities("UpDownArrow                    ",  [8597])
-      entities(540)   =  html_entities("UpEquilibrium                  ",  [10606])
-      entities(541)   =  html_entities("UpTee                          ",  [8869])
-      entities(542)   =  html_entities("UpTeeArrow                     ",  [8613])
-      entities(543)   =  html_entities("Uparrow                        ",  [8657])
-      entities(544)   =  html_entities("Updownarrow                    ",  [8661])
-      entities(545)   =  html_entities("UpperLeftArrow                 ",  [8598])
-      entities(546)   =  html_entities("UpperRightArrow                ",  [8599])
-      entities(547)   =  html_entities("Upsi                           ",  [978])
-      entities(548)   =  html_entities("Upsilon                        ",  [933])
-      entities(549)   =  html_entities("Uring                          ",  [366])
-      entities(550)   =  html_entities("Uscr                           ",  [119984])
-      entities(551)   =  html_entities("Utilde                         ",  [360])
-      entities(552)   =  html_entities("Uuml                           ",  [220])
-      entities(553)   =  html_entities("VDash                          ",  [8875])
-      entities(554)   =  html_entities("Vbar                           ",  [10987])
-      entities(555)   =  html_entities("Vcy                            ",  [1042])
-      entities(556)   =  html_entities("Vdash                          ",  [8873])
-      entities(557)   =  html_entities("Vdashl                         ",  [10982])
-      entities(558)   =  html_entities("Vee                            ",  [8897])
-      entities(559)   =  html_entities("Verbar                         ",  [8214])
-      entities(560)   =  html_entities("Vert                           ",  [8214])
-      entities(561)   =  html_entities("VerticalBar                    ",  [8739])
-      entities(562)   =  html_entities("VerticalLine                   ",  [124])
-      entities(563)   =  html_entities("VerticalSeparator              ",  [10072])
-      entities(564)   =  html_entities("VerticalTilde                  ",  [8768])
-      entities(565)   =  html_entities("VeryThinSpace                  ",  [8202])
-      entities(566)   =  html_entities("Vfr                            ",  [120089])
-      entities(567)   =  html_entities("Vopf                           ",  [120141])
-      entities(568)   =  html_entities("Vscr                           ",  [119985])
-      entities(569)   =  html_entities("Vvdash                         ",  [8874])
-      entities(570)   =  html_entities("Wcirc                          ",  [372])
-      entities(571)   =  html_entities("Wedge                          ",  [8896])
-      entities(572)   =  html_entities("Wfr                            ",  [120090])
-      entities(573)   =  html_entities("Wopf                           ",  [120142])
-      entities(574)   =  html_entities("Wscr                           ",  [119986])
-      entities(575)   =  html_entities("Xfr                            ",  [120091])
-      entities(576)   =  html_entities("Xi                             ",  [926])
-      entities(577)   =  html_entities("Xopf                           ",  [120143])
-      entities(578)   =  html_entities("Xscr                           ",  [119987])
-      entities(579)   =  html_entities("YAcy                           ",  [1071])
-      entities(580)   =  html_entities("YIcy                           ",  [1031])
-      entities(581)   =  html_entities("YUcy                           ",  [1070])
-      entities(582)   =  html_entities("Yacute                         ",  [221])
-      entities(583)   =  html_entities("Ycirc                          ",  [374])
-      entities(584)   =  html_entities("Ycy                            ",  [1067])
-      entities(585)   =  html_entities("Yfr                            ",  [120092])
-      entities(586)   =  html_entities("Yopf                           ",  [120144])
-      entities(587)   =  html_entities("Yscr                           ",  [119988])
-      entities(588)   =  html_entities("Yuml                           ",  [376])
-      entities(589)   =  html_entities("ZHcy                           ",  [1046])
-      entities(590)   =  html_entities("Zacute                         ",  [377])
-      entities(591)   =  html_entities("Zcaron                         ",  [381])
-      entities(592)   =  html_entities("Zcy                            ",  [1047])
-      entities(593)   =  html_entities("Zdot                           ",  [379])
-      entities(594)   =  html_entities("ZeroWidthSpace                 ",  [8203])
-      entities(595)   =  html_entities("Zeta                           ",  [918])
-      entities(596)   =  html_entities("Zfr                            ",  [8488])
-      entities(597)   =  html_entities("Zopf                           ",  [8484])
-      entities(598)   =  html_entities("Zscr                           ",  [119989])
-      entities(599)   =  html_entities("aacute                         ",  [225])
-      entities(600)   =  html_entities("abreve                         ",  [259])
-      entities(601)   =  html_entities("ac                             ",  [8766])
-      entities(602)   =  html_entities("acE                            ",  [8766,     819])
-      entities(603)   =  html_entities("acd                            ",  [8767])
-      entities(604)   =  html_entities("acirc                          ",  [226])
-      entities(605)   =  html_entities("acute                          ",  [180])
-      entities(606)   =  html_entities("acy                            ",  [1072])
-      entities(607)   =  html_entities("aelig                          ",  [230])
-      entities(608)   =  html_entities("af                             ",  [8289])
-      entities(609)   =  html_entities("afr                            ",  [120094])
-      entities(610)   =  html_entities("agrave                         ",  [224])
-      entities(611)   =  html_entities("alefsym                        ",  [8501])
-      entities(612)   =  html_entities("aleph                          ",  [8501])
-      entities(613)   =  html_entities("alpha                          ",  [945])
-      entities(614)   =  html_entities("amacr                          ",  [257])
-      entities(615)   =  html_entities("amalg                          ",  [10815])
-      entities(616)   =  html_entities("amp                            ",  [38])
-      entities(617)   =  html_entities("and                            ",  [8743])
-      entities(618)   =  html_entities("andand                         ",  [10837])
-      entities(619)   =  html_entities("andd                           ",  [10844])
-      entities(620)   =  html_entities("andslope                       ",  [10840])
-      entities(621)   =  html_entities("andv                           ",  [10842])
-      entities(622)   =  html_entities("ang                            ",  [8736])
-      entities(623)   =  html_entities("ange                           ",  [10660])
-      entities(624)   =  html_entities("angle                          ",  [8736])
-      entities(625)   =  html_entities("angmsd                         ",  [8737])
-      entities(626)   =  html_entities("angmsdaa                       ",  [10664])
-      entities(627)   =  html_entities("angmsdab                       ",  [10665])
-      entities(628)   =  html_entities("angmsdac                       ",  [10666])
-      entities(629)   =  html_entities("angmsdad                       ",  [10667])
-      entities(630)   =  html_entities("angmsdae                       ",  [10668])
-      entities(631)   =  html_entities("angmsdaf                       ",  [10669])
-      entities(632)   =  html_entities("angmsdag                       ",  [10670])
-      entities(633)   =  html_entities("angmsdah                       ",  [10671])
-      entities(634)   =  html_entities("angrt                          ",  [8735])
-      entities(635)   =  html_entities("angrtvb                        ",  [8894])
-      entities(636)   =  html_entities("angrtvbd                       ",  [10653])
-      entities(637)   =  html_entities("angsph                         ",  [8738])
-      entities(638)   =  html_entities("angst                          ",  [197])
-      entities(639)   =  html_entities("angzarr                        ",  [9084])
-      entities(640)   =  html_entities("aogon                          ",  [261])
-      entities(641)   =  html_entities("aopf                           ",  [120146])
-      entities(642)   =  html_entities("ap                             ",  [8776])
-      entities(643)   =  html_entities("apE                            ",  [10864])
-      entities(644)   =  html_entities("apacir                         ",  [10863])
-      entities(645)   =  html_entities("ape                            ",  [8778])
-      entities(646)   =  html_entities("apid                           ",  [8779])
-      entities(647)   =  html_entities("apos                           ",  [39])
-      entities(648)   =  html_entities("approx                         ",  [8776])
-      entities(649)   =  html_entities("approxeq                       ",  [8778])
-      entities(650)   =  html_entities("aring                          ",  [229])
-      entities(651)   =  html_entities("ascr                           ",  [119990])
-      entities(652)   =  html_entities("ast                            ",  [42])
-      entities(653)   =  html_entities("asymp                          ",  [8776])
-      entities(654)   =  html_entities("asympeq                        ",  [8781])
-      entities(655)   =  html_entities("atilde                         ",  [227])
-      entities(656)   =  html_entities("auml                           ",  [228])
-      entities(657)   =  html_entities("awconint                       ",  [8755])
-      entities(658)   =  html_entities("awint                          ",  [10769])
-      entities(659)   =  html_entities("bNot                           ",  [10989])
-      entities(660)   =  html_entities("backcong                       ",  [8780])
-      entities(661)   =  html_entities("backepsilon                    ",  [1014])
-      entities(662)   =  html_entities("backprime                      ",  [8245])
-      entities(663)   =  html_entities("backsim                        ",  [8765])
-      entities(664)   =  html_entities("backsimeq                      ",  [8909])
-      entities(665)   =  html_entities("barvee                         ",  [8893])
-      entities(666)   =  html_entities("barwed                         ",  [8965])
-      entities(667)   =  html_entities("barwedge                       ",  [8965])
-      entities(668)   =  html_entities("bbrk                           ",  [9141])
-      entities(669)   =  html_entities("bbrktbrk                       ",  [9142])
-      entities(670)   =  html_entities("bcong                          ",  [8780])
-      entities(671)   =  html_entities("bcy                            ",  [1073])
-      entities(672)   =  html_entities("bdquo                          ",  [8222])
-      entities(673)   =  html_entities("becaus                         ",  [8757])
-      entities(674)   =  html_entities("because                        ",  [8757])
-      entities(675)   =  html_entities("bemptyv                        ",  [10672])
-      entities(676)   =  html_entities("bepsi                          ",  [1014])
-      entities(677)   =  html_entities("bernou                         ",  [8492])
-      entities(678)   =  html_entities("beta                           ",  [946])
-      entities(679)   =  html_entities("beth                           ",  [8502])
-      entities(680)   =  html_entities("between                        ",  [8812])
-      entities(681)   =  html_entities("bfr                            ",  [120095])
-      entities(682)   =  html_entities("bigcap                         ",  [8898])
-      entities(683)   =  html_entities("bigcirc                        ",  [9711])
-      entities(684)   =  html_entities("bigcup                         ",  [8899])
-      entities(685)   =  html_entities("bigodot                        ",  [10752])
-      entities(686)   =  html_entities("bigoplus                       ",  [10753])
-      entities(687)   =  html_entities("bigotimes                      ",  [10754])
-      entities(688)   =  html_entities("bigsqcup                       ",  [10758])
-      entities(689)   =  html_entities("bigstar                        ",  [9733])
-      entities(690)   =  html_entities("bigtriangledown                ",  [9661])
-      entities(691)   =  html_entities("bigtriangleup                  ",  [9651])
-      entities(692)   =  html_entities("biguplus                       ",  [10756])
-      entities(693)   =  html_entities("bigvee                         ",  [8897])
-      entities(694)   =  html_entities("bigwedge                       ",  [8896])
-      entities(695)   =  html_entities("bkarow                         ",  [10509])
-      entities(696)   =  html_entities("blacklozenge                   ",  [10731])
-      entities(697)   =  html_entities("blacksquare                    ",  [9642])
-      entities(698)   =  html_entities("blacktriangle                  ",  [9652])
-      entities(699)   =  html_entities("blacktriangledown              ",  [9662])
-      entities(700)   =  html_entities("blacktriangleleft              ",  [9666])
-      entities(701)   =  html_entities("blacktriangleright             ",  [9656])
-      entities(702)   =  html_entities("blank                          ",  [9251])
-      entities(703)   =  html_entities("blk12                          ",  [9618])
-      entities(704)   =  html_entities("blk14                          ",  [9617])
-      entities(705)   =  html_entities("blk34                          ",  [9619])
-      entities(706)   =  html_entities("block                          ",  [9608])
-      entities(707)   =  html_entities("bne                            ",  [61,       8421])
-      entities(708)   =  html_entities("bnequiv                        ",  [8801,     8421])
-      entities(709)   =  html_entities("bnot                           ",  [8976])
-      entities(710)   =  html_entities("bopf                           ",  [120147])
-      entities(711)   =  html_entities("bot                            ",  [8869])
-      entities(712)   =  html_entities("bottom                         ",  [8869])
-      entities(713)   =  html_entities("bowtie                         ",  [8904])
-      entities(714)   =  html_entities("boxDL                          ",  [9559])
-      entities(715)   =  html_entities("boxDR                          ",  [9556])
-      entities(716)   =  html_entities("boxDl                          ",  [9558])
-      entities(717)   =  html_entities("boxDr                          ",  [9555])
-      entities(718)   =  html_entities("boxH                           ",  [9552])
-      entities(719)   =  html_entities("boxHD                          ",  [9574])
-      entities(720)   =  html_entities("boxHU                          ",  [9577])
-      entities(721)   =  html_entities("boxHd                          ",  [9572])
-      entities(722)   =  html_entities("boxHu                          ",  [9575])
-      entities(723)   =  html_entities("boxUL                          ",  [9565])
-      entities(724)   =  html_entities("boxUR                          ",  [9562])
-      entities(725)   =  html_entities("boxUl                          ",  [9564])
-      entities(726)   =  html_entities("boxUr                          ",  [9561])
-      entities(727)   =  html_entities("boxV                           ",  [9553])
-      entities(728)   =  html_entities("boxVH                          ",  [9580])
-      entities(729)   =  html_entities("boxVL                          ",  [9571])
-      entities(730)   =  html_entities("boxVR                          ",  [9568])
-      entities(731)   =  html_entities("boxVh                          ",  [9579])
-      entities(732)   =  html_entities("boxVl                          ",  [9570])
-      entities(733)   =  html_entities("boxVr                          ",  [9567])
-      entities(734)   =  html_entities("boxbox                         ",  [10697])
-      entities(735)   =  html_entities("boxdL                          ",  [9557])
-      entities(736)   =  html_entities("boxdR                          ",  [9554])
-      entities(737)   =  html_entities("boxdl                          ",  [9488])
-      entities(738)   =  html_entities("boxdr                          ",  [9484])
-      entities(739)   =  html_entities("boxh                           ",  [9472])
-      entities(740)   =  html_entities("boxhD                          ",  [9573])
-      entities(741)   =  html_entities("boxhU                          ",  [9576])
-      entities(742)   =  html_entities("boxhd                          ",  [9516])
-      entities(743)   =  html_entities("boxhu                          ",  [9524])
-      entities(744)   =  html_entities("boxminus                       ",  [8863])
-      entities(745)   =  html_entities("boxplus                        ",  [8862])
-      entities(746)   =  html_entities("boxtimes                       ",  [8864])
-      entities(747)   =  html_entities("boxuL                          ",  [9563])
-      entities(748)   =  html_entities("boxuR                          ",  [9560])
-      entities(749)   =  html_entities("boxul                          ",  [9496])
-      entities(750)   =  html_entities("boxur                          ",  [9492])
-      entities(751)   =  html_entities("boxv                           ",  [9474])
-      entities(752)   =  html_entities("boxvH                          ",  [9578])
-      entities(753)   =  html_entities("boxvL                          ",  [9569])
-      entities(754)   =  html_entities("boxvR                          ",  [9566])
-      entities(755)   =  html_entities("boxvh                          ",  [9532])
-      entities(756)   =  html_entities("boxvl                          ",  [9508])
-      entities(757)   =  html_entities("boxvr                          ",  [9500])
-      entities(758)   =  html_entities("bprime                         ",  [8245])
-      entities(759)   =  html_entities("breve                          ",  [728])
-      entities(760)   =  html_entities("brvbar                         ",  [166])
-      entities(761)   =  html_entities("bscr                           ",  [119991])
-      entities(762)   =  html_entities("bsemi                          ",  [8271])
-      entities(763)   =  html_entities("bsim                           ",  [8765])
-      entities(764)   =  html_entities("bsime                          ",  [8909])
-      entities(765)   =  html_entities("bsol                           ",  [92])
-      entities(766)   =  html_entities("bsolb                          ",  [10693])
-      entities(767)   =  html_entities("bsolhsub                       ",  [10184])
-      entities(768)   =  html_entities("bull                           ",  [8226])
-      entities(769)   =  html_entities("bullet                         ",  [8226])
-      entities(770)   =  html_entities("bump                           ",  [8782])
-      entities(771)   =  html_entities("bumpE                          ",  [10926])
-      entities(772)   =  html_entities("bumpe                          ",  [8783])
-      entities(773)   =  html_entities("bumpeq                         ",  [8783])
-      entities(774)   =  html_entities("cacute                         ",  [263])
-      entities(775)   =  html_entities("cap                            ",  [8745])
-      entities(776)   =  html_entities("capand                         ",  [10820])
-      entities(777)   =  html_entities("capbrcup                       ",  [10825])
-      entities(778)   =  html_entities("capcap                         ",  [10827])
-      entities(779)   =  html_entities("capcup                         ",  [10823])
-      entities(780)   =  html_entities("capdot                         ",  [10816])
-      entities(781)   =  html_entities("caps                           ",  [8745,     65024])
-      entities(782)   =  html_entities("caret                          ",  [8257])
-      entities(783)   =  html_entities("caron                          ",  [711])
-      entities(784)   =  html_entities("ccaps                          ",  [10829])
-      entities(785)   =  html_entities("ccaron                         ",  [269])
-      entities(786)   =  html_entities("ccedil                         ",  [231])
-      entities(787)   =  html_entities("ccirc                          ",  [265])
-      entities(788)   =  html_entities("ccups                          ",  [10828])
-      entities(789)   =  html_entities("ccupssm                        ",  [10832])
-      entities(790)   =  html_entities("cdot                           ",  [267])
-      entities(791)   =  html_entities("cedil                          ",  [184])
-      entities(792)   =  html_entities("cemptyv                        ",  [10674])
-      entities(793)   =  html_entities("cent                           ",  [162])
-      entities(794)   =  html_entities("centerdot                      ",  [183])
-      entities(795)   =  html_entities("cfr                            ",  [120096])
-      entities(796)   =  html_entities("chcy                           ",  [1095])
-      entities(797)   =  html_entities("check                          ",  [10003])
-      entities(798)   =  html_entities("checkmark                      ",  [10003])
-      entities(799)   =  html_entities("chi                            ",  [967])
-      entities(800)   =  html_entities("cir                            ",  [9675])
-      entities(801)   =  html_entities("cirE                           ",  [10691])
-      entities(802)   =  html_entities("circ                           ",  [710])
-      entities(803)   =  html_entities("circeq                         ",  [8791])
-      entities(804)   =  html_entities("circlearrowleft                ",  [8634])
-      entities(805)   =  html_entities("circlearrowright               ",  [8635])
-      entities(806)   =  html_entities("circledR                       ",  [174])
-      entities(807)   =  html_entities("circledS                       ",  [9416])
-      entities(808)   =  html_entities("circledast                     ",  [8859])
-      entities(809)   =  html_entities("circledcirc                    ",  [8858])
-      entities(810)   =  html_entities("circleddash                    ",  [8861])
-      entities(811)   =  html_entities("cire                           ",  [8791])
-      entities(812)   =  html_entities("cirfnint                       ",  [10768])
-      entities(813)   =  html_entities("cirmid                         ",  [10991])
-      entities(814)   =  html_entities("cirscir                        ",  [10690])
-      entities(815)   =  html_entities("clubs                          ",  [9827])
-      entities(816)   =  html_entities("clubsuit                       ",  [9827])
-      entities(817)   =  html_entities("colon                          ",  [58])
-      entities(818)   =  html_entities("colone                         ",  [8788])
-      entities(819)   =  html_entities("coloneq                        ",  [8788])
-      entities(820)   =  html_entities("comma                          ",  [44])
-      entities(821)   =  html_entities("commat                         ",  [64])
-      entities(822)   =  html_entities("comp                           ",  [8705])
-      entities(823)   =  html_entities("compfn                         ",  [8728])
-      entities(824)   =  html_entities("complement                     ",  [8705])
-      entities(825)   =  html_entities("complexes                      ",  [8450])
-      entities(826)   =  html_entities("cong                           ",  [8773])
-      entities(827)   =  html_entities("congdot                        ",  [10861])
-      entities(828)   =  html_entities("conint                         ",  [8750])
-      entities(829)   =  html_entities("copf                           ",  [120148])
-      entities(830)   =  html_entities("coprod                         ",  [8720])
-      entities(831)   =  html_entities("copy                           ",  [169])
-      entities(832)   =  html_entities("copysr                         ",  [8471])
-      entities(833)   =  html_entities("crarr                          ",  [8629])
-      entities(834)   =  html_entities("cross                          ",  [10007])
-      entities(835)   =  html_entities("cscr                           ",  [119992])
-      entities(836)   =  html_entities("csub                           ",  [10959])
-      entities(837)   =  html_entities("csube                          ",  [10961])
-      entities(838)   =  html_entities("csup                           ",  [10960])
-      entities(839)   =  html_entities("csupe                          ",  [10962])
-      entities(840)   =  html_entities("ctdot                          ",  [8943])
-      entities(841)   =  html_entities("cudarrl                        ",  [10552])
-      entities(842)   =  html_entities("cudarrr                        ",  [10549])
-      entities(843)   =  html_entities("cuepr                          ",  [8926])
-      entities(844)   =  html_entities("cuesc                          ",  [8927])
-      entities(845)   =  html_entities("cularr                         ",  [8630])
-      entities(846)   =  html_entities("cularrp                        ",  [10557])
-      entities(847)   =  html_entities("cup                            ",  [8746])
-      entities(848)   =  html_entities("cupbrcap                       ",  [10824])
-      entities(849)   =  html_entities("cupcap                         ",  [10822])
-      entities(850)   =  html_entities("cupcup                         ",  [10826])
-      entities(851)   =  html_entities("cupdot                         ",  [8845])
-      entities(852)   =  html_entities("cupor                          ",  [10821])
-      entities(853)   =  html_entities("cups                           ",  [8746,     65024])
-      entities(854)   =  html_entities("curarr                         ",  [8631])
-      entities(855)   =  html_entities("curarrm                        ",  [10556])
-      entities(856)   =  html_entities("curlyeqprec                    ",  [8926])
-      entities(857)   =  html_entities("curlyeqsucc                    ",  [8927])
-      entities(858)   =  html_entities("curlyvee                       ",  [8910])
-      entities(859)   =  html_entities("curlywedge                     ",  [8911])
-      entities(860)   =  html_entities("curren                         ",  [164])
-      entities(861)   =  html_entities("curvearrowleft                 ",  [8630])
-      entities(862)   =  html_entities("curvearrowright                ",  [8631])
-      entities(863)   =  html_entities("cuvee                          ",  [8910])
-      entities(864)   =  html_entities("cuwed                          ",  [8911])
-      entities(865)   =  html_entities("cwconint                       ",  [8754])
-      entities(866)   =  html_entities("cwint                          ",  [8753])
-      entities(867)   =  html_entities("cylcty                         ",  [9005])
-      entities(868)   =  html_entities("dArr                           ",  [8659])
-      entities(869)   =  html_entities("dHar                           ",  [10597])
-      entities(870)   =  html_entities("dagger                         ",  [8224])
-      entities(871)   =  html_entities("daleth                         ",  [8504])
-      entities(872)   =  html_entities("darr                           ",  [8595])
-      entities(873)   =  html_entities("dash                           ",  [8208])
-      entities(874)   =  html_entities("dashv                          ",  [8867])
-      entities(875)   =  html_entities("dbkarow                        ",  [10511])
-      entities(876)   =  html_entities("dblac                          ",  [733])
-      entities(877)   =  html_entities("dcaron                         ",  [271])
-      entities(878)   =  html_entities("dcy                            ",  [1076])
-      entities(879)   =  html_entities("dd                             ",  [8518])
-      entities(880)   =  html_entities("ddagger                        ",  [8225])
-      entities(881)   =  html_entities("ddarr                          ",  [8650])
-      entities(882)   =  html_entities("ddotseq                        ",  [10871])
-      entities(883)   =  html_entities("deg                            ",  [176])
-      entities(884)   =  html_entities("delta                          ",  [948])
-      entities(885)   =  html_entities("demptyv                        ",  [10673])
-      entities(886)   =  html_entities("dfisht                         ",  [10623])
-      entities(887)   =  html_entities("dfr                            ",  [120097])
-      entities(888)   =  html_entities("dharl                          ",  [8643])
-      entities(889)   =  html_entities("dharr                          ",  [8642])
-      entities(890)   =  html_entities("diam                           ",  [8900])
-      entities(891)   =  html_entities("diamond                        ",  [8900])
-      entities(892)   =  html_entities("diamondsuit                    ",  [9830])
-      entities(893)   =  html_entities("diams                          ",  [9830])
-      entities(894)   =  html_entities("die                            ",  [168])
-      entities(895)   =  html_entities("digamma                        ",  [989])
-      entities(896)   =  html_entities("disin                          ",  [8946])
-      entities(897)   =  html_entities("div                            ",  [247])
-      entities(898)   =  html_entities("divide                         ",  [247])
-      entities(899)   =  html_entities("divideontimes                  ",  [8903])
-      entities(900)   =  html_entities("divonx                         ",  [8903])
-      entities(901)   =  html_entities("djcy                           ",  [1106])
-      entities(902)   =  html_entities("dlcorn                         ",  [8990])
-      entities(903)   =  html_entities("dlcrop                         ",  [8973])
-      entities(904)   =  html_entities("dollar                         ",  [36])
-      entities(905)   =  html_entities("dopf                           ",  [120149])
-      entities(906)   =  html_entities("dot                            ",  [729])
-      entities(907)   =  html_entities("doteq                          ",  [8784])
-      entities(908)   =  html_entities("doteqdot                       ",  [8785])
-      entities(909)   =  html_entities("dotminus                       ",  [8760])
-      entities(910)   =  html_entities("dotplus                        ",  [8724])
-      entities(911)   =  html_entities("dotsquare                      ",  [8865])
-      entities(912)   =  html_entities("doublebarwedge                 ",  [8966])
-      entities(913)   =  html_entities("downarrow                      ",  [8595])
-      entities(914)   =  html_entities("downdownarrows                 ",  [8650])
-      entities(915)   =  html_entities("downharpoonleft                ",  [8643])
-      entities(916)   =  html_entities("downharpoonright               ",  [8642])
-      entities(917)   =  html_entities("drbkarow                       ",  [10512])
-      entities(918)   =  html_entities("drcorn                         ",  [8991])
-      entities(919)   =  html_entities("drcrop                         ",  [8972])
-      entities(920)   =  html_entities("dscr                           ",  [119993])
-      entities(921)   =  html_entities("dscy                           ",  [1109])
-      entities(922)   =  html_entities("dsol                           ",  [10742])
-      entities(923)   =  html_entities("dstrok                         ",  [273])
-      entities(924)   =  html_entities("dtdot                          ",  [8945])
-      entities(925)   =  html_entities("dtri                           ",  [9663])
-      entities(926)   =  html_entities("dtrif                          ",  [9662])
-      entities(927)   =  html_entities("duarr                          ",  [8693])
-      entities(928)   =  html_entities("duhar                          ",  [10607])
-      entities(929)   =  html_entities("dwangle                        ",  [10662])
-      entities(930)   =  html_entities("dzcy                           ",  [1119])
-      entities(931)   =  html_entities("dzigrarr                       ",  [10239])
-      entities(932)   =  html_entities("eDDot                          ",  [10871])
-      entities(933)   =  html_entities("eDot                           ",  [8785])
-      entities(934)   =  html_entities("eacute                         ",  [233])
-      entities(935)   =  html_entities("easter                         ",  [10862])
-      entities(936)   =  html_entities("ecaron                         ",  [283])
-      entities(937)   =  html_entities("ecir                           ",  [8790])
-      entities(938)   =  html_entities("ecirc                          ",  [234])
-      entities(939)   =  html_entities("ecolon                         ",  [8789])
-      entities(940)   =  html_entities("ecy                            ",  [1101])
-      entities(941)   =  html_entities("edot                           ",  [279])
-      entities(942)   =  html_entities("ee                             ",  [8519])
-      entities(943)   =  html_entities("efDot                          ",  [8786])
-      entities(944)   =  html_entities("efr                            ",  [120098])
-      entities(945)   =  html_entities("eg                             ",  [10906])
-      entities(946)   =  html_entities("egrave                         ",  [232])
-      entities(947)   =  html_entities("egs                            ",  [10902])
-      entities(948)   =  html_entities("egsdot                         ",  [10904])
-      entities(949)   =  html_entities("el                             ",  [10905])
-      entities(950)   =  html_entities("elinters                       ",  [9191])
-      entities(951)   =  html_entities("ell                            ",  [8467])
-      entities(952)   =  html_entities("els                            ",  [10901])
-      entities(953)   =  html_entities("elsdot                         ",  [10903])
-      entities(954)   =  html_entities("emacr                          ",  [275])
-      entities(955)   =  html_entities("empty                          ",  [8709])
-      entities(956)   =  html_entities("emptyset                       ",  [8709])
-      entities(957)   =  html_entities("emptyv                         ",  [8709])
-      entities(958)   =  html_entities("emsp13                         ",  [8196])
-      entities(959)   =  html_entities("emsp14                         ",  [8197])
-      entities(960)   =  html_entities("emsp                           ",  [8195])
-      entities(961)   =  html_entities("eng                            ",  [331])
-      entities(962)   =  html_entities("ensp                           ",  [8194])
-      entities(963)   =  html_entities("eogon                          ",  [281])
-      entities(964)   =  html_entities("eopf                           ",  [120150])
-      entities(965)   =  html_entities("epar                           ",  [8917])
-      entities(966)   =  html_entities("eparsl                         ",  [10723])
-      entities(967)   =  html_entities("eplus                          ",  [10865])
-      entities(968)   =  html_entities("epsi                           ",  [949])
-      entities(969)   =  html_entities("epsilon                        ",  [949])
-      entities(970)   =  html_entities("epsiv                          ",  [1013])
-      entities(971)   =  html_entities("eqcirc                         ",  [8790])
-      entities(972)   =  html_entities("eqcolon                        ",  [8789])
-      entities(973)   =  html_entities("eqsim                          ",  [8770])
-      entities(974)   =  html_entities("eqslantgtr                     ",  [10902])
-      entities(975)   =  html_entities("eqslantless                    ",  [10901])
-      entities(976)   =  html_entities("equals                         ",  [61])
-      entities(977)   =  html_entities("equest                         ",  [8799])
-      entities(978)   =  html_entities("equiv                          ",  [8801])
-      entities(979)   =  html_entities("equivDD                        ",  [10872])
-      entities(980)   =  html_entities("eqvparsl                       ",  [10725])
-      entities(981)   =  html_entities("erDot                          ",  [8787])
-      entities(982)   =  html_entities("erarr                          ",  [10609])
-      entities(983)   =  html_entities("escr                           ",  [8495])
-      entities(984)   =  html_entities("esdot                          ",  [8784])
-      entities(985)   =  html_entities("esim                           ",  [8770])
-      entities(986)   =  html_entities("eta                            ",  [951])
-      entities(987)   =  html_entities("eth                            ",  [240])
-      entities(988)   =  html_entities("euml                           ",  [235])
-      entities(989)   =  html_entities("euro                           ",  [8364])
-      entities(990)   =  html_entities("excl                           ",  [33])
-      entities(991)   =  html_entities("exist                          ",  [8707])
-      entities(992)   =  html_entities("expectation                    ",  [8496])
-      entities(993)   =  html_entities("exponentiale                   ",  [8519])
-      entities(994)   =  html_entities("fallingdotseq                  ",  [8786])
-      entities(995)   =  html_entities("fcy                            ",  [1092])
-      entities(996)   =  html_entities("female                         ",  [9792])
-      entities(997)   =  html_entities("ffilig                         ",  [64259])
-      entities(998)   =  html_entities("fflig                          ",  [64256])
-      entities(999)   =  html_entities("ffllig                         ",  [64260])
-      entities(1000)  =  html_entities("ffr                            ",  [120099])
-      entities(1001)  =  html_entities("filig                          ",  [64257])
-      entities(1002)  =  html_entities("fjlig                          ",  [102,      106])
-      entities(1003)  =  html_entities("flat                           ",  [9837])
-      entities(1004)  =  html_entities("fllig                          ",  [64258])
-      entities(1005)  =  html_entities("fltns                          ",  [9649])
-      entities(1006)  =  html_entities("fnof                           ",  [402])
-      entities(1007)  =  html_entities("fopf                           ",  [120151])
-      entities(1008)  =  html_entities("forall                         ",  [8704])
-      entities(1009)  =  html_entities("fork                           ",  [8916])
-      entities(1010)  =  html_entities("forkv                          ",  [10969])
-      entities(1011)  =  html_entities("fpartint                       ",  [10765])
-      entities(1012)  =  html_entities("frac12                         ",  [189])
-      entities(1013)  =  html_entities("frac13                         ",  [8531])
-      entities(1014)  =  html_entities("frac14                         ",  [188])
-      entities(1015)  =  html_entities("frac15                         ",  [8533])
-      entities(1016)  =  html_entities("frac16                         ",  [8537])
-      entities(1017)  =  html_entities("frac18                         ",  [8539])
-      entities(1018)  =  html_entities("frac23                         ",  [8532])
-      entities(1019)  =  html_entities("frac25                         ",  [8534])
-      entities(1020)  =  html_entities("frac34                         ",  [190])
-      entities(1021)  =  html_entities("frac35                         ",  [8535])
-      entities(1022)  =  html_entities("frac38                         ",  [8540])
-      entities(1023)  =  html_entities("frac45                         ",  [8536])
-      entities(1024)  =  html_entities("frac56                         ",  [8538])
-      entities(1025)  =  html_entities("frac58                         ",  [8541])
-      entities(1026)  =  html_entities("frac78                         ",  [8542])
-      entities(1027)  =  html_entities("frasl                          ",  [8260])
-      entities(1028)  =  html_entities("frown                          ",  [8994])
-      entities(1029)  =  html_entities("fscr                           ",  [119995])
-      entities(1030)  =  html_entities("gE                             ",  [8807])
-      entities(1031)  =  html_entities("gEl                            ",  [10892])
-      entities(1032)  =  html_entities("gacute                         ",  [501])
-      entities(1033)  =  html_entities("gamma                          ",  [947])
-      entities(1034)  =  html_entities("gammad                         ",  [989])
-      entities(1035)  =  html_entities("gap                            ",  [10886])
-      entities(1036)  =  html_entities("gbreve                         ",  [287])
-      entities(1037)  =  html_entities("gcirc                          ",  [285])
-      entities(1038)  =  html_entities("gcy                            ",  [1075])
-      entities(1039)  =  html_entities("gdot                           ",  [289])
-      entities(1040)  =  html_entities("ge                             ",  [8805])
-      entities(1041)  =  html_entities("gel                            ",  [8923])
-      entities(1042)  =  html_entities("geq                            ",  [8805])
-      entities(1043)  =  html_entities("geqq                           ",  [8807])
-      entities(1044)  =  html_entities("geqslant                       ",  [10878])
-      entities(1045)  =  html_entities("ges                            ",  [10878])
-      entities(1046)  =  html_entities("gescc                          ",  [10921])
-      entities(1047)  =  html_entities("gesdot                         ",  [10880])
-      entities(1048)  =  html_entities("gesdoto                        ",  [10882])
-      entities(1049)  =  html_entities("gesdotol                       ",  [10884])
-      entities(1050)  =  html_entities("gesl                           ",  [8923,     65024])
-      entities(1051)  =  html_entities("gesles                         ",  [10900])
-      entities(1052)  =  html_entities("gfr                            ",  [120100])
-      entities(1053)  =  html_entities("gg                             ",  [8811])
-      entities(1054)  =  html_entities("ggg                            ",  [8921])
-      entities(1055)  =  html_entities("gimel                          ",  [8503])
-      entities(1056)  =  html_entities("gjcy                           ",  [1107])
-      entities(1057)  =  html_entities("gl                             ",  [8823])
-      entities(1058)  =  html_entities("glE                            ",  [10898])
-      entities(1059)  =  html_entities("gla                            ",  [10917])
-      entities(1060)  =  html_entities("glj                            ",  [10916])
-      entities(1061)  =  html_entities("gnE                            ",  [8809])
-      entities(1062)  =  html_entities("gnap                           ",  [10890])
-      entities(1063)  =  html_entities("gnapprox                       ",  [10890])
-      entities(1064)  =  html_entities("gne                            ",  [10888])
-      entities(1065)  =  html_entities("gneq                           ",  [10888])
-      entities(1066)  =  html_entities("gneqq                          ",  [8809])
-      entities(1067)  =  html_entities("gnsim                          ",  [8935])
-      entities(1068)  =  html_entities("gopf                           ",  [120152])
-      entities(1069)  =  html_entities("grave                          ",  [96])
-      entities(1070)  =  html_entities("gscr                           ",  [8458])
-      entities(1071)  =  html_entities("gsim                           ",  [8819])
-      entities(1072)  =  html_entities("gsime                          ",  [10894])
-      entities(1073)  =  html_entities("gsiml                          ",  [10896])
-      entities(1074)  =  html_entities("gt                             ",  [62])
-      entities(1075)  =  html_entities("gtcc                           ",  [10919])
-      entities(1076)  =  html_entities("gtcir                          ",  [10874])
-      entities(1077)  =  html_entities("gtdot                          ",  [8919])
-      entities(1078)  =  html_entities("gtlPar                         ",  [10645])
-      entities(1079)  =  html_entities("gtquest                        ",  [10876])
-      entities(1080)  =  html_entities("gtrapprox                      ",  [10886])
-      entities(1081)  =  html_entities("gtrarr                         ",  [10616])
-      entities(1082)  =  html_entities("gtrdot                         ",  [8919])
-      entities(1083)  =  html_entities("gtreqless                      ",  [8923])
-      entities(1084)  =  html_entities("gtreqqless                     ",  [10892])
-      entities(1085)  =  html_entities("gtrless                        ",  [8823])
-      entities(1086)  =  html_entities("gtrsim                         ",  [8819])
-      entities(1087)  =  html_entities("gvertneqq                      ",  [8809,     65024])
-      entities(1088)  =  html_entities("gvnE                           ",  [8809,     65024])
-      entities(1089)  =  html_entities("hArr                           ",  [8660])
-      entities(1090)  =  html_entities("hairsp                         ",  [8202])
-      entities(1091)  =  html_entities("half                           ",  [189])
-      entities(1092)  =  html_entities("hamilt                         ",  [8459])
-      entities(1093)  =  html_entities("hardcy                         ",  [1098])
-      entities(1094)  =  html_entities("harr                           ",  [8596])
-      entities(1095)  =  html_entities("harrcir                        ",  [10568])
-      entities(1096)  =  html_entities("harrw                          ",  [8621])
-      entities(1097)  =  html_entities("hbar                           ",  [8463])
-      entities(1098)  =  html_entities("hcirc                          ",  [293])
-      entities(1099)  =  html_entities("hearts                         ",  [9829])
-      entities(1100)  =  html_entities("heartsuit                      ",  [9829])
-      entities(1101)  =  html_entities("hellip                         ",  [8230])
-      entities(1102)  =  html_entities("hercon                         ",  [8889])
-      entities(1103)  =  html_entities("hfr                            ",  [120101])
-      entities(1104)  =  html_entities("hksearow                       ",  [10533])
-      entities(1105)  =  html_entities("hkswarow                       ",  [10534])
-      entities(1106)  =  html_entities("hoarr                          ",  [8703])
-      entities(1107)  =  html_entities("homtht                         ",  [8763])
-      entities(1108)  =  html_entities("hookleftarrow                  ",  [8617])
-      entities(1109)  =  html_entities("hookrightarrow                 ",  [8618])
-      entities(1110)  =  html_entities("hopf                           ",  [120153])
-      entities(1111)  =  html_entities("horbar                         ",  [8213])
-      entities(1112)  =  html_entities("hscr                           ",  [119997])
-      entities(1113)  =  html_entities("hslash                         ",  [8463])
-      entities(1114)  =  html_entities("hstrok                         ",  [295])
-      entities(1115)  =  html_entities("hybull                         ",  [8259])
-      entities(1116)  =  html_entities("hyphen                         ",  [8208])
-      entities(1117)  =  html_entities("iacute                         ",  [237])
-      entities(1118)  =  html_entities("ic                             ",  [8291])
-      entities(1119)  =  html_entities("icirc                          ",  [238])
-      entities(1120)  =  html_entities("icy                            ",  [1080])
-      entities(1121)  =  html_entities("iecy                           ",  [1077])
-      entities(1122)  =  html_entities("iexcl                          ",  [161])
-      entities(1123)  =  html_entities("iff                            ",  [8660])
-      entities(1124)  =  html_entities("ifr                            ",  [120102])
-      entities(1125)  =  html_entities("igrave                         ",  [236])
-      entities(1126)  =  html_entities("ii                             ",  [8520])
-      entities(1127)  =  html_entities("iiiint                         ",  [10764])
-      entities(1128)  =  html_entities("iiint                          ",  [8749])
-      entities(1129)  =  html_entities("iinfin                         ",  [10716])
-      entities(1130)  =  html_entities("iiota                          ",  [8489])
-      entities(1131)  =  html_entities("ijlig                          ",  [307])
-      entities(1132)  =  html_entities("imacr                          ",  [299])
-      entities(1133)  =  html_entities("image                          ",  [8465])
-      entities(1134)  =  html_entities("imagline                       ",  [8464])
-      entities(1135)  =  html_entities("imagpart                       ",  [8465])
-      entities(1136)  =  html_entities("imath                          ",  [305])
-      entities(1137)  =  html_entities("imof                           ",  [8887])
-      entities(1138)  =  html_entities("imped                          ",  [437])
-      entities(1139)  =  html_entities("in                             ",  [8712])
-      entities(1140)  =  html_entities("incare                         ",  [8453])
-      entities(1141)  =  html_entities("infin                          ",  [8734])
-      entities(1142)  =  html_entities("infintie                       ",  [10717])
-      entities(1143)  =  html_entities("inodot                         ",  [305])
-      entities(1144)  =  html_entities("int                            ",  [8747])
-      entities(1145)  =  html_entities("intcal                         ",  [8890])
-      entities(1146)  =  html_entities("integers                       ",  [8484])
-      entities(1147)  =  html_entities("intercal                       ",  [8890])
-      entities(1148)  =  html_entities("intlarhk                       ",  [10775])
-      entities(1149)  =  html_entities("intprod                        ",  [10812])
-      entities(1150)  =  html_entities("iocy                           ",  [1105])
-      entities(1151)  =  html_entities("iogon                          ",  [303])
-      entities(1152)  =  html_entities("iopf                           ",  [120154])
-      entities(1153)  =  html_entities("iota                           ",  [953])
-      entities(1154)  =  html_entities("iprod                          ",  [10812])
-      entities(1155)  =  html_entities("iquest                         ",  [191])
-      entities(1156)  =  html_entities("iscr                           ",  [119998])
-      entities(1157)  =  html_entities("isin                           ",  [8712])
-      entities(1158)  =  html_entities("isinE                          ",  [8953])
-      entities(1159)  =  html_entities("isindot                        ",  [8949])
-      entities(1160)  =  html_entities("isins                          ",  [8948])
-      entities(1161)  =  html_entities("isinsv                         ",  [8947])
-      entities(1162)  =  html_entities("isinv                          ",  [8712])
-      entities(1163)  =  html_entities("it                             ",  [8290])
-      entities(1164)  =  html_entities("itilde                         ",  [297])
-      entities(1165)  =  html_entities("iukcy                          ",  [1110])
-      entities(1166)  =  html_entities("iuml                           ",  [239])
-      entities(1167)  =  html_entities("jcirc                          ",  [309])
-      entities(1168)  =  html_entities("jcy                            ",  [1081])
-      entities(1169)  =  html_entities("jfr                            ",  [120103])
-      entities(1170)  =  html_entities("jmath                          ",  [567])
-      entities(1171)  =  html_entities("jopf                           ",  [120155])
-      entities(1172)  =  html_entities("jscr                           ",  [119999])
-      entities(1173)  =  html_entities("jsercy                         ",  [1112])
-      entities(1174)  =  html_entities("jukcy                          ",  [1108])
-      entities(1175)  =  html_entities("kappa                          ",  [954])
-      entities(1176)  =  html_entities("kappav                         ",  [1008])
-      entities(1177)  =  html_entities("kcedil                         ",  [311])
-      entities(1178)  =  html_entities("kcy                            ",  [1082])
-      entities(1179)  =  html_entities("kfr                            ",  [120104])
-      entities(1180)  =  html_entities("kgreen                         ",  [312])
-      entities(1181)  =  html_entities("khcy                           ",  [1093])
-      entities(1182)  =  html_entities("kjcy                           ",  [1116])
-      entities(1183)  =  html_entities("kopf                           ",  [120156])
-      entities(1184)  =  html_entities("kscr                           ",  [120000])
-      entities(1185)  =  html_entities("lAarr                          ",  [8666])
-      entities(1186)  =  html_entities("lArr                           ",  [8656])
-      entities(1187)  =  html_entities("lAtail                         ",  [10523])
-      entities(1188)  =  html_entities("lBarr                          ",  [10510])
-      entities(1189)  =  html_entities("lE                             ",  [8806])
-      entities(1190)  =  html_entities("lEg                            ",  [10891])
-      entities(1191)  =  html_entities("lHar                           ",  [10594])
-      entities(1192)  =  html_entities("lacute                         ",  [314])
-      entities(1193)  =  html_entities("laemptyv                       ",  [10676])
-      entities(1194)  =  html_entities("lagran                         ",  [8466])
-      entities(1195)  =  html_entities("lambda                         ",  [955])
-      entities(1196)  =  html_entities("lang                           ",  [10216])
-      entities(1197)  =  html_entities("langd                          ",  [10641])
-      entities(1198)  =  html_entities("langle                         ",  [10216])
-      entities(1199)  =  html_entities("lap                            ",  [10885])
-      entities(1200)  =  html_entities("laquo                          ",  [171])
-      entities(1201)  =  html_entities("larr                           ",  [8592])
-      entities(1202)  =  html_entities("larrb                          ",  [8676])
-      entities(1203)  =  html_entities("larrbfs                        ",  [10527])
-      entities(1204)  =  html_entities("larrfs                         ",  [10525])
-      entities(1205)  =  html_entities("larrhk                         ",  [8617])
-      entities(1206)  =  html_entities("larrlp                         ",  [8619])
-      entities(1207)  =  html_entities("larrpl                         ",  [10553])
-      entities(1208)  =  html_entities("larrsim                        ",  [10611])
-      entities(1209)  =  html_entities("larrtl                         ",  [8610])
-      entities(1210)  =  html_entities("lat                            ",  [10923])
-      entities(1211)  =  html_entities("latail                         ",  [10521])
-      entities(1212)  =  html_entities("late                           ",  [10925])
-      entities(1213)  =  html_entities("lates                          ",  [10925,    65024])
-      entities(1214)  =  html_entities("lbarr                          ",  [10508])
-      entities(1215)  =  html_entities("lbbrk                          ",  [10098])
-      entities(1216)  =  html_entities("lbrace                         ",  [123])
-      entities(1217)  =  html_entities("lbrack                         ",  [91])
-      entities(1218)  =  html_entities("lbrke                          ",  [10635])
-      entities(1219)  =  html_entities("lbrksld                        ",  [10639])
-      entities(1220)  =  html_entities("lbrkslu                        ",  [10637])
-      entities(1221)  =  html_entities("lcaron                         ",  [318])
-      entities(1222)  =  html_entities("lcedil                         ",  [316])
-      entities(1223)  =  html_entities("lceil                          ",  [8968])
-      entities(1224)  =  html_entities("lcub                           ",  [123])
-      entities(1225)  =  html_entities("lcy                            ",  [1083])
-      entities(1226)  =  html_entities("ldca                           ",  [10550])
-      entities(1227)  =  html_entities("ldquo                          ",  [8220])
-      entities(1228)  =  html_entities("ldquor                         ",  [8222])
-      entities(1229)  =  html_entities("ldrdhar                        ",  [10599])
-      entities(1230)  =  html_entities("ldrushar                       ",  [10571])
-      entities(1231)  =  html_entities("ldsh                           ",  [8626])
-      entities(1232)  =  html_entities("le                             ",  [8804])
-      entities(1233)  =  html_entities("leftarrow                      ",  [8592])
-      entities(1234)  =  html_entities("leftarrowtail                  ",  [8610])
-      entities(1235)  =  html_entities("leftharpoondown                ",  [8637])
-      entities(1236)  =  html_entities("leftharpoonup                  ",  [8636])
-      entities(1237)  =  html_entities("leftleftarrows                 ",  [8647])
-      entities(1238)  =  html_entities("leftrightarrow                 ",  [8596])
-      entities(1239)  =  html_entities("leftrightarrows                ",  [8646])
-      entities(1240)  =  html_entities("leftrightharpoons              ",  [8651])
-      entities(1241)  =  html_entities("leftrightsquigarrow            ",  [8621])
-      entities(1242)  =  html_entities("leftthreetimes                 ",  [8907])
-      entities(1243)  =  html_entities("leg                            ",  [8922])
-      entities(1244)  =  html_entities("leq                            ",  [8804])
-      entities(1245)  =  html_entities("leqq                           ",  [8806])
-      entities(1246)  =  html_entities("leqslant                       ",  [10877])
-      entities(1247)  =  html_entities("les                            ",  [10877])
-      entities(1248)  =  html_entities("lescc                          ",  [10920])
-      entities(1249)  =  html_entities("lesdot                         ",  [10879])
-      entities(1250)  =  html_entities("lesdoto                        ",  [10881])
-      entities(1251)  =  html_entities("lesdotor                       ",  [10883])
-      entities(1252)  =  html_entities("lesg                           ",  [8922,     65024])
-      entities(1253)  =  html_entities("lesges                         ",  [10899])
-      entities(1254)  =  html_entities("lessapprox                     ",  [10885])
-      entities(1255)  =  html_entities("lessdot                        ",  [8918])
-      entities(1256)  =  html_entities("lesseqgtr                      ",  [8922])
-      entities(1257)  =  html_entities("lesseqqgtr                     ",  [10891])
-      entities(1258)  =  html_entities("lessgtr                        ",  [8822])
-      entities(1259)  =  html_entities("lesssim                        ",  [8818])
-      entities(1260)  =  html_entities("lfisht                         ",  [10620])
-      entities(1261)  =  html_entities("lfloor                         ",  [8970])
-      entities(1262)  =  html_entities("lfr                            ",  [120105])
-      entities(1263)  =  html_entities("lg                             ",  [8822])
-      entities(1264)  =  html_entities("lgE                            ",  [10897])
-      entities(1265)  =  html_entities("lhard                          ",  [8637])
-      entities(1266)  =  html_entities("lharu                          ",  [8636])
-      entities(1267)  =  html_entities("lharul                         ",  [10602])
-      entities(1268)  =  html_entities("lhblk                          ",  [9604])
-      entities(1269)  =  html_entities("ljcy                           ",  [1113])
-      entities(1270)  =  html_entities("ll                             ",  [8810])
-      entities(1271)  =  html_entities("llarr                          ",  [8647])
-      entities(1272)  =  html_entities("llcorner                       ",  [8990])
-      entities(1273)  =  html_entities("llhard                         ",  [10603])
-      entities(1274)  =  html_entities("lltri                          ",  [9722])
-      entities(1275)  =  html_entities("lmidot                         ",  [320])
-      entities(1276)  =  html_entities("lmoust                         ",  [9136])
-      entities(1277)  =  html_entities("lmoustache                     ",  [9136])
-      entities(1278)  =  html_entities("lnE                            ",  [8808])
-      entities(1279)  =  html_entities("lnap                           ",  [10889])
-      entities(1280)  =  html_entities("lnapprox                       ",  [10889])
-      entities(1281)  =  html_entities("lne                            ",  [10887])
-      entities(1282)  =  html_entities("lneq                           ",  [10887])
-      entities(1283)  =  html_entities("lneqq                          ",  [8808])
-      entities(1284)  =  html_entities("lnsim                          ",  [8934])
-      entities(1285)  =  html_entities("loang                          ",  [10220])
-      entities(1286)  =  html_entities("loarr                          ",  [8701])
-      entities(1287)  =  html_entities("lobrk                          ",  [10214])
-      entities(1288)  =  html_entities("longleftarrow                  ",  [10229])
-      entities(1289)  =  html_entities("longleftrightarrow             ",  [10231])
-      entities(1290)  =  html_entities("longmapsto                     ",  [10236])
-      entities(1291)  =  html_entities("longrightarrow                 ",  [10230])
-      entities(1292)  =  html_entities("looparrowleft                  ",  [8619])
-      entities(1293)  =  html_entities("looparrowright                 ",  [8620])
-      entities(1294)  =  html_entities("lopar                          ",  [10629])
-      entities(1295)  =  html_entities("lopf                           ",  [120157])
-      entities(1296)  =  html_entities("loplus                         ",  [10797])
-      entities(1297)  =  html_entities("lotimes                        ",  [10804])
-      entities(1298)  =  html_entities("lowast                         ",  [8727])
-      entities(1299)  =  html_entities("lowbar                         ",  [95])
-      entities(1300)  =  html_entities("loz                            ",  [9674])
-      entities(1301)  =  html_entities("lozenge                        ",  [9674])
-      entities(1302)  =  html_entities("lozf                           ",  [10731])
-      entities(1303)  =  html_entities("lpar                           ",  [40])
-      entities(1304)  =  html_entities("lparlt                         ",  [10643])
-      entities(1305)  =  html_entities("lrarr                          ",  [8646])
-      entities(1306)  =  html_entities("lrcorner                       ",  [8991])
-      entities(1307)  =  html_entities("lrhar                          ",  [8651])
-      entities(1308)  =  html_entities("lrhard                         ",  [10605])
-      entities(1309)  =  html_entities("lrm                            ",  [8206])
-      entities(1310)  =  html_entities("lrtri                          ",  [8895])
-      entities(1311)  =  html_entities("lsaquo                         ",  [8249])
-      entities(1312)  =  html_entities("lscr                           ",  [120001])
-      entities(1313)  =  html_entities("lsh                            ",  [8624])
-      entities(1314)  =  html_entities("lsim                           ",  [8818])
-      entities(1315)  =  html_entities("lsime                          ",  [10893])
-      entities(1316)  =  html_entities("lsimg                          ",  [10895])
-      entities(1317)  =  html_entities("lsqb                           ",  [91])
-      entities(1318)  =  html_entities("lsquo                          ",  [8216])
-      entities(1319)  =  html_entities("lsquor                         ",  [8218])
-      entities(1320)  =  html_entities("lstrok                         ",  [322])
-      entities(1321)  =  html_entities("lt                             ",  [60])
-      entities(1322)  =  html_entities("ltcc                           ",  [10918])
-      entities(1323)  =  html_entities("ltcir                          ",  [10873])
-      entities(1324)  =  html_entities("ltdot                          ",  [8918])
-      entities(1325)  =  html_entities("lthree                         ",  [8907])
-      entities(1326)  =  html_entities("ltimes                         ",  [8905])
-      entities(1327)  =  html_entities("ltlarr                         ",  [10614])
-      entities(1328)  =  html_entities("ltquest                        ",  [10875])
-      entities(1329)  =  html_entities("ltrPar                         ",  [10646])
-      entities(1330)  =  html_entities("ltri                           ",  [9667])
-      entities(1331)  =  html_entities("ltrie                          ",  [8884])
-      entities(1332)  =  html_entities("ltrif                          ",  [9666])
-      entities(1333)  =  html_entities("lurdshar                       ",  [10570])
-      entities(1334)  =  html_entities("luruhar                        ",  [10598])
-      entities(1335)  =  html_entities("lvertneqq                      ",  [8808,     65024])
-      entities(1336)  =  html_entities("lvnE                           ",  [8808,     65024])
-      entities(1337)  =  html_entities("mDDot                          ",  [8762])
-      entities(1338)  =  html_entities("macr                           ",  [175])
-      entities(1339)  =  html_entities("male                           ",  [9794])
-      entities(1340)  =  html_entities("malt                           ",  [10016])
-      entities(1341)  =  html_entities("maltese                        ",  [10016])
-      entities(1342)  =  html_entities("map                            ",  [8614])
-      entities(1343)  =  html_entities("mapsto                         ",  [8614])
-      entities(1344)  =  html_entities("mapstodown                     ",  [8615])
-      entities(1345)  =  html_entities("mapstoleft                     ",  [8612])
-      entities(1346)  =  html_entities("mapstoup                       ",  [8613])
-      entities(1347)  =  html_entities("marker                         ",  [9646])
-      entities(1348)  =  html_entities("mcomma                         ",  [10793])
-      entities(1349)  =  html_entities("mcy                            ",  [1084])
-      entities(1350)  =  html_entities("mdash                          ",  [8212])
-      entities(1351)  =  html_entities("measuredangle                  ",  [8737])
-      entities(1352)  =  html_entities("mfr                            ",  [120106])
-      entities(1353)  =  html_entities("mho                            ",  [8487])
-      entities(1354)  =  html_entities("micro                          ",  [181])
-      entities(1355)  =  html_entities("mid                            ",  [8739])
-      entities(1356)  =  html_entities("midast                         ",  [42])
-      entities(1357)  =  html_entities("midcir                         ",  [10992])
-      entities(1358)  =  html_entities("middot                         ",  [183])
-      entities(1359)  =  html_entities("minus                          ",  [8722])
-      entities(1360)  =  html_entities("minusb                         ",  [8863])
-      entities(1361)  =  html_entities("minusd                         ",  [8760])
-      entities(1362)  =  html_entities("minusdu                        ",  [10794])
-      entities(1363)  =  html_entities("mlcp                           ",  [10971])
-      entities(1364)  =  html_entities("mldr                           ",  [8230])
-      entities(1365)  =  html_entities("mnplus                         ",  [8723])
-      entities(1366)  =  html_entities("models                         ",  [8871])
-      entities(1367)  =  html_entities("mopf                           ",  [120158])
-      entities(1368)  =  html_entities("mp                             ",  [8723])
-      entities(1369)  =  html_entities("mscr                           ",  [120002])
-      entities(1370)  =  html_entities("mstpos                         ",  [8766])
-      entities(1371)  =  html_entities("mu                             ",  [956])
-      entities(1372)  =  html_entities("multimap                       ",  [8888])
-      entities(1373)  =  html_entities("mumap                          ",  [8888])
-      entities(1374)  =  html_entities("nGg                            ",  [8921,     824])
-      entities(1375)  =  html_entities("nGt                            ",  [8811,     8402])
-      entities(1376)  =  html_entities("nGtv                           ",  [8811,     824])
-      entities(1377)  =  html_entities("nLeftarrow                     ",  [8653])
-      entities(1378)  =  html_entities("nLeftrightarrow                ",  [8654])
-      entities(1379)  =  html_entities("nLl                            ",  [8920,     824])
-      entities(1380)  =  html_entities("nLt                            ",  [8810,     8402])
-      entities(1381)  =  html_entities("nLtv                           ",  [8810,     824])
-      entities(1382)  =  html_entities("nRightarrow                    ",  [8655])
-      entities(1383)  =  html_entities("nVDash                         ",  [8879])
-      entities(1384)  =  html_entities("nVdash                         ",  [8878])
-      entities(1385)  =  html_entities("nabla                          ",  [8711])
-      entities(1386)  =  html_entities("nacute                         ",  [324])
-      entities(1387)  =  html_entities("nang                           ",  [8736,     8402])
-      entities(1388)  =  html_entities("nap                            ",  [8777])
-      entities(1389)  =  html_entities("napE                           ",  [10864,    824])
-      entities(1390)  =  html_entities("napid                          ",  [8779,     824])
-      entities(1391)  =  html_entities("napos                          ",  [329])
-      entities(1392)  =  html_entities("napprox                        ",  [8777])
-      entities(1393)  =  html_entities("natur                          ",  [9838])
-      entities(1394)  =  html_entities("natural                        ",  [9838])
-      entities(1395)  =  html_entities("naturals                       ",  [8469])
-      entities(1396)  =  html_entities("nbsp                           ",  [160])
-      entities(1397)  =  html_entities("nbump                          ",  [8782,     824])
-      entities(1398)  =  html_entities("nbumpe                         ",  [8783,     824])
-      entities(1399)  =  html_entities("ncap                           ",  [10819])
-      entities(1400)  =  html_entities("ncaron                         ",  [328])
-      entities(1401)  =  html_entities("ncedil                         ",  [326])
-      entities(1402)  =  html_entities("ncong                          ",  [8775])
-      entities(1403)  =  html_entities("ncongdot                       ",  [10861,    824])
-      entities(1404)  =  html_entities("ncup                           ",  [10818])
-      entities(1405)  =  html_entities("ncy                            ",  [1085])
-      entities(1406)  =  html_entities("ndash                          ",  [8211])
-      entities(1407)  =  html_entities("ne                             ",  [8800])
-      entities(1408)  =  html_entities("neArr                          ",  [8663])
-      entities(1409)  =  html_entities("nearhk                         ",  [10532])
-      entities(1410)  =  html_entities("nearr                          ",  [8599])
-      entities(1411)  =  html_entities("nearrow                        ",  [8599])
-      entities(1412)  =  html_entities("nedot                          ",  [8784,     824])
-      entities(1413)  =  html_entities("nequiv                         ",  [8802])
-      entities(1414)  =  html_entities("nesear                         ",  [10536])
-      entities(1415)  =  html_entities("nesim                          ",  [8770,     824])
-      entities(1416)  =  html_entities("nexist                         ",  [8708])
-      entities(1417)  =  html_entities("nexists                        ",  [8708])
-      entities(1418)  =  html_entities("nfr                            ",  [120107])
-      entities(1419)  =  html_entities("ngE                            ",  [8807,     824])
-      entities(1420)  =  html_entities("nge                            ",  [8817])
-      entities(1421)  =  html_entities("ngeq                           ",  [8817])
-      entities(1422)  =  html_entities("ngeqq                          ",  [8807,     824])
-      entities(1423)  =  html_entities("ngeqslant                      ",  [10878,    824])
-      entities(1424)  =  html_entities("nges                           ",  [10878,    824])
-      entities(1425)  =  html_entities("ngsim                          ",  [8821])
-      entities(1426)  =  html_entities("ngt                            ",  [8815])
-      entities(1427)  =  html_entities("ngtr                           ",  [8815])
-      entities(1428)  =  html_entities("nhArr                          ",  [8654])
-      entities(1429)  =  html_entities("nharr                          ",  [8622])
-      entities(1430)  =  html_entities("nhpar                          ",  [10994])
-      entities(1431)  =  html_entities("ni                             ",  [8715])
-      entities(1432)  =  html_entities("nis                            ",  [8956])
-      entities(1433)  =  html_entities("nisd                           ",  [8954])
-      entities(1434)  =  html_entities("niv                            ",  [8715])
-      entities(1435)  =  html_entities("njcy                           ",  [1114])
-      entities(1436)  =  html_entities("nlArr                          ",  [8653])
-      entities(1437)  =  html_entities("nlE                            ",  [8806,     824])
-      entities(1438)  =  html_entities("nlarr                          ",  [8602])
-      entities(1439)  =  html_entities("nldr                           ",  [8229])
-      entities(1440)  =  html_entities("nle                            ",  [8816])
-      entities(1441)  =  html_entities("nleftarrow                     ",  [8602])
-      entities(1442)  =  html_entities("nleftrightarrow                ",  [8622])
-      entities(1443)  =  html_entities("nleq                           ",  [8816])
-      entities(1444)  =  html_entities("nleqq                          ",  [8806,     824])
-      entities(1445)  =  html_entities("nleqslant                      ",  [10877,    824])
-      entities(1446)  =  html_entities("nles                           ",  [10877,    824])
-      entities(1447)  =  html_entities("nless                          ",  [8814])
-      entities(1448)  =  html_entities("nlsim                          ",  [8820])
-      entities(1449)  =  html_entities("nlt                            ",  [8814])
-      entities(1450)  =  html_entities("nltri                          ",  [8938])
-      entities(1451)  =  html_entities("nltrie                         ",  [8940])
-      entities(1452)  =  html_entities("nmid                           ",  [8740])
-      entities(1453)  =  html_entities("nopf                           ",  [120159])
-      entities(1454)  =  html_entities("not                            ",  [172])
-      entities(1455)  =  html_entities("notin                          ",  [8713])
-      entities(1456)  =  html_entities("notinE                         ",  [8953,     824])
-      entities(1457)  =  html_entities("notindot                       ",  [8949,     824])
-      entities(1458)  =  html_entities("notinva                        ",  [8713])
-      entities(1459)  =  html_entities("notinvb                        ",  [8951])
-      entities(1460)  =  html_entities("notinvc                        ",  [8950])
-      entities(1461)  =  html_entities("notni                          ",  [8716])
-      entities(1462)  =  html_entities("notniva                        ",  [8716])
-      entities(1463)  =  html_entities("notnivb                        ",  [8958])
-      entities(1464)  =  html_entities("notnivc                        ",  [8957])
-      entities(1465)  =  html_entities("npar                           ",  [8742])
-      entities(1466)  =  html_entities("nparallel                      ",  [8742])
-      entities(1467)  =  html_entities("nparsl                         ",  [11005,    8421])
-      entities(1468)  =  html_entities("npart                          ",  [8706,     824])
-      entities(1469)  =  html_entities("npolint                        ",  [10772])
-      entities(1470)  =  html_entities("npr                            ",  [8832])
-      entities(1471)  =  html_entities("nprcue                         ",  [8928])
-      entities(1472)  =  html_entities("npre                           ",  [10927,    824])
-      entities(1473)  =  html_entities("nprec                          ",  [8832])
-      entities(1474)  =  html_entities("npreceq                        ",  [10927,    824])
-      entities(1475)  =  html_entities("nrArr                          ",  [8655])
-      entities(1476)  =  html_entities("nrarr                          ",  [8603])
-      entities(1477)  =  html_entities("nrarrc                         ",  [10547,    824])
-      entities(1478)  =  html_entities("nrarrw                         ",  [8605,     824])
-      entities(1479)  =  html_entities("nrightarrow                    ",  [8603])
-      entities(1480)  =  html_entities("nrtri                          ",  [8939])
-      entities(1481)  =  html_entities("nrtrie                         ",  [8941])
-      entities(1482)  =  html_entities("nsc                            ",  [8833])
-      entities(1483)  =  html_entities("nsccue                         ",  [8929])
-      entities(1484)  =  html_entities("nsce                           ",  [10928,    824])
-      entities(1485)  =  html_entities("nscr                           ",  [120003])
-      entities(1486)  =  html_entities("nshortmid                      ",  [8740])
-      entities(1487)  =  html_entities("nshortparallel                 ",  [8742])
-      entities(1488)  =  html_entities("nsim                           ",  [8769])
-      entities(1489)  =  html_entities("nsime                          ",  [8772])
-      entities(1490)  =  html_entities("nsimeq                         ",  [8772])
-      entities(1491)  =  html_entities("nsmid                          ",  [8740])
-      entities(1492)  =  html_entities("nspar                          ",  [8742])
-      entities(1493)  =  html_entities("nsqsube                        ",  [8930])
-      entities(1494)  =  html_entities("nsqsupe                        ",  [8931])
-      entities(1495)  =  html_entities("nsub                           ",  [8836])
-      entities(1496)  =  html_entities("nsubE                          ",  [10949,    824])
-      entities(1497)  =  html_entities("nsube                          ",  [8840])
-      entities(1498)  =  html_entities("nsubset                        ",  [8834,     8402])
-      entities(1499)  =  html_entities("nsubseteq                      ",  [8840])
-      entities(1500)  =  html_entities("nsubseteqq                     ",  [10949,    824])
-      entities(1501)  =  html_entities("nsucc                          ",  [8833])
-      entities(1502)  =  html_entities("nsucceq                        ",  [10928,    824])
-      entities(1503)  =  html_entities("nsup                           ",  [8837])
-      entities(1504)  =  html_entities("nsupE                          ",  [10950,    824])
-      entities(1505)  =  html_entities("nsupe                          ",  [8841])
-      entities(1506)  =  html_entities("nsupset                        ",  [8835,     8402])
-      entities(1507)  =  html_entities("nsupseteq                      ",  [8841])
-      entities(1508)  =  html_entities("nsupseteqq                     ",  [10950,    824])
-      entities(1509)  =  html_entities("ntgl                           ",  [8825])
-      entities(1510)  =  html_entities("ntilde                         ",  [241])
-      entities(1511)  =  html_entities("ntlg                           ",  [8824])
-      entities(1512)  =  html_entities("ntriangleleft                  ",  [8938])
-      entities(1513)  =  html_entities("ntrianglelefteq                ",  [8940])
-      entities(1514)  =  html_entities("ntriangleright                 ",  [8939])
-      entities(1515)  =  html_entities("ntrianglerighteq               ",  [8941])
-      entities(1516)  =  html_entities("nu                             ",  [957])
-      entities(1517)  =  html_entities("num                            ",  [35])
-      entities(1518)  =  html_entities("numero                         ",  [8470])
-      entities(1519)  =  html_entities("numsp                          ",  [8199])
-      entities(1520)  =  html_entities("nvDash                         ",  [8877])
-      entities(1521)  =  html_entities("nvHarr                         ",  [10500])
-      entities(1522)  =  html_entities("nvap                           ",  [8781,     8402])
-      entities(1523)  =  html_entities("nvdash                         ",  [8876])
-      entities(1524)  =  html_entities("nvge                           ",  [8805,     8402])
-      entities(1525)  =  html_entities("nvgt                           ",  [62,       8402])
-      entities(1526)  =  html_entities("nvinfin                        ",  [10718])
-      entities(1527)  =  html_entities("nvlArr                         ",  [10498])
-      entities(1528)  =  html_entities("nvle                           ",  [8804,     8402])
-      entities(1529)  =  html_entities("nvlt                           ",  [60,       8402])
-      entities(1530)  =  html_entities("nvltrie                        ",  [8884,     8402])
-      entities(1531)  =  html_entities("nvrArr                         ",  [10499])
-      entities(1532)  =  html_entities("nvrtrie                        ",  [8885,     8402])
-      entities(1533)  =  html_entities("nvsim                          ",  [8764,     8402])
-      entities(1534)  =  html_entities("nwArr                          ",  [8662])
-      entities(1535)  =  html_entities("nwarhk                         ",  [10531])
-      entities(1536)  =  html_entities("nwarr                          ",  [8598])
-      entities(1537)  =  html_entities("nwarrow                        ",  [8598])
-      entities(1538)  =  html_entities("nwnear                         ",  [10535])
-      entities(1539)  =  html_entities("oS                             ",  [9416])
-      entities(1540)  =  html_entities("oacute                         ",  [243])
-      entities(1541)  =  html_entities("oast                           ",  [8859])
-      entities(1542)  =  html_entities("ocir                           ",  [8858])
-      entities(1543)  =  html_entities("ocirc                          ",  [244])
-      entities(1544)  =  html_entities("ocy                            ",  [1086])
-      entities(1545)  =  html_entities("odash                          ",  [8861])
-      entities(1546)  =  html_entities("odblac                         ",  [337])
-      entities(1547)  =  html_entities("odiv                           ",  [10808])
-      entities(1548)  =  html_entities("odot                           ",  [8857])
-      entities(1549)  =  html_entities("odsold                         ",  [10684])
-      entities(1550)  =  html_entities("oelig                          ",  [339])
-      entities(1551)  =  html_entities("ofcir                          ",  [10687])
-      entities(1552)  =  html_entities("ofr                            ",  [120108])
-      entities(1553)  =  html_entities("ogon                           ",  [731])
-      entities(1554)  =  html_entities("ograve                         ",  [242])
-      entities(1555)  =  html_entities("ogt                            ",  [10689])
-      entities(1556)  =  html_entities("ohbar                          ",  [10677])
-      entities(1557)  =  html_entities("ohm                            ",  [937])
-      entities(1558)  =  html_entities("oint                           ",  [8750])
-      entities(1559)  =  html_entities("olarr                          ",  [8634])
-      entities(1560)  =  html_entities("olcir                          ",  [10686])
-      entities(1561)  =  html_entities("olcross                        ",  [10683])
-      entities(1562)  =  html_entities("oline                          ",  [8254])
-      entities(1563)  =  html_entities("olt                            ",  [10688])
-      entities(1564)  =  html_entities("omacr                          ",  [333])
-      entities(1565)  =  html_entities("omega                          ",  [969])
-      entities(1566)  =  html_entities("omicron                        ",  [959])
-      entities(1567)  =  html_entities("omid                           ",  [10678])
-      entities(1568)  =  html_entities("ominus                         ",  [8854])
-      entities(1569)  =  html_entities("oopf                           ",  [120160])
-      entities(1570)  =  html_entities("opar                           ",  [10679])
-      entities(1571)  =  html_entities("operp                          ",  [10681])
-      entities(1572)  =  html_entities("oplus                          ",  [8853])
-      entities(1573)  =  html_entities("or                             ",  [8744])
-      entities(1574)  =  html_entities("orarr                          ",  [8635])
-      entities(1575)  =  html_entities("ord                            ",  [10845])
-      entities(1576)  =  html_entities("order                          ",  [8500])
-      entities(1577)  =  html_entities("orderof                        ",  [8500])
-      entities(1578)  =  html_entities("ordf                           ",  [170])
-      entities(1579)  =  html_entities("ordm                           ",  [186])
-      entities(1580)  =  html_entities("origof                         ",  [8886])
-      entities(1581)  =  html_entities("oror                           ",  [10838])
-      entities(1582)  =  html_entities("orslope                        ",  [10839])
-      entities(1583)  =  html_entities("orv                            ",  [10843])
-      entities(1584)  =  html_entities("oscr                           ",  [8500])
-      entities(1585)  =  html_entities("oslash                         ",  [248])
-      entities(1586)  =  html_entities("osol                           ",  [8856])
-      entities(1587)  =  html_entities("otilde                         ",  [245])
-      entities(1588)  =  html_entities("otimes                         ",  [8855])
-      entities(1589)  =  html_entities("otimesas                       ",  [10806])
-      entities(1590)  =  html_entities("ouml                           ",  [246])
-      entities(1591)  =  html_entities("ovbar                          ",  [9021])
-      entities(1592)  =  html_entities("par                            ",  [8741])
-      entities(1593)  =  html_entities("para                           ",  [182])
-      entities(1594)  =  html_entities("parallel                       ",  [8741])
-      entities(1595)  =  html_entities("parsim                         ",  [10995])
-      entities(1596)  =  html_entities("parsl                          ",  [11005])
-      entities(1597)  =  html_entities("part                           ",  [8706])
-      entities(1598)  =  html_entities("pcy                            ",  [1087])
-      entities(1599)  =  html_entities("percnt                         ",  [37])
-      entities(1600)  =  html_entities("period                         ",  [46])
-      entities(1601)  =  html_entities("permil                         ",  [8240])
-      entities(1602)  =  html_entities("perp                           ",  [8869])
-      entities(1603)  =  html_entities("pertenk                        ",  [8241])
-      entities(1604)  =  html_entities("pfr                            ",  [120109])
-      entities(1605)  =  html_entities("phi                            ",  [966])
-      entities(1606)  =  html_entities("phiv                           ",  [981])
-      entities(1607)  =  html_entities("phmmat                         ",  [8499])
-      entities(1608)  =  html_entities("phone                          ",  [9742])
-      entities(1609)  =  html_entities("pi                             ",  [960])
-      entities(1610)  =  html_entities("pitchfork                      ",  [8916])
-      entities(1611)  =  html_entities("piv                            ",  [982])
-      entities(1612)  =  html_entities("planck                         ",  [8463])
-      entities(1613)  =  html_entities("planckh                        ",  [8462])
-      entities(1614)  =  html_entities("plankv                         ",  [8463])
-      entities(1615)  =  html_entities("plus                           ",  [43])
-      entities(1616)  =  html_entities("plusacir                       ",  [10787])
-      entities(1617)  =  html_entities("plusb                          ",  [8862])
-      entities(1618)  =  html_entities("pluscir                        ",  [10786])
-      entities(1619)  =  html_entities("plusdo                         ",  [8724])
-      entities(1620)  =  html_entities("plusdu                         ",  [10789])
-      entities(1621)  =  html_entities("pluse                          ",  [10866])
-      entities(1622)  =  html_entities("plusmn                         ",  [177])
-      entities(1623)  =  html_entities("plussim                        ",  [10790])
-      entities(1624)  =  html_entities("plustwo                        ",  [10791])
-      entities(1625)  =  html_entities("pm                             ",  [177])
-      entities(1626)  =  html_entities("pointint                       ",  [10773])
-      entities(1627)  =  html_entities("popf                           ",  [120161])
-      entities(1628)  =  html_entities("pound                          ",  [163])
-      entities(1629)  =  html_entities("pr                             ",  [8826])
-      entities(1630)  =  html_entities("prE                            ",  [10931])
-      entities(1631)  =  html_entities("prap                           ",  [10935])
-      entities(1632)  =  html_entities("prcue                          ",  [8828])
-      entities(1633)  =  html_entities("pre                            ",  [10927])
-      entities(1634)  =  html_entities("prec                           ",  [8826])
-      entities(1635)  =  html_entities("precapprox                     ",  [10935])
-      entities(1636)  =  html_entities("preccurlyeq                    ",  [8828])
-      entities(1637)  =  html_entities("preceq                         ",  [10927])
-      entities(1638)  =  html_entities("precnapprox                    ",  [10937])
-      entities(1639)  =  html_entities("precneqq                       ",  [10933])
-      entities(1640)  =  html_entities("precnsim                       ",  [8936])
-      entities(1641)  =  html_entities("precsim                        ",  [8830])
-      entities(1642)  =  html_entities("prime                          ",  [8242])
-      entities(1643)  =  html_entities("primes                         ",  [8473])
-      entities(1644)  =  html_entities("prnE                           ",  [10933])
-      entities(1645)  =  html_entities("prnap                          ",  [10937])
-      entities(1646)  =  html_entities("prnsim                         ",  [8936])
-      entities(1647)  =  html_entities("prod                           ",  [8719])
-      entities(1648)  =  html_entities("profalar                       ",  [9006])
-      entities(1649)  =  html_entities("profline                       ",  [8978])
-      entities(1650)  =  html_entities("profsurf                       ",  [8979])
-      entities(1651)  =  html_entities("prop                           ",  [8733])
-      entities(1652)  =  html_entities("propto                         ",  [8733])
-      entities(1653)  =  html_entities("prsim                          ",  [8830])
-      entities(1654)  =  html_entities("prurel                         ",  [8880])
-      entities(1655)  =  html_entities("pscr                           ",  [120005])
-      entities(1656)  =  html_entities("psi                            ",  [968])
-      entities(1657)  =  html_entities("puncsp                         ",  [8200])
-      entities(1658)  =  html_entities("qfr                            ",  [120110])
-      entities(1659)  =  html_entities("qint                           ",  [10764])
-      entities(1660)  =  html_entities("qopf                           ",  [120162])
-      entities(1661)  =  html_entities("qprime                         ",  [8279])
-      entities(1662)  =  html_entities("qscr                           ",  [120006])
-      entities(1663)  =  html_entities("quaternions                    ",  [8461])
-      entities(1664)  =  html_entities("quatint                        ",  [10774])
-      entities(1665)  =  html_entities("quest                          ",  [63])
-      entities(1666)  =  html_entities("questeq                        ",  [8799])
-      entities(1667)  =  html_entities("quot                           ",  [34])
-      entities(1668)  =  html_entities("rAarr                          ",  [8667])
-      entities(1669)  =  html_entities("rArr                           ",  [8658])
-      entities(1670)  =  html_entities("rAtail                         ",  [10524])
-      entities(1671)  =  html_entities("rBarr                          ",  [10511])
-      entities(1672)  =  html_entities("rHar                           ",  [10596])
-      entities(1673)  =  html_entities("race                           ",  [8765,     817])
-      entities(1674)  =  html_entities("racute                         ",  [341])
-      entities(1675)  =  html_entities("radic                          ",  [8730])
-      entities(1676)  =  html_entities("raemptyv                       ",  [10675])
-      entities(1677)  =  html_entities("rang                           ",  [10217])
-      entities(1678)  =  html_entities("rangd                          ",  [10642])
-      entities(1679)  =  html_entities("range                          ",  [10661])
-      entities(1680)  =  html_entities("rangle                         ",  [10217])
-      entities(1681)  =  html_entities("raquo                          ",  [187])
-      entities(1682)  =  html_entities("rarr                           ",  [8594])
-      entities(1683)  =  html_entities("rarrap                         ",  [10613])
-      entities(1684)  =  html_entities("rarrb                          ",  [8677])
-      entities(1685)  =  html_entities("rarrbfs                        ",  [10528])
-      entities(1686)  =  html_entities("rarrc                          ",  [10547])
-      entities(1687)  =  html_entities("rarrfs                         ",  [10526])
-      entities(1688)  =  html_entities("rarrhk                         ",  [8618])
-      entities(1689)  =  html_entities("rarrlp                         ",  [8620])
-      entities(1690)  =  html_entities("rarrpl                         ",  [10565])
-      entities(1691)  =  html_entities("rarrsim                        ",  [10612])
-      entities(1692)  =  html_entities("rarrtl                         ",  [8611])
-      entities(1693)  =  html_entities("rarrw                          ",  [8605])
-      entities(1694)  =  html_entities("ratail                         ",  [10522])
-      entities(1695)  =  html_entities("ratio                          ",  [8758])
-      entities(1696)  =  html_entities("rationals                      ",  [8474])
-      entities(1697)  =  html_entities("rbarr                          ",  [10509])
-      entities(1698)  =  html_entities("rbbrk                          ",  [10099])
-      entities(1699)  =  html_entities("rbrace                         ",  [125])
-      entities(1700)  =  html_entities("rbrack                         ",  [93])
-      entities(1701)  =  html_entities("rbrke                          ",  [10636])
-      entities(1702)  =  html_entities("rbrksld                        ",  [10638])
-      entities(1703)  =  html_entities("rbrkslu                        ",  [10640])
-      entities(1704)  =  html_entities("rcaron                         ",  [345])
-      entities(1705)  =  html_entities("rcedil                         ",  [343])
-      entities(1706)  =  html_entities("rceil                          ",  [8969])
-      entities(1707)  =  html_entities("rcub                           ",  [125])
-      entities(1708)  =  html_entities("rcy                            ",  [1088])
-      entities(1709)  =  html_entities("rdca                           ",  [10551])
-      entities(1710)  =  html_entities("rdldhar                        ",  [10601])
-      entities(1711)  =  html_entities("rdquo                          ",  [8221])
-      entities(1712)  =  html_entities("rdquor                         ",  [8221])
-      entities(1713)  =  html_entities("rdsh                           ",  [8627])
-      entities(1714)  =  html_entities("real                           ",  [8476])
-      entities(1715)  =  html_entities("realine                        ",  [8475])
-      entities(1716)  =  html_entities("realpart                       ",  [8476])
-      entities(1717)  =  html_entities("reals                          ",  [8477])
-      entities(1718)  =  html_entities("rect                           ",  [9645])
-      entities(1719)  =  html_entities("reg                            ",  [174])
-      entities(1720)  =  html_entities("rfisht                         ",  [10621])
-      entities(1721)  =  html_entities("rfloor                         ",  [8971])
-      entities(1722)  =  html_entities("rfr                            ",  [120111])
-      entities(1723)  =  html_entities("rhard                          ",  [8641])
-      entities(1724)  =  html_entities("rharu                          ",  [8640])
-      entities(1725)  =  html_entities("rharul                         ",  [10604])
-      entities(1726)  =  html_entities("rho                            ",  [961])
-      entities(1727)  =  html_entities("rhov                           ",  [1009])
-      entities(1728)  =  html_entities("rightarrow                     ",  [8594])
-      entities(1729)  =  html_entities("rightarrowtail                 ",  [8611])
-      entities(1730)  =  html_entities("rightharpoondown               ",  [8641])
-      entities(1731)  =  html_entities("rightharpoonup                 ",  [8640])
-      entities(1732)  =  html_entities("rightleftarrows                ",  [8644])
-      entities(1733)  =  html_entities("rightleftharpoons              ",  [8652])
-      entities(1734)  =  html_entities("rightrightarrows               ",  [8649])
-      entities(1735)  =  html_entities("rightsquigarrow                ",  [8605])
-      entities(1736)  =  html_entities("rightthreetimes                ",  [8908])
-      entities(1737)  =  html_entities("ring                           ",  [730])
-      entities(1738)  =  html_entities("risingdotseq                   ",  [8787])
-      entities(1739)  =  html_entities("rlarr                          ",  [8644])
-      entities(1740)  =  html_entities("rlhar                          ",  [8652])
-      entities(1741)  =  html_entities("rlm                            ",  [8207])
-      entities(1742)  =  html_entities("rmoust                         ",  [9137])
-      entities(1743)  =  html_entities("rmoustache                     ",  [9137])
-      entities(1744)  =  html_entities("rnmid                          ",  [10990])
-      entities(1745)  =  html_entities("roang                          ",  [10221])
-      entities(1746)  =  html_entities("roarr                          ",  [8702])
-      entities(1747)  =  html_entities("robrk                          ",  [10215])
-      entities(1748)  =  html_entities("ropar                          ",  [10630])
-      entities(1749)  =  html_entities("ropf                           ",  [120163])
-      entities(1750)  =  html_entities("roplus                         ",  [10798])
-      entities(1751)  =  html_entities("rotimes                        ",  [10805])
-      entities(1752)  =  html_entities("rpar                           ",  [41])
-      entities(1753)  =  html_entities("rpargt                         ",  [10644])
-      entities(1754)  =  html_entities("rppolint                       ",  [10770])
-      entities(1755)  =  html_entities("rrarr                          ",  [8649])
-      entities(1756)  =  html_entities("rsaquo                         ",  [8250])
-      entities(1757)  =  html_entities("rscr                           ",  [120007])
-      entities(1758)  =  html_entities("rsh                            ",  [8625])
-      entities(1759)  =  html_entities("rsqb                           ",  [93])
-      entities(1760)  =  html_entities("rsquo                          ",  [8217])
-      entities(1761)  =  html_entities("rsquor                         ",  [8217])
-      entities(1762)  =  html_entities("rthree                         ",  [8908])
-      entities(1763)  =  html_entities("rtimes                         ",  [8906])
-      entities(1764)  =  html_entities("rtri                           ",  [9657])
-      entities(1765)  =  html_entities("rtrie                          ",  [8885])
-      entities(1766)  =  html_entities("rtrif                          ",  [9656])
-      entities(1767)  =  html_entities("rtriltri                       ",  [10702])
-      entities(1768)  =  html_entities("ruluhar                        ",  [10600])
-      entities(1769)  =  html_entities("rx                             ",  [8478])
-      entities(1770)  =  html_entities("sacute                         ",  [347])
-      entities(1771)  =  html_entities("sbquo                          ",  [8218])
-      entities(1772)  =  html_entities("sc                             ",  [8827])
-      entities(1773)  =  html_entities("scE                            ",  [10932])
-      entities(1774)  =  html_entities("scap                           ",  [10936])
-      entities(1775)  =  html_entities("scaron                         ",  [353])
-      entities(1776)  =  html_entities("sccue                          ",  [8829])
-      entities(1777)  =  html_entities("sce                            ",  [10928])
-      entities(1778)  =  html_entities("scedil                         ",  [351])
-      entities(1779)  =  html_entities("scirc                          ",  [349])
-      entities(1780)  =  html_entities("scnE                           ",  [10934])
-      entities(1781)  =  html_entities("scnap                          ",  [10938])
-      entities(1782)  =  html_entities("scnsim                         ",  [8937])
-      entities(1783)  =  html_entities("scpolint                       ",  [10771])
-      entities(1784)  =  html_entities("scsim                          ",  [8831])
-      entities(1785)  =  html_entities("scy                            ",  [1089])
-      entities(1786)  =  html_entities("sdot                           ",  [8901])
-      entities(1787)  =  html_entities("sdotb                          ",  [8865])
-      entities(1788)  =  html_entities("sdote                          ",  [10854])
-      entities(1789)  =  html_entities("seArr                          ",  [8664])
-      entities(1790)  =  html_entities("searhk                         ",  [10533])
-      entities(1791)  =  html_entities("searr                          ",  [8600])
-      entities(1792)  =  html_entities("searrow                        ",  [8600])
-      entities(1793)  =  html_entities("sect                           ",  [167])
-      entities(1794)  =  html_entities("semi                           ",  [59])
-      entities(1795)  =  html_entities("seswar                         ",  [10537])
-      entities(1796)  =  html_entities("setminus                       ",  [8726])
-      entities(1797)  =  html_entities("setmn                          ",  [8726])
-      entities(1798)  =  html_entities("sext                           ",  [10038])
-      entities(1799)  =  html_entities("sfr                            ",  [120112])
-      entities(1800)  =  html_entities("sfrown                         ",  [8994])
-      entities(1801)  =  html_entities("sharp                          ",  [9839])
-      entities(1802)  =  html_entities("shchcy                         ",  [1097])
-      entities(1803)  =  html_entities("shcy                           ",  [1096])
-      entities(1804)  =  html_entities("shortmid                       ",  [8739])
-      entities(1805)  =  html_entities("shortparallel                  ",  [8741])
-      entities(1806)  =  html_entities("shy                            ",  [173])
-      entities(1807)  =  html_entities("sigma                          ",  [963])
-      entities(1808)  =  html_entities("sigmaf                         ",  [962])
-      entities(1809)  =  html_entities("sigmav                         ",  [962])
-      entities(1810)  =  html_entities("sim                            ",  [8764])
-      entities(1811)  =  html_entities("simdot                         ",  [10858])
-      entities(1812)  =  html_entities("sime                           ",  [8771])
-      entities(1813)  =  html_entities("simeq                          ",  [8771])
-      entities(1814)  =  html_entities("simg                           ",  [10910])
-      entities(1815)  =  html_entities("simgE                          ",  [10912])
-      entities(1816)  =  html_entities("siml                           ",  [10909])
-      entities(1817)  =  html_entities("simlE                          ",  [10911])
-      entities(1818)  =  html_entities("simne                          ",  [8774])
-      entities(1819)  =  html_entities("simplus                        ",  [10788])
-      entities(1820)  =  html_entities("simrarr                        ",  [10610])
-      entities(1821)  =  html_entities("slarr                          ",  [8592])
-      entities(1822)  =  html_entities("smallsetminus                  ",  [8726])
-      entities(1823)  =  html_entities("smashp                         ",  [10803])
-      entities(1824)  =  html_entities("smeparsl                       ",  [10724])
-      entities(1825)  =  html_entities("smid                           ",  [8739])
-      entities(1826)  =  html_entities("smile                          ",  [8995])
-      entities(1827)  =  html_entities("smt                            ",  [10922])
-      entities(1828)  =  html_entities("smte                           ",  [10924])
-      entities(1829)  =  html_entities("smtes                          ",  [10924,    65024])
-      entities(1830)  =  html_entities("softcy                         ",  [1100])
-      entities(1831)  =  html_entities("sol                            ",  [47])
-      entities(1832)  =  html_entities("solb                           ",  [10692])
-      entities(1833)  =  html_entities("solbar                         ",  [9023])
-      entities(1834)  =  html_entities("sopf                           ",  [120164])
-      entities(1835)  =  html_entities("spades                         ",  [9824])
-      entities(1836)  =  html_entities("spadesuit                      ",  [9824])
-      entities(1837)  =  html_entities("spar                           ",  [8741])
-      entities(1838)  =  html_entities("sqcap                          ",  [8851])
-      entities(1839)  =  html_entities("sqcaps                         ",  [8851,     65024])
-      entities(1840)  =  html_entities("sqcup                          ",  [8852])
-      entities(1841)  =  html_entities("sqcups                         ",  [8852,     65024])
-      entities(1842)  =  html_entities("sqsub                          ",  [8847])
-      entities(1843)  =  html_entities("sqsube                         ",  [8849])
-      entities(1844)  =  html_entities("sqsubset                       ",  [8847])
-      entities(1845)  =  html_entities("sqsubseteq                     ",  [8849])
-      entities(1846)  =  html_entities("sqsup                          ",  [8848])
-      entities(1847)  =  html_entities("sqsupe                         ",  [8850])
-      entities(1848)  =  html_entities("sqsupset                       ",  [8848])
-      entities(1849)  =  html_entities("sqsupseteq                     ",  [8850])
-      entities(1850)  =  html_entities("squ                            ",  [9633])
-      entities(1851)  =  html_entities("square                         ",  [9633])
-      entities(1852)  =  html_entities("squarf                         ",  [9642])
-      entities(1853)  =  html_entities("squf                           ",  [9642])
-      entities(1854)  =  html_entities("srarr                          ",  [8594])
-      entities(1855)  =  html_entities("sscr                           ",  [120008])
-      entities(1856)  =  html_entities("ssetmn                         ",  [8726])
-      entities(1857)  =  html_entities("ssmile                         ",  [8995])
-      entities(1858)  =  html_entities("sstarf                         ",  [8902])
-      entities(1859)  =  html_entities("star                           ",  [9734])
-      entities(1860)  =  html_entities("starf                          ",  [9733])
-      entities(1861)  =  html_entities("straightepsilon                ",  [1013])
-      entities(1862)  =  html_entities("straightphi                    ",  [981])
-      entities(1863)  =  html_entities("strns                          ",  [175])
-      entities(1864)  =  html_entities("sub                            ",  [8834])
-      entities(1865)  =  html_entities("subE                           ",  [10949])
-      entities(1866)  =  html_entities("subdot                         ",  [10941])
-      entities(1867)  =  html_entities("sube                           ",  [8838])
-      entities(1868)  =  html_entities("subedot                        ",  [10947])
-      entities(1869)  =  html_entities("submult                        ",  [10945])
-      entities(1870)  =  html_entities("subnE                          ",  [10955])
-      entities(1871)  =  html_entities("subne                          ",  [8842])
-      entities(1872)  =  html_entities("subplus                        ",  [10943])
-      entities(1873)  =  html_entities("subrarr                        ",  [10617])
-      entities(1874)  =  html_entities("subset                         ",  [8834])
-      entities(1875)  =  html_entities("subseteq                       ",  [8838])
-      entities(1876)  =  html_entities("subseteqq                      ",  [10949])
-      entities(1877)  =  html_entities("subsetneq                      ",  [8842])
-      entities(1878)  =  html_entities("subsetneqq                     ",  [10955])
-      entities(1879)  =  html_entities("subsim                         ",  [10951])
-      entities(1880)  =  html_entities("subsub                         ",  [10965])
-      entities(1881)  =  html_entities("subsup                         ",  [10963])
-      entities(1882)  =  html_entities("succ                           ",  [8827])
-      entities(1883)  =  html_entities("succapprox                     ",  [10936])
-      entities(1884)  =  html_entities("succcurlyeq                    ",  [8829])
-      entities(1885)  =  html_entities("succeq                         ",  [10928])
-      entities(1886)  =  html_entities("succnapprox                    ",  [10938])
-      entities(1887)  =  html_entities("succneqq                       ",  [10934])
-      entities(1888)  =  html_entities("succnsim                       ",  [8937])
-      entities(1889)  =  html_entities("succsim                        ",  [8831])
-      entities(1890)  =  html_entities("sum                            ",  [8721])
-      entities(1891)  =  html_entities("sung                           ",  [9834])
-      entities(1892)  =  html_entities("sup1                           ",  [185])
-      entities(1893)  =  html_entities("sup2                           ",  [178])
-      entities(1894)  =  html_entities("sup3                           ",  [179])
-      entities(1895)  =  html_entities("sup                            ",  [8835])
-      entities(1896)  =  html_entities("supE                           ",  [10950])
-      entities(1897)  =  html_entities("supdot                         ",  [10942])
-      entities(1898)  =  html_entities("supdsub                        ",  [10968])
-      entities(1899)  =  html_entities("supe                           ",  [8839])
-      entities(1900)  =  html_entities("supedot                        ",  [10948])
-      entities(1901)  =  html_entities("suphsol                        ",  [10185])
-      entities(1902)  =  html_entities("suphsub                        ",  [10967])
-      entities(1903)  =  html_entities("suplarr                        ",  [10619])
-      entities(1904)  =  html_entities("supmult                        ",  [10946])
-      entities(1905)  =  html_entities("supnE                          ",  [10956])
-      entities(1906)  =  html_entities("supne                          ",  [8843])
-      entities(1907)  =  html_entities("supplus                        ",  [10944])
-      entities(1908)  =  html_entities("supset                         ",  [8835])
-      entities(1909)  =  html_entities("supseteq                       ",  [8839])
-      entities(1910)  =  html_entities("supseteqq                      ",  [10950])
-      entities(1911)  =  html_entities("supsetneq                      ",  [8843])
-      entities(1912)  =  html_entities("supsetneqq                     ",  [10956])
-      entities(1913)  =  html_entities("supsim                         ",  [10952])
-      entities(1914)  =  html_entities("supsub                         ",  [10964])
-      entities(1915)  =  html_entities("supsup                         ",  [10966])
-      entities(1916)  =  html_entities("swArr                          ",  [8665])
-      entities(1917)  =  html_entities("swarhk                         ",  [10534])
-      entities(1918)  =  html_entities("swarr                          ",  [8601])
-      entities(1919)  =  html_entities("swarrow                        ",  [8601])
-      entities(1920)  =  html_entities("swnwar                         ",  [10538])
-      entities(1921)  =  html_entities("szlig                          ",  [223])
-      entities(1922)  =  html_entities("target                         ",  [8982])
-      entities(1923)  =  html_entities("tau                            ",  [964])
-      entities(1924)  =  html_entities("tbrk                           ",  [9140])
-      entities(1925)  =  html_entities("tcaron                         ",  [357])
-      entities(1926)  =  html_entities("tcedil                         ",  [355])
-      entities(1927)  =  html_entities("tcy                            ",  [1090])
-      entities(1928)  =  html_entities("tdot                           ",  [8411])
-      entities(1929)  =  html_entities("telrec                         ",  [8981])
-      entities(1930)  =  html_entities("tfr                            ",  [120113])
-      entities(1931)  =  html_entities("there4                         ",  [8756])
-      entities(1932)  =  html_entities("therefore                      ",  [8756])
-      entities(1933)  =  html_entities("theta                          ",  [952])
-      entities(1934)  =  html_entities("thetasym                       ",  [977])
-      entities(1935)  =  html_entities("thetav                         ",  [977])
-      entities(1936)  =  html_entities("thickapprox                    ",  [8776])
-      entities(1937)  =  html_entities("thicksim                       ",  [8764])
-      entities(1938)  =  html_entities("thinsp                         ",  [8201])
-      entities(1939)  =  html_entities("thkap                          ",  [8776])
-      entities(1940)  =  html_entities("thksim                         ",  [8764])
-      entities(1941)  =  html_entities("thorn                          ",  [254])
-      entities(1942)  =  html_entities("tilde                          ",  [732])
-      entities(1943)  =  html_entities("times                          ",  [215])
-      entities(1944)  =  html_entities("timesb                         ",  [8864])
-      entities(1945)  =  html_entities("timesbar                       ",  [10801])
-      entities(1946)  =  html_entities("timesd                         ",  [10800])
-      entities(1947)  =  html_entities("tint                           ",  [8749])
-      entities(1948)  =  html_entities("toea                           ",  [10536])
-      entities(1949)  =  html_entities("top                            ",  [8868])
-      entities(1950)  =  html_entities("topbot                         ",  [9014])
-      entities(1951)  =  html_entities("topcir                         ",  [10993])
-      entities(1952)  =  html_entities("topf                           ",  [120165])
-      entities(1953)  =  html_entities("topfork                        ",  [10970])
-      entities(1954)  =  html_entities("tosa                           ",  [10537])
-      entities(1955)  =  html_entities("tprime                         ",  [8244])
-      entities(1956)  =  html_entities("trade                          ",  [8482])
-      entities(1957)  =  html_entities("triangle                       ",  [9653])
-      entities(1958)  =  html_entities("triangledown                   ",  [9663])
-      entities(1959)  =  html_entities("triangleleft                   ",  [9667])
-      entities(1960)  =  html_entities("trianglelefteq                 ",  [8884])
-      entities(1961)  =  html_entities("triangleq                      ",  [8796])
-      entities(1962)  =  html_entities("triangleright                  ",  [9657])
-      entities(1963)  =  html_entities("trianglerighteq                ",  [8885])
-      entities(1964)  =  html_entities("tridot                         ",  [9708])
-      entities(1965)  =  html_entities("trie                           ",  [8796])
-      entities(1966)  =  html_entities("triminus                       ",  [10810])
-      entities(1967)  =  html_entities("triplus                        ",  [10809])
-      entities(1968)  =  html_entities("trisb                          ",  [10701])
-      entities(1969)  =  html_entities("tritime                        ",  [10811])
-      entities(1970)  =  html_entities("trpezium                       ",  [9186])
-      entities(1971)  =  html_entities("tscr                           ",  [120009])
-      entities(1972)  =  html_entities("tscy                           ",  [1094])
-      entities(1973)  =  html_entities("tshcy                          ",  [1115])
-      entities(1974)  =  html_entities("tstrok                         ",  [359])
-      entities(1975)  =  html_entities("twixt                          ",  [8812])
-      entities(1976)  =  html_entities("twoheadleftarrow               ",  [8606])
-      entities(1977)  =  html_entities("twoheadrightarrow              ",  [8608])
-      entities(1978)  =  html_entities("uArr                           ",  [8657])
-      entities(1979)  =  html_entities("uHar                           ",  [10595])
-      entities(1980)  =  html_entities("uacute                         ",  [250])
-      entities(1981)  =  html_entities("uarr                           ",  [8593])
-      entities(1982)  =  html_entities("ubrcy                          ",  [1118])
-      entities(1983)  =  html_entities("ubreve                         ",  [365])
-      entities(1984)  =  html_entities("ucirc                          ",  [251])
-      entities(1985)  =  html_entities("ucy                            ",  [1091])
-      entities(1986)  =  html_entities("udarr                          ",  [8645])
-      entities(1987)  =  html_entities("udblac                         ",  [369])
-      entities(1988)  =  html_entities("udhar                          ",  [10606])
-      entities(1989)  =  html_entities("ufisht                         ",  [10622])
-      entities(1990)  =  html_entities("ufr                            ",  [120114])
-      entities(1991)  =  html_entities("ugrave                         ",  [249])
-      entities(1992)  =  html_entities("uharl                          ",  [8639])
-      entities(1993)  =  html_entities("uharr                          ",  [8638])
-      entities(1994)  =  html_entities("uhblk                          ",  [9600])
-      entities(1995)  =  html_entities("ulcorn                         ",  [8988])
-      entities(1996)  =  html_entities("ulcorner                       ",  [8988])
-      entities(1997)  =  html_entities("ulcrop                         ",  [8975])
-      entities(1998)  =  html_entities("ultri                          ",  [9720])
-      entities(1999)  =  html_entities("umacr                          ",  [363])
-      entities(2000)  =  html_entities("uml                            ",  [168])
-      entities(2001)  =  html_entities("uogon                          ",  [371])
-      entities(2002)  =  html_entities("uopf                           ",  [120166])
-      entities(2003)  =  html_entities("uparrow                        ",  [8593])
-      entities(2004)  =  html_entities("updownarrow                    ",  [8597])
-      entities(2005)  =  html_entities("upharpoonleft                  ",  [8639])
-      entities(2006)  =  html_entities("upharpoonright                 ",  [8638])
-      entities(2007)  =  html_entities("uplus                          ",  [8846])
-      entities(2008)  =  html_entities("upsi                           ",  [965])
-      entities(2009)  =  html_entities("upsih                          ",  [978])
-      entities(2010)  =  html_entities("upsilon                        ",  [965])
-      entities(2011)  =  html_entities("upuparrows                     ",  [8648])
-      entities(2012)  =  html_entities("urcorn                         ",  [8989])
-      entities(2013)  =  html_entities("urcorner                       ",  [8989])
-      entities(2014)  =  html_entities("urcrop                         ",  [8974])
-      entities(2015)  =  html_entities("uring                          ",  [367])
-      entities(2016)  =  html_entities("urtri                          ",  [9721])
-      entities(2017)  =  html_entities("uscr                           ",  [120010])
-      entities(2018)  =  html_entities("utdot                          ",  [8944])
-      entities(2019)  =  html_entities("utilde                         ",  [361])
-      entities(2020)  =  html_entities("utri                           ",  [9653])
-      entities(2021)  =  html_entities("utrif                          ",  [9652])
-      entities(2022)  =  html_entities("uuarr                          ",  [8648])
-      entities(2023)  =  html_entities("uuml                           ",  [252])
-      entities(2024)  =  html_entities("uwangle                        ",  [10663])
-      entities(2025)  =  html_entities("vArr                           ",  [8661])
-      entities(2026)  =  html_entities("vBar                           ",  [10984])
-      entities(2027)  =  html_entities("vBarv                          ",  [10985])
-      entities(2028)  =  html_entities("vDash                          ",  [8872])
-      entities(2029)  =  html_entities("vangrt                         ",  [10652])
-      entities(2030)  =  html_entities("varepsilon                     ",  [1013])
-      entities(2031)  =  html_entities("varkappa                       ",  [1008])
-      entities(2032)  =  html_entities("varnothing                     ",  [8709])
-      entities(2033)  =  html_entities("varphi                         ",  [981])
-      entities(2034)  =  html_entities("varpi                          ",  [982])
-      entities(2035)  =  html_entities("varpropto                      ",  [8733])
-      entities(2036)  =  html_entities("varr                           ",  [8597])
-      entities(2037)  =  html_entities("varrho                         ",  [1009])
-      entities(2038)  =  html_entities("varsigma                       ",  [962])
-      entities(2039)  =  html_entities("varsubsetneq                   ",  [8842,     65024])
-      entities(2040)  =  html_entities("varsubsetneqq                  ",  [10955,    65024])
-      entities(2041)  =  html_entities("varsupsetneq                   ",  [8843,     65024])
-      entities(2042)  =  html_entities("varsupsetneqq                  ",  [10956,    65024])
-      entities(2043)  =  html_entities("vartheta                       ",  [977])
-      entities(2044)  =  html_entities("vartriangleleft                ",  [8882])
-      entities(2045)  =  html_entities("vartriangleright               ",  [8883])
-      entities(2046)  =  html_entities("vcy                            ",  [1074])
-      entities(2047)  =  html_entities("vdash                          ",  [8866])
-      entities(2048)  =  html_entities("vee                            ",  [8744])
-      entities(2049)  =  html_entities("veebar                         ",  [8891])
-      entities(2050)  =  html_entities("veeeq                          ",  [8794])
-      entities(2051)  =  html_entities("vellip                         ",  [8942])
-      entities(2052)  =  html_entities("verbar                         ",  [124])
-      entities(2053)  =  html_entities("vert                           ",  [124])
-      entities(2054)  =  html_entities("vfr                            ",  [120115])
-      entities(2055)  =  html_entities("vltri                          ",  [8882])
-      entities(2056)  =  html_entities("vnsub                          ",  [8834,     8402])
-      entities(2057)  =  html_entities("vnsup                          ",  [8835,     8402])
-      entities(2058)  =  html_entities("vopf                           ",  [120167])
-      entities(2059)  =  html_entities("vprop                          ",  [8733])
-      entities(2060)  =  html_entities("vrtri                          ",  [8883])
-      entities(2061)  =  html_entities("vscr                           ",  [120011])
-      entities(2062)  =  html_entities("vsubnE                         ",  [10955,    65024])
-      entities(2063)  =  html_entities("vsubne                         ",  [8842,     65024])
-      entities(2064)  =  html_entities("vsupnE                         ",  [10956,    65024])
-      entities(2065)  =  html_entities("vsupne                         ",  [8843,     65024])
-      entities(2066)  =  html_entities("vzigzag                        ",  [10650])
-      entities(2067)  =  html_entities("wcirc                          ",  [373])
-      entities(2068)  =  html_entities("wedbar                         ",  [10847])
-      entities(2069)  =  html_entities("wedge                          ",  [8743])
-      entities(2070)  =  html_entities("wedgeq                         ",  [8793])
-      entities(2071)  =  html_entities("weierp                         ",  [8472])
-      entities(2072)  =  html_entities("wfr                            ",  [120116])
-      entities(2073)  =  html_entities("wopf                           ",  [120168])
-      entities(2074)  =  html_entities("wp                             ",  [8472])
-      entities(2075)  =  html_entities("wr                             ",  [8768])
-      entities(2076)  =  html_entities("wreath                         ",  [8768])
-      entities(2077)  =  html_entities("wscr                           ",  [120012])
-      entities(2078)  =  html_entities("xcap                           ",  [8898])
-      entities(2079)  =  html_entities("xcirc                          ",  [9711])
-      entities(2080)  =  html_entities("xcup                           ",  [8899])
-      entities(2081)  =  html_entities("xdtri                          ",  [9661])
-      entities(2082)  =  html_entities("xfr                            ",  [120117])
-      entities(2083)  =  html_entities("xhArr                          ",  [10234])
-      entities(2084)  =  html_entities("xharr                          ",  [10231])
-      entities(2085)  =  html_entities("xi                             ",  [958])
-      entities(2086)  =  html_entities("xlArr                          ",  [10232])
-      entities(2087)  =  html_entities("xlarr                          ",  [10229])
-      entities(2088)  =  html_entities("xmap                           ",  [10236])
-      entities(2089)  =  html_entities("xnis                           ",  [8955])
-      entities(2090)  =  html_entities("xodot                          ",  [10752])
-      entities(2091)  =  html_entities("xopf                           ",  [120169])
-      entities(2092)  =  html_entities("xoplus                         ",  [10753])
-      entities(2093)  =  html_entities("xotime                         ",  [10754])
-      entities(2094)  =  html_entities("xrArr                          ",  [10233])
-      entities(2095)  =  html_entities("xrarr                          ",  [10230])
-      entities(2096)  =  html_entities("xscr                           ",  [120013])
-      entities(2097)  =  html_entities("xsqcup                         ",  [10758])
-      entities(2098)  =  html_entities("xuplus                         ",  [10756])
-      entities(2099)  =  html_entities("xutri                          ",  [9651])
-      entities(2100)  =  html_entities("xvee                           ",  [8897])
-      entities(2101)  =  html_entities("xwedge                         ",  [8896])
-      entities(2102)  =  html_entities("yacute                         ",  [253])
-      entities(2103)  =  html_entities("yacy                           ",  [1103])
-      entities(2104)  =  html_entities("ycirc                          ",  [375])
-      entities(2105)  =  html_entities("ycy                            ",  [1099])
-      entities(2106)  =  html_entities("yen                            ",  [165])
-      entities(2107)  =  html_entities("yfr                            ",  [120118])
-      entities(2108)  =  html_entities("yicy                           ",  [1111])
-      entities(2109)  =  html_entities("yopf                           ",  [120170])
-      entities(2110)  =  html_entities("yscr                           ",  [120014])
-      entities(2111)  =  html_entities("yucy                           ",  [1102])
-      entities(2112)  =  html_entities("yuml                           ",  [255])
-      entities(2113)  =  html_entities("zacute                         ",  [378])
-      entities(2114)  =  html_entities("zcaron                         ",  [382])
-      entities(2115)  =  html_entities("zcy                            ",  [1079])
-      entities(2116)  =  html_entities("zdot                           ",  [380])
-      entities(2117)  =  html_entities("zeetrf                         ",  [8488])
-      entities(2118)  =  html_entities("zeta                           ",  [950])
-      entities(2119)  =  html_entities("zfr                            ",  [120119])
-      entities(2120)  =  html_entities("zhcy                           ",  [1078])
-      entities(2121)  =  html_entities("zigrarr                        ",  [8669])
-      entities(2122)  =  html_entities("zopf                           ",  [120171])
-      entities(2123)  =  html_entities("zscr                           ",  [120015])
-      entities(2124)  =  html_entities("zwj                            ",  [8205])
-      entities(2125)  =  html_entities("zwnj                           ",  [8204])
-   endif
-end subroutine init_entities
 !-----------------------------------------------------------------------------------------------------------------------------------
 function add_html_ascii_ascii(line) result(out)
 character(len=*),intent(in)   :: line
