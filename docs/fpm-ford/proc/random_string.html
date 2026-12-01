@@ -165,13 +165,13 @@
 </h2>
     
 
-    <h2 id="name">NAME</h2>
+    <h3 id="name">NAME</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">random_string</span><span class="p">(</span><span class="mi">3</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="o">[</span><span class="n">M_random</span><span class="o">]</span><span class="w"> </span><span class="k">create</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">composed</span><span class="w"> </span><span class="k">of</span>
 <span class="w">                    </span><span class="n">provided</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">specified</span><span class="w"> </span><span class="n">length</span>
 <span class="p">(</span><span class="nl">LICENSE</span><span class="p">:</span><span class="n">MIT</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="synopsis">SYNOPSIS</h2>
+<h3 id="synopsis">SYNOPSIS</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">random_string</span><span class="p">(</span>chars,length<span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
 <span class="w"> </span><span class="n">character</span><span class="p">(</span><span class="n">len</span><span class="p">=</span><span class="o">*</span><span class="p">),</span><span class="n">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">   </span><span class="p">::</span><span class="w"> </span><span class="n">chars</span>
@@ -187,12 +187,12 @@
 <span class="w"> </span><span class="n">integer</span><span class="w">                       </span><span class="p">::</span><span class="w"> </span><span class="n">out</span><span class="p">(</span><span class="nb">length</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <div class="codehilite"><pre><span></span><code><span class="nv">Given</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">characters</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">length</span>,<span class="w"> </span><span class="nv">generate</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="k">random</span><span class="w"> </span><span class="nv">string</span><span class="w"> </span><span class="nv">of</span>
 <span class="nv">the</span><span class="w"> </span><span class="nv">specified</span><span class="w"> </span><span class="nv">length</span><span class="w"> </span><span class="nv">composed</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">given</span><span class="w"> </span><span class="nv">set</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">characters</span>.
 </code></pre></div>
 
-<h2 id="options">OPTIONS</h2>
+<h3 id="options">OPTIONS</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">astr</span><span class="w">    </span><span class="n">character</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="n">containing</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">construct</span><span class="w"> </span><span class="n">OUT</span><span class="w"> </span><span class="n">with</span>
 <span class="n">ustr</span><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">containing</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">construct</span><span class="w"> </span><span class="n">OUT</span><span class="w"> </span><span class="n">with</span>
 <span class="n">codes</span><span class="w">   </span><span class="n">integer</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="n">Unicode</span><span class="w"> </span><span class="n">codepoint</span><span class="w"> </span><span class="n">values</span>
@@ -200,12 +200,12 @@
 <span class="n">length</span><span class="w">  </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">characters</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">place</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">output</span>
 </code></pre></div>
 
-<h2 id="result">RESULT</h2>
+<h3 id="result">RESULT</h3>
 <div class="codehilite"><pre><span></span><code>out     string of LENGTH characters randomly filled with characters
         from CHARS
 </code></pre></div>
 
-<h2 id="example">EXAMPLE</h2>
+<h3 id="example">EXAMPLE</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">Sample</span><span class="w"> </span><span class="nl">program</span><span class="p">:</span>
 
 <span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="n">demo_random_string</span>
@@ -250,11 +250,11 @@
 <span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">[</span><span class="n">POFBDMVWNKDXCMVOEJLPKDBTNGEMUYDO</span><span class="o">]</span>
 </code></pre></div>
 
-<h2 id="author">AUTHOR</h2>
+<h3 id="author">AUTHOR</h3>
 <div class="codehilite"><pre><span></span><code>John S. Urban
 </code></pre></div>
 
-<h2 id="license">LICENSE</h2>
+<h3 id="license">LICENSE</h3>
 <div class="codehilite"><pre><span></span><code>MIT License
 </code></pre></div>
 
@@ -272,7 +272,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-codes~11"></span>
+              <span class="anchor" id="variable-codes~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -287,7 +287,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-length~16"></span>
+              <span class="anchor" id="variable-length~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -305,7 +305,7 @@
 
       <h3>Return Value
         <small>
-          <span class="anchor" id="variable-out~30"></span>
+          <span class="anchor" id="variable-out~7"></span>
           integer, (length)
         </small>
       </h3>
@@ -364,7 +364,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

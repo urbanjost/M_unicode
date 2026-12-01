@@ -1,10 +1,10 @@
 !>
-!!##NAME
+!!### NAME
 !!   M_unicode__regex(3f) - [M_unicode:REGULAR EXPRESSIONS] Overview
 !!   of UTF-8 codepoint Regular Expression engine
 !!   (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!   Syntax
 !!
@@ -39,7 +39,7 @@
 !!      m    = regex_search(re, txt [, start_offset])
 !!      out  = regex_replace(re, txt, repl [, replace_all])
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !!    The M_unicode__regex(3f)  module implements a self-contained,
 !!    Unicode-aware regular expression compiler and backtracking
@@ -87,7 +87,7 @@
 !!
 !!    o **Zero External Dependencies:** Pure Fortran 2008.
 !!
-!!##PUBLIC DERIVED TYPES
+!!### PUBLIC DERIVED TYPES
 !!    type :: regex_t   Compiled regular expression bytecode container.
 !!
 !!            Components:
@@ -111,7 +111,7 @@
 !!                                capture group. For an unmatched group or a zero-
 !!                                length match, end_pos(i) < start_pos(i).
 !!
-!!##PUBLIC PROCEDURES
+!!### PUBLIC PROCEDURES
 !!        regex_compile(pattern) result(re)
 !!
 !!            Compiles a UTF-32 regular expression pattern into NFA bytecode.
@@ -176,7 +176,7 @@
 !!                             Newly allocated UTF-32 codepoint array containing
 !!                             the resulting text.
 !!
-!!##REGULAR EXPRESSION SYNTAX
+!!### REGULAR EXPRESSION SYNTAX
 !!
 !!        Atoms
 !!
@@ -232,7 +232,7 @@
 !!                3. Concatenation
 !!                4. Alternation (|)
 !!
-!!##LIMITATIONS & NOTES
+!!### LIMITATIONS & NOTES
 !!
 !!    o   Maximum capture groups is 9 (MAX_GROUPS = 10 including group 0).
 !!    o   Maximum repetition bound in {n,m} is 1000.
@@ -240,7 +240,7 @@
 !!        such as (a+)+b on non-matching input can exhibit exponential time
 !!        and stack depth.
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!
 !! Sample program
@@ -270,7 +270,7 @@
 !!       print '(A)', 'Swapped: ' // ctou(out)
 !!    end program demo_M_unicode__regex
 !!
-!!##CONTRIBUTORS
+!!### CONTRIBUTORS
 !!
 !!  Developed with coding and debugging assistance from Gemini (Google).
 !!
@@ -278,7 +278,7 @@
 !!  word boundaries, test suite, and documentation) were generated with
 !!  assistance from Gemini (Google).
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!
 !!    regex_search(3), regex_compile(3), regex_replace(3)
 !!
@@ -357,11 +357,11 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    regex_compile(3f) - [M_unicode::REGEX] compile a regular expression
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!
 !!        function regex_compile(pattern) result(re)
@@ -369,7 +369,7 @@ contains
 !!          integer(int32), intent(in) :: pattern(:)
 !!          type(regex_t)              :: re
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! Compiles a UTF-32 regular expression pattern into NFA bytecode.
 !!
@@ -400,17 +400,17 @@ contains
 !! Helper functions utoc(3) and ctou(3) convert between standard UTF-8
 !! encoded Fortran character strings and codepoint arrays.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
 !!   pattern   array of Unicode codepoints representing the regex.
 !!
-!!##OUTPUT
+!!### OUTPUT
 !!
 !!   re        inspect re%valid before passing re to regex_search
 !!             or regex_replace. Invalid patterns return
 !!             re%valid = .false. without aborting.
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!  Sample program
 !!
@@ -420,7 +420,7 @@ contains
 !!   Expected Output
 !!
 !!     >
-!!##SEE ALSO
+!!### SEE ALSO
 !! M_unicode__regex, regex_replace(3), regex_search(3)
    function regex_compile(pattern) result(re)
       integer(int32), intent(in) :: pattern(:)
@@ -1109,12 +1109,12 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    regex_search(3f) - [M_unicode::REGEX] Locate strings matching a
 !!    regular expression
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!     regex_search(re, text [, start_offset]) result(m)
 !!
@@ -1123,7 +1123,7 @@ contains
 !!      integer,intent(in), optional :: start_offset
 !!      type(match_t)                :: m
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! Searches text for the leftmost match of the compiled expression re.
 !!
@@ -1151,7 +1151,7 @@ contains
 !! Helper functions utoc(3) and ctou(3) convert between standard UTF-8
 !! encoded Fortran character strings and codepoint arrays.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!
 !!    re            Compiled regular expression. If .not. re%valid,
 !!                  returns m%matched = .false. immediately.
@@ -1159,7 +1159,7 @@ contains
 !!    start_offset  index at which to begin searching
 !!                  (defaults to 1; values < 1 are clamped to 1).
 !!
-!!##OUTPUT
+!!### OUTPUT
 !!    m             If m%matched is .true., the matched slice for group
 !!                  g (0 <= g < re%num_groups) is:
 !!
@@ -1168,7 +1168,7 @@ contains
 !!
 !!                      m%end_pos(g) >= m%start_pos(g).
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!  Sample program
 !!
@@ -1251,7 +1251,7 @@ contains
 !!     > New        : $2 -> $1
 !!     > Output     : Launch 🚀 -> Zürich now
 !!     > Expected   : Launch 🚀 -> Zürich now
-!!##SEE ALSO
+!!### SEE ALSO
 !! M_unicode__regex, regex_replace(3), regex_compile(3)
    function regex_search(re, text, start_offset) result(m)
       type(regex_t), intent(in)     :: re
@@ -1395,12 +1395,12 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    regex_replace(3f) - [M_unicode::REGEX] Alter Unicode input
 !!    according to regular expressions
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!     regex_replace(re, text, replacement [, replace_all]) result(out_text)
 !!
@@ -1410,7 +1410,7 @@ contains
 !!      logical,intent(in),optional :: replace_all
 !!      integer,allocatable         :: out_text(:)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !! The M_unicode__regex(3) module loaded into the M_unicode(3) module
 !! compiles regular expression patterns into Nondeterministic Finite
 !! Automaton (NFA) bytecode and executes them over arrays of UTF-32 scalar
@@ -1419,7 +1419,7 @@ contains
 !! (accented Latin, CJK, emoji, symbols) are indexed and matched as single
 !! characters without splitting byte sequences.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    re           Compiled regular expression.
 !!    text         Subject text as an array of UTF-32 codepoints.
 !!    replacement  Replacement template as UTF-32 codepoints. Supports
@@ -1430,10 +1430,10 @@ contains
 !!                 matches in text. If .false., replaces only the first
 !!                 match.
 !!
-!!##OUTPUT
+!!### OUTPUT
 !!    out_text     Newly allocated UTF-32 codepoint array containing
 !!                 the resulting text.
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!  Sample program
 !!
@@ -1497,7 +1497,7 @@ contains
 !!     > New        : $2 -> $1
 !!     > Output     : Launch 🚀 -> Zürich now
 !!     > Expected   : Launch 🚀 -> Zürich now
-!!##SEE ALSO
+!!### SEE ALSO
 !! M_unicode__regex, regex_search(3), regex_compile(3)
    function regex_replace(re, text, replacement, replace_all) result(out_text)
       type(regex_t), intent(in)     :: re

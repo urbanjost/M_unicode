@@ -94,20 +94,20 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.1% of total for procedures.</p>Including implementation: 148 statements,  3.4% of total for procedures.">4 statements</a>
+                 title="<p> 0.2% of total for procedures.</p>Including implementation: 142 statements,  3.2% of total for procedures.">7 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/M_unicode.F90"> Source File</a>
+              <a href="../src/M_unicode__get.f90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/m_unicode.f90.html'>M_unicode.F90</a></li>
-                <li class="breadcrumb-item"><a href='../module/m_unicode.html'>M_unicode</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/m_unicode__get.f90.html'>M_unicode__get.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/m_unicode__get.html'>M_unicode__get</a></li>
             <li class="breadcrumb-item active" aria-current="page">get_arg</li>
           </ol>
         </nav>
@@ -158,7 +158,6 @@
             <a class="list-group-item" href="../interface/get_arg~2.html#moduleprocedure-get_arg_real~2">get_arg_real</a>
             <a class="list-group-item" href="../interface/get_arg~2.html#moduleprocedure-get_arg_double~2">get_arg_double</a>
             <a class="list-group-item" href="../interface/get_arg~2.html#moduleprocedure-get_arg_logical~2">get_arg_logical</a>
-            <a class="list-group-item" href="../interface/get_arg~2.html#moduleprocedure-get_arg_iu">get_arg_iu</a>
         </div>
       </div>
     </div>
@@ -197,7 +196,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n"></span>
+              <span class="anchor" id="variable-n~7"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -212,7 +211,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-default"></span>
+              <span class="anchor" id="variable-default~7"></span>
               character(len=*),
             </td>
 <td>intent(in),</td>
@@ -227,7 +226,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_"></span>
+              <span class="anchor" id="variable-force_~9"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -287,7 +286,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~4"></span>
+              <span class="anchor" id="variable-n~10"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -317,7 +316,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~4"></span>
+              <span class="anchor" id="variable-force_~12"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -377,7 +376,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~2"></span>
+              <span class="anchor" id="variable-n~8"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -407,7 +406,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~2"></span>
+              <span class="anchor" id="variable-force_~10"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -467,7 +466,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~3"></span>
+              <span class="anchor" id="variable-n~9"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -497,7 +496,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~3"></span>
+              <span class="anchor" id="variable-force_~11"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -557,7 +556,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~5"></span>
+              <span class="anchor" id="variable-n~11"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -587,7 +586,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~5"></span>
+              <span class="anchor" id="variable-force_~13"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -627,65 +626,6 @@
     </div>
   </div>
 
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_arg_iu"></span> <h3>private impure elemental function get_arg_iu(position, default) result(value)  
-</h3></div>
-    <div class="card-body">
-        
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-position~2"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>position</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~7"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
-    </h4>
-    
-
-    </div>
-  </div>
-
 </div>
   </div>
       <hr>
@@ -703,7 +643,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

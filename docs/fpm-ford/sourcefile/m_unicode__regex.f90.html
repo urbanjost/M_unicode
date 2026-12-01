@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 5.4% of total for source files.">902 statements</a>
+                 title=" 6.2% of total for source files.">902 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -174,12 +174,12 @@
       <section>
         <h2><span class="anchor" id="src"></span>Source Code</h2>
         <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="c">!&gt;</span>
-<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="c">!!##NAME</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="c">!!### NAME</span>
 <a id="ln-3" name="ln-3" href="#ln-3"></a><span class="c">!!   M_unicode__regex(3f) - [M_unicode:REGULAR EXPRESSIONS] Overview</span>
 <a id="ln-4" name="ln-4" href="#ln-4"></a><span class="c">!!   of UTF-8 codepoint Regular Expression engine</span>
 <a id="ln-5" name="ln-5" href="#ln-5"></a><span class="c">!!   (LICENSE:MIT)</span>
 <a id="ln-6" name="ln-6" href="#ln-6"></a><span class="c">!!</span>
-<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="c">!!##SYNOPSIS</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="c">!!### SYNOPSIS</span>
 <a id="ln-8" name="ln-8" href="#ln-8"></a><span class="c">!!</span>
 <a id="ln-9" name="ln-9" href="#ln-9"></a><span class="c">!!   Syntax</span>
 <a id="ln-10" name="ln-10" href="#ln-10"></a><span class="c">!!</span>
@@ -214,7 +214,7 @@
 <a id="ln-39" name="ln-39" href="#ln-39"></a><span class="c">!!      m    = regex_search(re, txt [, start_offset])</span>
 <a id="ln-40" name="ln-40" href="#ln-40"></a><span class="c">!!      out  = regex_replace(re, txt, repl [, replace_all])</span>
 <a id="ln-41" name="ln-41" href="#ln-41"></a><span class="c">!!</span>
-<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="c">!!##DESCRIPTION</span>
+<a id="ln-42" name="ln-42" href="#ln-42"></a><span class="c">!!### DESCRIPTION</span>
 <a id="ln-43" name="ln-43" href="#ln-43"></a><span class="c">!!</span>
 <a id="ln-44" name="ln-44" href="#ln-44"></a><span class="c">!!    The M_unicode__regex(3f)  module implements a self-contained,</span>
 <a id="ln-45" name="ln-45" href="#ln-45"></a><span class="c">!!    Unicode-aware regular expression compiler and backtracking</span>
@@ -262,7 +262,7 @@
 <a id="ln-87" name="ln-87" href="#ln-87"></a><span class="c">!!</span>
 <a id="ln-88" name="ln-88" href="#ln-88"></a><span class="c">!!    o **Zero External Dependencies:** Pure Fortran 2008.</span>
 <a id="ln-89" name="ln-89" href="#ln-89"></a><span class="c">!!</span>
-<a id="ln-90" name="ln-90" href="#ln-90"></a><span class="c">!!##PUBLIC DERIVED TYPES</span>
+<a id="ln-90" name="ln-90" href="#ln-90"></a><span class="c">!!### PUBLIC DERIVED TYPES</span>
 <a id="ln-91" name="ln-91" href="#ln-91"></a><span class="c">!!    type :: regex_t   Compiled regular expression bytecode container.</span>
 <a id="ln-92" name="ln-92" href="#ln-92"></a><span class="c">!!</span>
 <a id="ln-93" name="ln-93" href="#ln-93"></a><span class="c">!!            Components:</span>
@@ -286,7 +286,7 @@
 <a id="ln-111" name="ln-111" href="#ln-111"></a><span class="c">!!                                capture group. For an unmatched group or a zero-</span>
 <a id="ln-112" name="ln-112" href="#ln-112"></a><span class="c">!!                                length match, end_pos(i) &lt; start_pos(i).</span>
 <a id="ln-113" name="ln-113" href="#ln-113"></a><span class="c">!!</span>
-<a id="ln-114" name="ln-114" href="#ln-114"></a><span class="c">!!##PUBLIC PROCEDURES</span>
+<a id="ln-114" name="ln-114" href="#ln-114"></a><span class="c">!!### PUBLIC PROCEDURES</span>
 <a id="ln-115" name="ln-115" href="#ln-115"></a><span class="c">!!        regex_compile(pattern) result(re)</span>
 <a id="ln-116" name="ln-116" href="#ln-116"></a><span class="c">!!</span>
 <a id="ln-117" name="ln-117" href="#ln-117"></a><span class="c">!!            Compiles a UTF-32 regular expression pattern into NFA bytecode.</span>
@@ -351,7 +351,7 @@
 <a id="ln-176" name="ln-176" href="#ln-176"></a><span class="c">!!                             Newly allocated UTF-32 codepoint array containing</span>
 <a id="ln-177" name="ln-177" href="#ln-177"></a><span class="c">!!                             the resulting text.</span>
 <a id="ln-178" name="ln-178" href="#ln-178"></a><span class="c">!!</span>
-<a id="ln-179" name="ln-179" href="#ln-179"></a><span class="c">!!##REGULAR EXPRESSION SYNTAX</span>
+<a id="ln-179" name="ln-179" href="#ln-179"></a><span class="c">!!### REGULAR EXPRESSION SYNTAX</span>
 <a id="ln-180" name="ln-180" href="#ln-180"></a><span class="c">!!</span>
 <a id="ln-181" name="ln-181" href="#ln-181"></a><span class="c">!!        Atoms</span>
 <a id="ln-182" name="ln-182" href="#ln-182"></a><span class="c">!!</span>
@@ -407,7 +407,7 @@
 <a id="ln-232" name="ln-232" href="#ln-232"></a><span class="c">!!                3. Concatenation</span>
 <a id="ln-233" name="ln-233" href="#ln-233"></a><span class="c">!!                4. Alternation (|)</span>
 <a id="ln-234" name="ln-234" href="#ln-234"></a><span class="c">!!</span>
-<a id="ln-235" name="ln-235" href="#ln-235"></a><span class="c">!!##LIMITATIONS &amp; NOTES</span>
+<a id="ln-235" name="ln-235" href="#ln-235"></a><span class="c">!!### LIMITATIONS &amp; NOTES</span>
 <a id="ln-236" name="ln-236" href="#ln-236"></a><span class="c">!!</span>
 <a id="ln-237" name="ln-237" href="#ln-237"></a><span class="c">!!    o   Maximum capture groups is 9 (MAX_GROUPS = 10 including group 0).</span>
 <a id="ln-238" name="ln-238" href="#ln-238"></a><span class="c">!!    o   Maximum repetition bound in {n,m} is 1000.</span>
@@ -415,7 +415,7 @@
 <a id="ln-240" name="ln-240" href="#ln-240"></a><span class="c">!!        such as (a+)+b on non-matching input can exhibit exponential time</span>
 <a id="ln-241" name="ln-241" href="#ln-241"></a><span class="c">!!        and stack depth.</span>
 <a id="ln-242" name="ln-242" href="#ln-242"></a><span class="c">!!</span>
-<a id="ln-243" name="ln-243" href="#ln-243"></a><span class="c">!!##EXAMPLE</span>
+<a id="ln-243" name="ln-243" href="#ln-243"></a><span class="c">!!### EXAMPLE</span>
 <a id="ln-244" name="ln-244" href="#ln-244"></a><span class="c">!!</span>
 <a id="ln-245" name="ln-245" href="#ln-245"></a><span class="c">!!</span>
 <a id="ln-246" name="ln-246" href="#ln-246"></a><span class="c">!! Sample program</span>
@@ -445,7 +445,7 @@
 <a id="ln-270" name="ln-270" href="#ln-270"></a><span class="c">!!       print '(A)', 'Swapped: ' // ctou(out)</span>
 <a id="ln-271" name="ln-271" href="#ln-271"></a><span class="c">!!    end program demo_M_unicode__regex</span>
 <a id="ln-272" name="ln-272" href="#ln-272"></a><span class="c">!!</span>
-<a id="ln-273" name="ln-273" href="#ln-273"></a><span class="c">!!##CONTRIBUTORS</span>
+<a id="ln-273" name="ln-273" href="#ln-273"></a><span class="c">!!### CONTRIBUTORS</span>
 <a id="ln-274" name="ln-274" href="#ln-274"></a><span class="c">!!</span>
 <a id="ln-275" name="ln-275" href="#ln-275"></a><span class="c">!!  Developed with coding and debugging assistance from Gemini (Google).</span>
 <a id="ln-276" name="ln-276" href="#ln-276"></a><span class="c">!!</span>
@@ -453,7 +453,7 @@
 <a id="ln-278" name="ln-278" href="#ln-278"></a><span class="c">!!  word boundaries, test suite, and documentation) were generated with</span>
 <a id="ln-279" name="ln-279" href="#ln-279"></a><span class="c">!!  assistance from Gemini (Google).</span>
 <a id="ln-280" name="ln-280" href="#ln-280"></a><span class="c">!!</span>
-<a id="ln-281" name="ln-281" href="#ln-281"></a><span class="c">!!##SEE ALSO</span>
+<a id="ln-281" name="ln-281" href="#ln-281"></a><span class="c">!!### SEE ALSO</span>
 <a id="ln-282" name="ln-282" href="#ln-282"></a><span class="c">!!</span>
 <a id="ln-283" name="ln-283" href="#ln-283"></a><span class="c">!!    regex_search(3), regex_compile(3), regex_replace(3)</span>
 <a id="ln-284" name="ln-284" href="#ln-284"></a><span class="c">!!</span>
@@ -532,11 +532,11 @@
 <a id="ln-357" name="ln-357" href="#ln-357"></a><span class="c">!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!</span>
 <a id="ln-358" name="ln-358" href="#ln-358"></a><span class="c">!===================================================================================================================================</span>
 <a id="ln-359" name="ln-359" href="#ln-359"></a><span class="c">!&gt;</span>
-<a id="ln-360" name="ln-360" href="#ln-360"></a><span class="c">!!##NAME</span>
+<a id="ln-360" name="ln-360" href="#ln-360"></a><span class="c">!!### NAME</span>
 <a id="ln-361" name="ln-361" href="#ln-361"></a><span class="c">!!    regex_compile(3f) - [M_unicode::REGEX] compile a regular expression</span>
 <a id="ln-362" name="ln-362" href="#ln-362"></a><span class="c">!!    (LICENSE:MIT)</span>
 <a id="ln-363" name="ln-363" href="#ln-363"></a><span class="c">!!</span>
-<a id="ln-364" name="ln-364" href="#ln-364"></a><span class="c">!!##SYNOPSIS</span>
+<a id="ln-364" name="ln-364" href="#ln-364"></a><span class="c">!!### SYNOPSIS</span>
 <a id="ln-365" name="ln-365" href="#ln-365"></a><span class="c">!!</span>
 <a id="ln-366" name="ln-366" href="#ln-366"></a><span class="c">!!</span>
 <a id="ln-367" name="ln-367" href="#ln-367"></a><span class="c">!!        function regex_compile(pattern) result(re)</span>
@@ -544,7 +544,7 @@
 <a id="ln-369" name="ln-369" href="#ln-369"></a><span class="c">!!          integer(int32), intent(in) :: pattern(:)</span>
 <a id="ln-370" name="ln-370" href="#ln-370"></a><span class="c">!!          type(regex_t)              :: re</span>
 <a id="ln-371" name="ln-371" href="#ln-371"></a><span class="c">!!</span>
-<a id="ln-372" name="ln-372" href="#ln-372"></a><span class="c">!!##DESCRIPTION</span>
+<a id="ln-372" name="ln-372" href="#ln-372"></a><span class="c">!!### DESCRIPTION</span>
 <a id="ln-373" name="ln-373" href="#ln-373"></a><span class="c">!!</span>
 <a id="ln-374" name="ln-374" href="#ln-374"></a><span class="c">!! Compiles a UTF-32 regular expression pattern into NFA bytecode.</span>
 <a id="ln-375" name="ln-375" href="#ln-375"></a><span class="c">!!</span>
@@ -575,17 +575,17 @@
 <a id="ln-400" name="ln-400" href="#ln-400"></a><span class="c">!! Helper functions utoc(3) and ctou(3) convert between standard UTF-8</span>
 <a id="ln-401" name="ln-401" href="#ln-401"></a><span class="c">!! encoded Fortran character strings and codepoint arrays.</span>
 <a id="ln-402" name="ln-402" href="#ln-402"></a><span class="c">!!</span>
-<a id="ln-403" name="ln-403" href="#ln-403"></a><span class="c">!!##OPTIONS</span>
+<a id="ln-403" name="ln-403" href="#ln-403"></a><span class="c">!!### OPTIONS</span>
 <a id="ln-404" name="ln-404" href="#ln-404"></a><span class="c">!!</span>
 <a id="ln-405" name="ln-405" href="#ln-405"></a><span class="c">!!   pattern   array of Unicode codepoints representing the regex.</span>
 <a id="ln-406" name="ln-406" href="#ln-406"></a><span class="c">!!</span>
-<a id="ln-407" name="ln-407" href="#ln-407"></a><span class="c">!!##OUTPUT</span>
+<a id="ln-407" name="ln-407" href="#ln-407"></a><span class="c">!!### OUTPUT</span>
 <a id="ln-408" name="ln-408" href="#ln-408"></a><span class="c">!!</span>
 <a id="ln-409" name="ln-409" href="#ln-409"></a><span class="c">!!   re        inspect re%valid before passing re to regex_search</span>
 <a id="ln-410" name="ln-410" href="#ln-410"></a><span class="c">!!             or regex_replace. Invalid patterns return</span>
 <a id="ln-411" name="ln-411" href="#ln-411"></a><span class="c">!!             re%valid = .false. without aborting.</span>
 <a id="ln-412" name="ln-412" href="#ln-412"></a><span class="c">!!</span>
-<a id="ln-413" name="ln-413" href="#ln-413"></a><span class="c">!!##EXAMPLE</span>
+<a id="ln-413" name="ln-413" href="#ln-413"></a><span class="c">!!### EXAMPLE</span>
 <a id="ln-414" name="ln-414" href="#ln-414"></a><span class="c">!!</span>
 <a id="ln-415" name="ln-415" href="#ln-415"></a><span class="c">!!  Sample program</span>
 <a id="ln-416" name="ln-416" href="#ln-416"></a><span class="c">!!</span>
@@ -595,7 +595,7 @@
 <a id="ln-420" name="ln-420" href="#ln-420"></a><span class="c">!!   Expected Output</span>
 <a id="ln-421" name="ln-421" href="#ln-421"></a><span class="c">!!</span>
 <a id="ln-422" name="ln-422" href="#ln-422"></a><span class="c">!!     &gt;</span>
-<a id="ln-423" name="ln-423" href="#ln-423"></a><span class="c">!!##SEE ALSO</span>
+<a id="ln-423" name="ln-423" href="#ln-423"></a><span class="c">!!### SEE ALSO</span>
 <a id="ln-424" name="ln-424" href="#ln-424"></a><span class="c">!! M_unicode__regex, regex_replace(3), regex_search(3)</span>
 <a id="ln-425" name="ln-425" href="#ln-425"></a><span class="w">   </span><span class="k">function </span><span class="n">regex_compile</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">re</span><span class="p">)</span>
 <a id="ln-426" name="ln-426" href="#ln-426"></a><span class="w">      </span><span class="kt">integer</span><span class="p">(</span><span class="n">int32</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">pattern</span><span class="p">(:)</span>
@@ -1284,12 +1284,12 @@
 <a id="ln-1109" name="ln-1109" href="#ln-1109"></a><span class="c">!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!</span>
 <a id="ln-1110" name="ln-1110" href="#ln-1110"></a><span class="c">!===================================================================================================================================</span>
 <a id="ln-1111" name="ln-1111" href="#ln-1111"></a><span class="c">!&gt;</span>
-<a id="ln-1112" name="ln-1112" href="#ln-1112"></a><span class="c">!!##NAME</span>
+<a id="ln-1112" name="ln-1112" href="#ln-1112"></a><span class="c">!!### NAME</span>
 <a id="ln-1113" name="ln-1113" href="#ln-1113"></a><span class="c">!!    regex_search(3f) - [M_unicode::REGEX] Locate strings matching a</span>
 <a id="ln-1114" name="ln-1114" href="#ln-1114"></a><span class="c">!!    regular expression</span>
 <a id="ln-1115" name="ln-1115" href="#ln-1115"></a><span class="c">!!    (LICENSE:MIT)</span>
 <a id="ln-1116" name="ln-1116" href="#ln-1116"></a><span class="c">!!</span>
-<a id="ln-1117" name="ln-1117" href="#ln-1117"></a><span class="c">!!##SYNOPSIS</span>
+<a id="ln-1117" name="ln-1117" href="#ln-1117"></a><span class="c">!!### SYNOPSIS</span>
 <a id="ln-1118" name="ln-1118" href="#ln-1118"></a><span class="c">!!</span>
 <a id="ln-1119" name="ln-1119" href="#ln-1119"></a><span class="c">!!     regex_search(re, text [, start_offset]) result(m)</span>
 <a id="ln-1120" name="ln-1120" href="#ln-1120"></a><span class="c">!!</span>
@@ -1298,7 +1298,7 @@
 <a id="ln-1123" name="ln-1123" href="#ln-1123"></a><span class="c">!!      integer,intent(in), optional :: start_offset</span>
 <a id="ln-1124" name="ln-1124" href="#ln-1124"></a><span class="c">!!      type(match_t)                :: m</span>
 <a id="ln-1125" name="ln-1125" href="#ln-1125"></a><span class="c">!!</span>
-<a id="ln-1126" name="ln-1126" href="#ln-1126"></a><span class="c">!!##DESCRIPTION</span>
+<a id="ln-1126" name="ln-1126" href="#ln-1126"></a><span class="c">!!### DESCRIPTION</span>
 <a id="ln-1127" name="ln-1127" href="#ln-1127"></a><span class="c">!!</span>
 <a id="ln-1128" name="ln-1128" href="#ln-1128"></a><span class="c">!! Searches text for the leftmost match of the compiled expression re.</span>
 <a id="ln-1129" name="ln-1129" href="#ln-1129"></a><span class="c">!!</span>
@@ -1326,7 +1326,7 @@
 <a id="ln-1151" name="ln-1151" href="#ln-1151"></a><span class="c">!! Helper functions utoc(3) and ctou(3) convert between standard UTF-8</span>
 <a id="ln-1152" name="ln-1152" href="#ln-1152"></a><span class="c">!! encoded Fortran character strings and codepoint arrays.</span>
 <a id="ln-1153" name="ln-1153" href="#ln-1153"></a><span class="c">!!</span>
-<a id="ln-1154" name="ln-1154" href="#ln-1154"></a><span class="c">!!##OPTIONS</span>
+<a id="ln-1154" name="ln-1154" href="#ln-1154"></a><span class="c">!!### OPTIONS</span>
 <a id="ln-1155" name="ln-1155" href="#ln-1155"></a><span class="c">!!</span>
 <a id="ln-1156" name="ln-1156" href="#ln-1156"></a><span class="c">!!    re            Compiled regular expression. If .not. re%valid,</span>
 <a id="ln-1157" name="ln-1157" href="#ln-1157"></a><span class="c">!!                  returns m%matched = .false. immediately.</span>
@@ -1334,7 +1334,7 @@
 <a id="ln-1159" name="ln-1159" href="#ln-1159"></a><span class="c">!!    start_offset  index at which to begin searching</span>
 <a id="ln-1160" name="ln-1160" href="#ln-1160"></a><span class="c">!!                  (defaults to 1; values &lt; 1 are clamped to 1).</span>
 <a id="ln-1161" name="ln-1161" href="#ln-1161"></a><span class="c">!!</span>
-<a id="ln-1162" name="ln-1162" href="#ln-1162"></a><span class="c">!!##OUTPUT</span>
+<a id="ln-1162" name="ln-1162" href="#ln-1162"></a><span class="c">!!### OUTPUT</span>
 <a id="ln-1163" name="ln-1163" href="#ln-1163"></a><span class="c">!!    m             If m%matched is .true., the matched slice for group</span>
 <a id="ln-1164" name="ln-1164" href="#ln-1164"></a><span class="c">!!                  g (0 &lt;= g &lt; re%num_groups) is:</span>
 <a id="ln-1165" name="ln-1165" href="#ln-1165"></a><span class="c">!!</span>
@@ -1343,7 +1343,7 @@
 <a id="ln-1168" name="ln-1168" href="#ln-1168"></a><span class="c">!!</span>
 <a id="ln-1169" name="ln-1169" href="#ln-1169"></a><span class="c">!!                      m%end_pos(g) &gt;= m%start_pos(g).</span>
 <a id="ln-1170" name="ln-1170" href="#ln-1170"></a><span class="c">!!</span>
-<a id="ln-1171" name="ln-1171" href="#ln-1171"></a><span class="c">!!##EXAMPLE</span>
+<a id="ln-1171" name="ln-1171" href="#ln-1171"></a><span class="c">!!### EXAMPLE</span>
 <a id="ln-1172" name="ln-1172" href="#ln-1172"></a><span class="c">!!</span>
 <a id="ln-1173" name="ln-1173" href="#ln-1173"></a><span class="c">!!  Sample program</span>
 <a id="ln-1174" name="ln-1174" href="#ln-1174"></a><span class="c">!!</span>
@@ -1426,7 +1426,7 @@
 <a id="ln-1251" name="ln-1251" href="#ln-1251"></a><span class="c">!!     &gt; New        : $2 -&gt; $1</span>
 <a id="ln-1252" name="ln-1252" href="#ln-1252"></a><span class="c">!!     &gt; Output     : Launch 🚀 -&gt; Zürich now</span>
 <a id="ln-1253" name="ln-1253" href="#ln-1253"></a><span class="c">!!     &gt; Expected   : Launch 🚀 -&gt; Zürich now</span>
-<a id="ln-1254" name="ln-1254" href="#ln-1254"></a><span class="c">!!##SEE ALSO</span>
+<a id="ln-1254" name="ln-1254" href="#ln-1254"></a><span class="c">!!### SEE ALSO</span>
 <a id="ln-1255" name="ln-1255" href="#ln-1255"></a><span class="c">!! M_unicode__regex, regex_replace(3), regex_compile(3)</span>
 <a id="ln-1256" name="ln-1256" href="#ln-1256"></a><span class="w">   </span><span class="k">function </span><span class="n">regex_search</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">start_offset</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 <a id="ln-1257" name="ln-1257" href="#ln-1257"></a><span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">regex_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">     </span><span class="kd">::</span><span class="w"> </span><span class="n">re</span>
@@ -1570,12 +1570,12 @@
 <a id="ln-1395" name="ln-1395" href="#ln-1395"></a><span class="c">!()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!</span>
 <a id="ln-1396" name="ln-1396" href="#ln-1396"></a><span class="c">!===================================================================================================================================</span>
 <a id="ln-1397" name="ln-1397" href="#ln-1397"></a><span class="c">!&gt;</span>
-<a id="ln-1398" name="ln-1398" href="#ln-1398"></a><span class="c">!!##NAME</span>
+<a id="ln-1398" name="ln-1398" href="#ln-1398"></a><span class="c">!!### NAME</span>
 <a id="ln-1399" name="ln-1399" href="#ln-1399"></a><span class="c">!!    regex_replace(3f) - [M_unicode::REGEX] Alter Unicode input</span>
 <a id="ln-1400" name="ln-1400" href="#ln-1400"></a><span class="c">!!    according to regular expressions</span>
 <a id="ln-1401" name="ln-1401" href="#ln-1401"></a><span class="c">!!    (LICENSE:MIT)</span>
 <a id="ln-1402" name="ln-1402" href="#ln-1402"></a><span class="c">!!</span>
-<a id="ln-1403" name="ln-1403" href="#ln-1403"></a><span class="c">!!##SYNOPSIS</span>
+<a id="ln-1403" name="ln-1403" href="#ln-1403"></a><span class="c">!!### SYNOPSIS</span>
 <a id="ln-1404" name="ln-1404" href="#ln-1404"></a><span class="c">!!</span>
 <a id="ln-1405" name="ln-1405" href="#ln-1405"></a><span class="c">!!     regex_replace(re, text, replacement [, replace_all]) result(out_text)</span>
 <a id="ln-1406" name="ln-1406" href="#ln-1406"></a><span class="c">!!</span>
@@ -1585,7 +1585,7 @@
 <a id="ln-1410" name="ln-1410" href="#ln-1410"></a><span class="c">!!      logical,intent(in),optional :: replace_all</span>
 <a id="ln-1411" name="ln-1411" href="#ln-1411"></a><span class="c">!!      integer,allocatable         :: out_text(:)</span>
 <a id="ln-1412" name="ln-1412" href="#ln-1412"></a><span class="c">!!</span>
-<a id="ln-1413" name="ln-1413" href="#ln-1413"></a><span class="c">!!##DESCRIPTION</span>
+<a id="ln-1413" name="ln-1413" href="#ln-1413"></a><span class="c">!!### DESCRIPTION</span>
 <a id="ln-1414" name="ln-1414" href="#ln-1414"></a><span class="c">!! The M_unicode__regex(3) module loaded into the M_unicode(3) module</span>
 <a id="ln-1415" name="ln-1415" href="#ln-1415"></a><span class="c">!! compiles regular expression patterns into Nondeterministic Finite</span>
 <a id="ln-1416" name="ln-1416" href="#ln-1416"></a><span class="c">!! Automaton (NFA) bytecode and executes them over arrays of UTF-32 scalar</span>
@@ -1594,7 +1594,7 @@
 <a id="ln-1419" name="ln-1419" href="#ln-1419"></a><span class="c">!! (accented Latin, CJK, emoji, symbols) are indexed and matched as single</span>
 <a id="ln-1420" name="ln-1420" href="#ln-1420"></a><span class="c">!! characters without splitting byte sequences.</span>
 <a id="ln-1421" name="ln-1421" href="#ln-1421"></a><span class="c">!!</span>
-<a id="ln-1422" name="ln-1422" href="#ln-1422"></a><span class="c">!!##OPTIONS</span>
+<a id="ln-1422" name="ln-1422" href="#ln-1422"></a><span class="c">!!### OPTIONS</span>
 <a id="ln-1423" name="ln-1423" href="#ln-1423"></a><span class="c">!!    re           Compiled regular expression.</span>
 <a id="ln-1424" name="ln-1424" href="#ln-1424"></a><span class="c">!!    text         Subject text as an array of UTF-32 codepoints.</span>
 <a id="ln-1425" name="ln-1425" href="#ln-1425"></a><span class="c">!!    replacement  Replacement template as UTF-32 codepoints. Supports</span>
@@ -1605,10 +1605,10 @@
 <a id="ln-1430" name="ln-1430" href="#ln-1430"></a><span class="c">!!                 matches in text. If .false., replaces only the first</span>
 <a id="ln-1431" name="ln-1431" href="#ln-1431"></a><span class="c">!!                 match.</span>
 <a id="ln-1432" name="ln-1432" href="#ln-1432"></a><span class="c">!!</span>
-<a id="ln-1433" name="ln-1433" href="#ln-1433"></a><span class="c">!!##OUTPUT</span>
+<a id="ln-1433" name="ln-1433" href="#ln-1433"></a><span class="c">!!### OUTPUT</span>
 <a id="ln-1434" name="ln-1434" href="#ln-1434"></a><span class="c">!!    out_text     Newly allocated UTF-32 codepoint array containing</span>
 <a id="ln-1435" name="ln-1435" href="#ln-1435"></a><span class="c">!!                 the resulting text.</span>
-<a id="ln-1436" name="ln-1436" href="#ln-1436"></a><span class="c">!!##EXAMPLE</span>
+<a id="ln-1436" name="ln-1436" href="#ln-1436"></a><span class="c">!!### EXAMPLE</span>
 <a id="ln-1437" name="ln-1437" href="#ln-1437"></a><span class="c">!!</span>
 <a id="ln-1438" name="ln-1438" href="#ln-1438"></a><span class="c">!!  Sample program</span>
 <a id="ln-1439" name="ln-1439" href="#ln-1439"></a><span class="c">!!</span>
@@ -1672,7 +1672,7 @@
 <a id="ln-1497" name="ln-1497" href="#ln-1497"></a><span class="c">!!     &gt; New        : $2 -&gt; $1</span>
 <a id="ln-1498" name="ln-1498" href="#ln-1498"></a><span class="c">!!     &gt; Output     : Launch 🚀 -&gt; Zürich now</span>
 <a id="ln-1499" name="ln-1499" href="#ln-1499"></a><span class="c">!!     &gt; Expected   : Launch 🚀 -&gt; Zürich now</span>
-<a id="ln-1500" name="ln-1500" href="#ln-1500"></a><span class="c">!!##SEE ALSO</span>
+<a id="ln-1500" name="ln-1500" href="#ln-1500"></a><span class="c">!!### SEE ALSO</span>
 <a id="ln-1501" name="ln-1501" href="#ln-1501"></a><span class="c">!! M_unicode__regex, regex_search(3), regex_compile(3)</span>
 <a id="ln-1502" name="ln-1502" href="#ln-1502"></a><span class="w">   </span><span class="k">function </span><span class="n">regex_replace</span><span class="p">(</span><span class="n">re</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">replacement</span><span class="p">,</span><span class="w"> </span><span class="n">replace_all</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">out_text</span><span class="p">)</span>
 <a id="ln-1503" name="ln-1503" href="#ln-1503"></a><span class="w">      </span><span class="k">type</span><span class="p">(</span><span class="n">regex_t</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">     </span><span class="kd">::</span><span class="w"> </span><span class="n">re</span>
@@ -1789,7 +1789,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

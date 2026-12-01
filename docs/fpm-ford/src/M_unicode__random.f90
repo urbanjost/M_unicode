@@ -12,12 +12,12 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !==================================================================================================================================!
 !>
-!!##NAME
+!!### NAME
 !!    random_string(3f) - [M_random] create random string composed of
 !!                        provided characters of specified length
 !!    (LICENSE:MIT)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!    function random_string(chars,length) result(out)
 !!
@@ -33,22 +33,22 @@ contains
 !!     integer,intent(in)            :: length
 !!     integer                       :: out(length)
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!    Given a set of characters and a length, generate a random string of
 !!    the specified length composed of the given set of characters.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    astr    character variable containing characters to construct OUT with
 !!    ustr    string containing characters to construct OUT with
 !!    codes   integer array of valid Unicode codepoint values
 !!
 !!    length  number of characters to place in output
 !!
-!!##RESULT
+!!### RESULT
 !!    out     string of LENGTH characters randomly filled with characters
 !!            from CHARS
 !!
-!!##EXAMPLE
+!!### EXAMPLE
 !!
 !!    Sample program:
 !!
@@ -93,10 +93,10 @@ contains
 !!     > [ΜΒΘΘΛΓΘΦΘΑΣΠΕΤΦΕ]
 !!     > [POFBDMVWNKDXCMVOEJLPKDBTNGEMUYDO]
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT License
 !-----------------------------------------------------------------------------------------------------------------------------------
 function random_string(codes,length) result(out)

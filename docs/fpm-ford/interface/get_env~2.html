@@ -94,20 +94,20 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.1% of total for procedures.</p>Including implementation: 195 statements,  4.4% of total for procedures.">6 statements</a>
+                 title="<p> 0.2% of total for procedures.</p>Including implementation: 163 statements,  3.7% of total for procedures.">7 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/M_unicode.F90"> Source File</a>
+              <a href="../src/M_unicode__get.f90"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/m_unicode.f90.html'>M_unicode.F90</a></li>
-                <li class="breadcrumb-item"><a href='../module/m_unicode.html'>M_unicode</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/m_unicode__get.f90.html'>M_unicode__get.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/m_unicode__get.html'>M_unicode__get</a></li>
             <li class="breadcrumb-item active" aria-current="page">get_env</li>
           </ol>
         </nav>
@@ -158,9 +158,6 @@
             <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_real~2">get_env_real</a>
             <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_double~2">get_env_double</a>
             <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_logical~2">get_env_logical</a>
-            <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_uu">get_env_uu</a>
-            <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_ua">get_env_ua</a>
-            <a class="list-group-item" href="../interface/get_env~2.html#moduleprocedure-get_env_au">get_env_au</a>
         </div>
       </div>
     </div>
@@ -229,7 +226,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~6"></span>
+              <span class="anchor" id="variable-force_~14"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -319,7 +316,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~9"></span>
+              <span class="anchor" id="variable-force_~17"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -409,7 +406,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~7"></span>
+              <span class="anchor" id="variable-force_~15"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -499,7 +496,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~8"></span>
+              <span class="anchor" id="variable-force_~16"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -589,7 +586,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~10"></span>
+              <span class="anchor" id="variable-force_~18"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -629,183 +626,6 @@
     </div>
   </div>
 
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_env_uu"></span> <h3>private impure elemental function get_env_uu(name, default) result(value)  
-</h3></div>
-    <div class="card-body">
-        
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-name~4"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>name</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~4"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
-    </h4>
-    
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_env_ua"></span> <h3>private impure elemental function get_env_ua(name, default) result(value)  
-</h3></div>
-    <div class="card-body">
-        
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-name~6"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>name</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~6"></span>
-              character(len=*),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
-    </h4>
-    
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-get_env_au"></span> <h3>private impure elemental function get_env_au(name, default) result(value)  
-</h3></div>
-    <div class="card-body">
-        
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-name~5"></span>
-              character(len=*),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>name</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-default~5"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>default</strong></td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
-    </h4>
-    
-
-    </div>
-  </div>
-
 </div>
   </div>
       <hr>
@@ -823,7 +643,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 7.4% of total for modules and submodules.">902 statements</a>
+                 title=" 9.0% of total for modules and submodules.">902 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -179,11 +179,11 @@
     </div>
 
     <div class="col-md-9" id='text'>
-      <h2 id="name">NAME</h2>
+      <h3 id="name">NAME</h3>
 <p>M_unicode__regex(3f) - [M_unicode:REGULAR EXPRESSIONS] Overview
    of UTF-8 codepoint Regular Expression engine
    (LICENSE:MIT)</p>
-<h2 id="synopsis">SYNOPSIS</h2>
+<h3 id="synopsis">SYNOPSIS</h3>
 <p>Syntax</p>
 <div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode__regex</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="p">:</span><span class="w"> </span><span class="nx">regex_t</span><span class="p">,</span><span class="w"> </span><span class="nx">match_t</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
 <span class="w">                      </span><span class="nx">regex_compile</span><span class="p">,</span><span class="w"> </span><span class="nx">regex_search</span><span class="p">,</span><span class="w"> </span><span class="nx">regex_replace</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
@@ -217,7 +217,7 @@
 <span class="w">  </span><span class="nx">out</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="nx">regex_replace</span><span class="p">(</span><span class="nx">re</span><span class="p">,</span><span class="w"> </span><span class="nx">txt</span><span class="p">,</span><span class="w"> </span><span class="nx">repl</span><span class="w"> </span><span class="p">[,</span><span class="w"> </span><span class="nx">replace_all</span><span class="p">])</span>
 </code></pre></div>
 
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">The</span><span class="w"> </span><span class="n">M_unicode__regex</span><span class="p">(</span><span class="n">3f</span><span class="p">)</span><span class="w">  </span><span class="n">module</span><span class="w"> </span><span class="n">implements</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">self</span><span class="o">-</span><span class="n">contained</span><span class="p">,</span>
 <span class="k">Unicode</span><span class="o">-</span><span class="n">aware</span><span class="w"> </span><span class="n">regular</span><span class="w"> </span><span class="n">expression</span><span class="w"> </span><span class="n">compiler</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">backtracking</span>
 <span class="n">Nondeterministic</span><span class="w"> </span><span class="n">Finite</span><span class="w"> </span><span class="n">Automaton</span><span class="w"> </span><span class="p">(</span><span class="n">NFA</span><span class="p">)</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="n">machine</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">standard</span>
@@ -265,7 +265,7 @@
 <span class="n">o</span><span class="w"> </span><span class="o">**</span><span class="n">Zero</span><span class="w"> </span><span class="k">External</span><span class="w"> </span><span class="n">Dependencies</span><span class="o">:**</span><span class="w"> </span><span class="n">Pure</span><span class="w"> </span><span class="n">Fortran</span><span class="w"> </span><span class="mf">2008.</span>
 </code></pre></div>
 
-<h2 id="public-derived-types">PUBLIC DERIVED TYPES</h2>
+<h3 id="public-derived-types">PUBLIC DERIVED TYPES</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">regex_t</span><span class="w">   </span><span class="nx">Compiled</span><span class="w"> </span><span class="nx">regular</span><span class="w"> </span><span class="nx">expression</span><span class="w"> </span><span class="nx">bytecode</span><span class="w"> </span><span class="nx">container</span><span class="p">.</span>
 
 <span class="w">        </span><span class="nx">Components</span><span class="p">:</span>
@@ -290,7 +290,7 @@
 <span class="w">                            </span><span class="nx">length</span><span class="w"> </span><span class="k">match</span><span class="p">,</span><span class="w"> </span><span class="nx">end_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">&lt;</span><span class="w"> </span><span class="nx">start_pos</span><span class="p">(</span><span class="nx">i</span><span class="p">).</span>
 </code></pre></div>
 
-<h2 id="public-procedures">PUBLIC PROCEDURES</h2>
+<h3 id="public-procedures">PUBLIC PROCEDURES</h3>
 <div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="nx">regex_compile</span><span class="p">(</span><span class="nx">pattern</span><span class="p">)</span><span class="w"> </span><span class="nx">result</span><span class="p">(</span><span class="nx">re</span><span class="p">)</span>
 
 <span class="w">        </span><span class="nx">Compiles</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">UTF</span><span class="o">-</span><span class="mi">32</span><span class="w"> </span><span class="nx">regular</span><span class="w"> </span><span class="nx">expression</span><span class="w"> </span><span class="nx">pattern</span><span class="w"> </span><span class="nx">into</span><span class="w"> </span><span class="nx">NFA</span><span class="w"> </span><span class="nx">bytecode</span><span class="p">.</span>
@@ -356,7 +356,7 @@
 <span class="w">                         </span><span class="nx">the</span><span class="w"> </span><span class="nx">resulting</span><span class="w"> </span><span class="nx">text</span><span class="p">.</span>
 </code></pre></div>
 
-<h2 id="regular-expression-syntax">REGULAR EXPRESSION SYNTAX</h2>
+<h3 id="regular-expression-syntax">REGULAR EXPRESSION SYNTAX</h3>
 <div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="n">Atoms</span>
 
 <span class="w">        </span><span class="n">c</span><span class="w">           </span><span class="n">Matches</span><span class="w"> </span><span class="n">literal</span><span class="w"> </span><span class="nf">Unicode</span><span class="w"> </span><span class="n">codepoint</span><span class="w"> </span><span class="n">c</span><span class="p">.</span>
@@ -412,7 +412,7 @@
 <span class="w">            </span><span class="mf">4.</span><span class="w"> </span><span class="n">Alternation</span><span class="w"> </span><span class="p">(</span><span class="o">|</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="limitations-notes">LIMITATIONS &amp; NOTES</h2>
+<h3 id="limitations-notes">LIMITATIONS &amp; NOTES</h3>
 <div class="codehilite"><pre><span></span><code>o   Maximum capture groups is 9 (MAX_GROUPS = 10 including group 0).
 o   Maximum repetition bound in {n,m} is 1000.
 o   The VM uses recursive backtracking; pathological nested quantifiers
@@ -420,7 +420,7 @@ o   The VM uses recursive backtracking; pathological nested quantifiers
     and stack depth.
 </code></pre></div>
 
-<h2 id="example">EXAMPLE</h2>
+<h3 id="example">EXAMPLE</h3>
 <p>Sample program</p>
 <div class="codehilite"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">demo_M_unicode__regex</span>
 <span class="nx">use</span><span class="w"> </span><span class="nx">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="p">:</span><span class="w"> </span><span class="nx">int32</span>
@@ -448,12 +448,12 @@ o   The VM uses recursive backtracking; pathological nested quantifiers
 <span class="nx">end</span><span class="w"> </span><span class="nx">program</span><span class="w"> </span><span class="nx">demo_M_unicode__regex</span>
 </code></pre></div>
 
-<h2 id="contributors">CONTRIBUTORS</h2>
+<h3 id="contributors">CONTRIBUTORS</h3>
 <p>Developed with coding and debugging assistance from Gemini (Google).</p>
 <p>Portions of this module (NFA compiler fixes, counted/lazy quantifiers,
   word boundaries, test suite, and documentation) were generated with
   assistance from Gemini (Google).</p>
-<h2 id="see-also">SEE ALSO</h2>
+<h3 id="see-also">SEE ALSO</h3>
 <div class="codehilite"><pre><span></span><code>regex_search(3), regex_compile(3), regex_replace(3)
 
 iso_fortran_env(3), pcre2syntax(3), regex(7)
@@ -540,7 +540,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-start_pos~2"></span>
+              <span class="anchor" id="variable-start_pos"></span>
               integer,
             </td>
               <td>public</td>
@@ -606,7 +606,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-prog~25"></span>
+              <span class="anchor" id="variable-prog~12"></span>
               type(inst_t),
             </td>
               <td>public,</td>
@@ -723,7 +723,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-re~16"></span>
+              <span class="anchor" id="variable-re~24"></span>
               type(<a href='../type/regex_t.html'>regex_t</a>),
             </td>
 <td>intent(in)</td>
@@ -738,7 +738,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-text~10"></span>
+              <span class="anchor" id="variable-text~8"></span>
               integer(kind=int32),
             </td>
 <td>intent(in)</td>
@@ -813,7 +813,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-re~15"></span>
+              <span class="anchor" id="variable-re~23"></span>
               type(<a href='../type/regex_t.html'>regex_t</a>),
             </td>
 <td>intent(in)</td>
@@ -828,7 +828,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-text~8"></span>
+              <span class="anchor" id="variable-text~6"></span>
               integer(kind=int32),
             </td>
 <td>intent(in)</td>
@@ -892,7 +892,7 @@ iso_fortran_env(3), pcre2syntax(3), regex(7)
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

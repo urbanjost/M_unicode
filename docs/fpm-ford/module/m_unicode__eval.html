@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="10.1% of total for modules and submodules.">1222 statements</a>
+                 title="12.2% of total for modules and submodules.">1222 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -192,13 +192,13 @@
     </div>
 
     <div class="col-md-9" id='text'>
-      <h2 id="name">NAME</h2>
+      <h3 id="name">NAME</h3>
 <div class="codehilite"><pre><span></span><code>M_unicode__eval(3f) - [M_unicode:QUERY] evaluate strings represented
 as Unicode codepoints
 (LICENSE:MIT)
 </code></pre></div>
 
-<h2 id="synopsis">SYNOPSIS</h2>
+<h3 id="synopsis">SYNOPSIS</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">Public</span><span class="w"> </span><span class="n">Types</span>
 
 <span class="w"> </span><span class="n">public</span><span class="w"> </span><span class="p">::</span><span class="w"> </span><span class="n">cp_string</span><span class="p">,</span><span class="w"> </span><span class="n">var_value</span><span class="p">,</span><span class="w"> </span><span class="n">user_func</span><span class="p">,</span><span class="w"> </span><span class="n">user_func_iface</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
@@ -211,7 +211,7 @@ as Unicode codepoints
 <span class="w"> </span><span class="n">public</span><span class="w"> </span><span class="p">::</span><span class="w"> </span><span class="n">utoc</span><span class="p">,</span><span class="w"> </span><span class="n">ctou</span>
 </code></pre></div>
 
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <p>M_unicode__eval is a standard-conforming Fortran 2008 module for
  compiling, evaluating, and symbolically differentiating mathematical
  expressions stored as 32-bit Unicode codepoint arrays (integer(int32)).</p>
@@ -310,7 +310,7 @@ as Unicode codepoints
 <span class="w">   </span><span class="mi">16</span><span class="w">      </span><span class="n">Unsupported</span><span class="w"> </span><span class="n">construct</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">symbolic</span><span class="w"> </span><span class="n">differentiation</span>
 </code></pre></div>
 
-<h2 id="examples">EXAMPLES</h2>
+<h3 id="examples">EXAMPLES</h3>
 <p>Sample program</p>
 <div class="codehilite"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">demo_M_unicode__eval</span>
 <span class="nx">use</span><span class="p">,</span><span class="w"> </span><span class="nx">intrinsic</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="nx">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="p">:</span><span class="w"> </span><span class="nx">int32</span><span class="p">,</span><span class="w"> </span><span class="nx">real64</span>
@@ -380,7 +380,7 @@ as Unicode codepoints
 
 <p>Results</p>
 <blockquote></blockquote>
-<h2 id="passing-arrays">PASSING ARRAYS</h2>
+<h3 id="passing-arrays">PASSING ARRAYS</h3>
 <p>Part 2: Passing Arrays To and From the Module in a Larger Code</p>
 <p>When integrating <code>M_unicode__eval</code> into a larger simulation or
  solver (such as a finite-element code, ODE integrator, or optimization
@@ -499,20 +499,20 @@ as Unicode codepoints
 <p>Would you like me to add zero-copy pointer support (real(real64),
  pointer :: val(:)) to var_value so large host arrays can be passed into
  eval_compiled without copying memory on every call?</p>
-<h2 id="see-also">SEE ALSO</h2>
+<h3 id="see-also">SEE ALSO</h3>
 <div class="codehilite"><pre><span></span><code>compile_expr_cp(3), eval_compiled(3), differentiate_compiled(3),
 utoc(3), ctou(3), M_unicode(3)
 </code></pre></div>
 
-<h2 id="author">AUTHOR</h2>
+<h3 id="author">AUTHOR</h3>
 <div class="codehilite"><pre><span></span><code>John S. Urban
 </code></pre></div>
 
-<h2 id="contributors">CONTRIBUTORS</h2>
+<h3 id="contributors">CONTRIBUTORS</h3>
 <div class="codehilite"><pre><span></span><code>Developed with coding and debugging assistance from Gemini (Google).
 </code></pre></div>
 
-<h2 id="license">LICENSE</h2>
+<h3 id="license">LICENSE</h3>
 <div class="codehilite"><pre><span></span><code>MIT
 </code></pre></div>
 <br>          <div class="card mb-4">
@@ -563,7 +563,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-args~3"></span>
+              <span class="anchor" id="variable-args~5"></span>
               real(kind=real64),
             </td>
 <td>intent(in)</td>
@@ -619,7 +619,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-code"></span>
+              <span class="anchor" id="variable-code~4"></span>
               type(instruction),
             </td>
               <td>public,</td>
@@ -636,7 +636,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-count~3"></span>
+              <span class="anchor" id="variable-count~6"></span>
               integer,
             </td>
               <td>public</td>
@@ -670,7 +670,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ufuncs"></span>
+              <span class="anchor" id="variable-ufuncs~2"></span>
               type(<a href='../type/user_func.html'>user_func</a>),
             </td>
               <td>public,</td>
@@ -719,7 +719,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-cp~3"></span>
+              <span class="anchor" id="variable-cp~7"></span>
               integer(kind=int32),
             </td>
               <td>public,</td>
@@ -785,7 +785,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-name"></span>
+              <span class="anchor" id="variable-name~15"></span>
               type(<a href='../type/cp_string.html'>cp_string</a>),
             </td>
               <td>public</td>
@@ -851,7 +851,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-val~3"></span>
+              <span class="anchor" id="variable-val~5"></span>
               real(kind=real64),
             </td>
               <td>public,</td>
@@ -918,7 +918,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-prog~2"></span>
+              <span class="anchor" id="variable-prog~14"></span>
               type(<a href='../type/compiled_expr.html'>compiled_expr</a>),
             </td>
 <td>intent(out)</td>
@@ -933,7 +933,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~13"></span>
+              <span class="anchor" id="variable-ierr~15"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -948,7 +948,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-var_names~2"></span>
+              <span class="anchor" id="variable-var_names~3"></span>
               type(<a href='../type/cp_string.html'>cp_string</a>),
             </td>
 <td>intent(in),</td>
@@ -963,7 +963,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ufuncs~2"></span>
+              <span class="anchor" id="variable-ufuncs~3"></span>
               type(<a href='../type/user_func.html'>user_func</a>),
             </td>
 <td>intent(in),</td>
@@ -1006,7 +1006,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-prog~12"></span>
+              <span class="anchor" id="variable-prog~24"></span>
               type(<a href='../type/compiled_expr.html'>compiled_expr</a>),
             </td>
 <td>intent(in)</td>
@@ -1036,7 +1036,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-dprog~2"></span>
+              <span class="anchor" id="variable-dprog~4"></span>
               type(<a href='../type/compiled_expr.html'>compiled_expr</a>),
             </td>
 <td>intent(out)</td>
@@ -1051,7 +1051,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~24"></span>
+              <span class="anchor" id="variable-ierr~26"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1093,7 +1093,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-prog~11"></span>
+              <span class="anchor" id="variable-prog~23"></span>
               type(<a href='../type/compiled_expr.html'>compiled_expr</a>),
             </td>
 <td>intent(in)</td>
@@ -1108,7 +1108,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-result"></span>
+              <span class="anchor" id="variable-result~5"></span>
               real(kind=real64),
             </td>
 <td>intent(out),</td>
@@ -1123,7 +1123,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~21"></span>
+              <span class="anchor" id="variable-ierr~23"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -1138,7 +1138,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vars"></span>
+              <span class="anchor" id="variable-vars~9"></span>
               type(<a href='../type/var_value.html'>var_value</a>),
             </td>
 <td>intent(in),</td>
@@ -1181,7 +1181,7 @@ utoc(3), ctou(3), M_unicode(3)
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

@@ -46,11 +46,11 @@ contains
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!    get_arg(3f) - [M_unicode:QUERY] acquire value from command line
 !!    (LICENSE:PD)
 !!
-!!##SYNOPSIS
+!!### SYNOPSIS
 !!
 !!    function get_arg(n,default,ierr) result(arg)
 !!
@@ -74,11 +74,11 @@ contains
 !!      doubleprecision              :: arg
 !!      logical                      :: arg
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!
 !! get_arg(3f) returns the Nth command line argument.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    n        The number of the argument, from 0 to the count of the
 !!             total number of arguments.
 !!    default  The value to return if the argument is not present. The
@@ -87,13 +87,13 @@ contains
 !!             LOGICAL or TYPE(UNICODE_TYPE).  The default type returned
 !!             is CHARACTER.
 !!
-!!##RETURNS
+!!### RETURNS
 !!    arg      The value of the Nth command line argument after attempting
 !!             to convert it to the same type as DEFAULT.
 !!
 !!    ierr     zero if no error occurred. Keyword syntax is required.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!
 !!  Sample program
@@ -205,13 +205,13 @@ contains
 !!   > 5 300.0e3 is a good real: 300000.000
 !!   > 5 300.0e3 is a good double: 300000.00000000000
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!     get_command_argument(3f), command_argument_count(3f)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 function get_arg_character(n,default,force_,ierr) result(arg)
 integer,intent(in)                         :: n
@@ -361,12 +361,12 @@ end function get_arg_logical
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
 !===================================================================================================================================
 !>
-!!##NAME
+!!### NAME
 !!     get_env(3f) - [M_unicode:QUERY] a function returning the value of
 !!                   an environment variable
 !!     (LICENSE:PD)
 !!
-!!##SYNTAX
+!!### SYNTAX
 !!    function get_env(NAME,DEFAULT,IERR=IERR) result(VALUE)
 !!
 !!     character(len=*),intent(in)            :: NAME
@@ -389,20 +389,20 @@ end function get_arg_logical
 !!     logical                              :: VALUE
 !!     type(unicode_type)                   :: VALUE
 !!
-!!##DESCRIPTION
+!!### DESCRIPTION
 !!     Get the value of an environment variable or optionally return a
 !!     default value when the environment variable is not set or is set
 !!     to a blank string.
 !!
 !!     The type returned is the same as the type of the default value.
 !!
-!!##OPTIONS
+!!### OPTIONS
 !!    NAME     name of environment variable.
 !!    DEFAULT  value to return if environment variable is not set or set
 !!             to an empty string. May be CHARACTER, REAL, INTEGER,
 !!             LOGICAL, DOUBLEPRECISION or TYPE(UNICODE_TYPE.
 !!             Defaults to a null CHARACTER value.
-!!##RETURNS
+!!### RETURNS
 !!    VALUE    the value of the environment variable or the default.
 !!             The type is the same as DEFAULT unless NAME
 !!             is CHARACTER but VALUE is DEFAULT, in which case
@@ -419,7 +419,7 @@ end function get_arg_logical
 !!    IERR     return error code. Must be specified with a keyword.
 !!             It is zero if no error occurred.
 !!
-!!##EXAMPLES
+!!### EXAMPLES
 !!
 !!   Sample program:
 !!
@@ -673,17 +673,17 @@ end function get_arg_logical
 !!    > /home/johns
 !!    > ------------------------------------------------------------
 !!
-!!##SEE ALSO
+!!### SEE ALSO
 !!
 !!    get_environment_variable(3fortran), system_getenv(3m_system),
 !!    set_environment_variable(3m_system), system_putenv(3m_system),
 !!    system_clearenv(3m_system), system_initenv(3m_system),
 !!    system_getenv(3m_system), system_unsetenv(3m_system)
 !!
-!!##AUTHOR
+!!### AUTHOR
 !!    John S. Urban
 !!
-!!##LICENSE
+!!### LICENSE
 !!    MIT
 function get_env_character(NAME,DEFAULT,force_,ierr) result(VALUE)
 implicit none

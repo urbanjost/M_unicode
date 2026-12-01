@@ -165,14 +165,14 @@
 </h2>
     
 
-    <h2 id="name">NAME</h2>
-<h2 id="name_1">NAME</h2>
+    <h3 id="name">NAME</h3>
+<h3 id="name_1">NAME</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">eval_compiled</span><span class="p">(</span><span class="mi">3</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">[</span><span class="n">M_unicode</span><span class="p">:</span><span class="n">EVAL</span><span class="p">]</span><span class="w"> </span><span class="n">execute</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">compiled</span><span class="w"> </span><span class="n">bytecode</span>
 <span class="n">expression</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">scalar</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">variables</span>
 <span class="p">(</span><span class="n">LICENSE</span><span class="p">:</span><span class="n">MIT</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="synopsis">SYNOPSIS</h2>
+<h3 id="synopsis">SYNOPSIS</h3>
 <div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">subroutine</span><span class="w"> </span><span class="n">eval_compiled</span><span class="p">(</span><span class="n">prog</span><span class="p">,</span><span class="w"> </span><span class="n">result</span><span class="p">,</span><span class="w"> </span><span class="n">ierr</span><span class="p">,</span><span class="w"> </span><span class="n">vars</span><span class="p">)</span>
 
 <span class="w">  </span><span class="n">type</span><span class="p">(</span><span class="n">compiled_expr</span><span class="p">),</span><span class="w"> </span><span class="n">intent</span><span class="p">(</span><span class="ow">in</span><span class="p">)</span><span class="w"> </span><span class="p">::</span><span class="w"> </span><span class="n">prog</span>
@@ -181,7 +181,7 @@
 <span class="w">  </span><span class="n">type</span><span class="p">(</span><span class="n">var_value</span><span class="p">),</span><span class="w"> </span><span class="n">intent</span><span class="p">(</span><span class="ow">in</span><span class="p">),</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="p">::</span><span class="w"> </span><span class="n">vars</span><span class="p">(:)</span>
 </code></pre></div>
 
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <p>eval_compiled executes the instruction stream in prog without
  recursion. Each element vars(i)%val(:) supplies the runtime value for
  the i-th variable declared in var_names during compilation.</p>
@@ -190,12 +190,12 @@
 <li>Arrays of length N broadcast automatically against scalars, producing
     an output array result of length N.</li>
 </ul>
-<h2 id="options">OPTIONS</h2>
-<h2 id="return-value">RETURN VALUE</h2>
+<h3 id="options">OPTIONS</h3>
+<h3 id="return-value">RETURN VALUE</h3>
 <p>Allocates result with the computed scalar (length 1) or array (length
  N) and sets ierr = 0. On runtime errors (such as division by zero or
  out-of-bounds indexing), ierr is set to 3, 10, or 12–15.</p>
-<h2 id="examples">EXAMPLES</h2>
+<h3 id="examples">EXAMPLES</h3>
 <p>Sample program</p>
 <div class="codehilite"><pre><span></span><code>program demo_eval_compiled
 use M_unicode
@@ -204,20 +204,20 @@ end program demo_eval_compiled
 
 <p>Results</p>
 <blockquote></blockquote>
-<h2 id="see-also">SEE ALSO</h2>
+<h3 id="see-also">SEE ALSO</h3>
 <div class="codehilite"><pre><span></span><code>compile_expr_cp(3), eval_compiled(3), differentiate_compiled(3),
 utoc(3), ctou(3), M_unicode(3)
 </code></pre></div>
 
-<h2 id="author">AUTHOR</h2>
+<h3 id="author">AUTHOR</h3>
 <div class="codehilite"><pre><span></span><code>John S. Urban
 </code></pre></div>
 
-<h2 id="contributors">CONTRIBUTORS</h2>
+<h3 id="contributors">CONTRIBUTORS</h3>
 <div class="codehilite"><pre><span></span><code>Developed with coding and debugging assistance from Gemini (Google).
 </code></pre></div>
 
-<h2 id="license">LICENSE</h2>
+<h3 id="license">LICENSE</h3>
 <div class="codehilite"><pre><span></span><code>MIT
 </code></pre></div>
 
@@ -235,7 +235,7 @@ utoc(3), ctou(3), M_unicode(3)
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-prog~11"></span>
+              <span class="anchor" id="variable-prog~23"></span>
               type(<a href='../type/compiled_expr.html'>compiled_expr</a>),
             </td>
 <td>intent(in)</td>
@@ -250,7 +250,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-result"></span>
+              <span class="anchor" id="variable-result~5"></span>
               real(kind=real64),
             </td>
 <td>intent(out),</td>
@@ -265,7 +265,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ierr~21"></span>
+              <span class="anchor" id="variable-ierr~23"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -280,7 +280,7 @@ utoc(3), ctou(3), M_unicode(3)
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vars"></span>
+              <span class="anchor" id="variable-vars~9"></span>
               type(<a href='../type/var_value.html'>var_value</a>),
             </td>
 <td>intent(in),</td>
@@ -423,7 +423,7 @@ utoc(3), ctou(3), M_unicode(3)
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

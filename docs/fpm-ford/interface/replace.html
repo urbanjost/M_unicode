@@ -178,13 +178,13 @@
 
     <div class="col-md-9" id='text'>
       <h2>public interface replace</h2>
-      <h2 id="name">NAME</h2>
+      <h3 id="name">NAME</h3>
 <div class="codehilite"><pre><span></span><code> REPLACE(3f) - [M_unicode:EDITING] function replaces one
  substring for another in string
  (LICENSE:MIT)
 </code></pre></div>
 
-<h2 id="synopsis">SYNOPSIS</h2>
+<h3 id="synopsis">SYNOPSIS</h3>
 <p>syntax:</p>
 <div class="codehilite"><pre><span></span><code><span class="w">   </span><span class="nx">impure</span><span class="w"> </span><span class="nx">elemental</span><span class="w"> </span><span class="nx">function</span><span class="w"> </span><span class="nx">replace</span><span class="p">(</span><span class="nx">target</span><span class="p">,</span><span class="nx">old</span><span class="p">,</span><span class="nx">new</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
 <span class="w">    </span><span class="o">&amp;</span><span class="w"> </span><span class="nx">occurrence</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span>
@@ -211,18 +211,18 @@
 <span class="w">   </span><span class="nx">character</span><span class="p">(</span><span class="nx">len</span><span class="p">=:),</span><span class="nx">allocatable</span><span class="w">           </span><span class="o">::</span><span class="w"> </span><span class="nx">newline</span>
 </code></pre></div>
 
-<h2 id="characteristics">CHARACTERISTICS</h2>
+<h3 id="characteristics">CHARACTERISTICS</h3>
 <ul>
 <li>TARGET,OLD and NEW may be a string or a character variable.</li>
 </ul>
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <div class="codehilite"><pre><span></span><code> Replace old substring with new value in string. Either a
  old and new string is specified, or a new string and a
  column range indicating the position of the text to replace
  is specified.
 </code></pre></div>
 
-<h2 id="options">OPTIONS</h2>
+<h3 id="options">OPTIONS</h3>
 <div class="codehilite"><pre><span></span><code><span class="w">  </span><span class="nv">target</span><span class="w">      </span><span class="nv">input</span><span class="w"> </span><span class="nv">line</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="nv">be</span><span class="w"> </span><span class="nv">changed</span>
 <span class="w">  </span><span class="nv">old</span><span class="w">         </span><span class="nv">old</span><span class="w"> </span><span class="nv">substring</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="nv">replace</span>
 <span class="w">  </span><span class="nv">new</span><span class="w">         </span><span class="nv">new</span><span class="w"> </span><span class="nv">substring</span>
@@ -240,12 +240,12 @@
 <span class="w">              </span><span class="nv">string</span><span class="w"> </span><span class="nv">moving</span><span class="w"> </span><span class="nv">left</span><span class="w"> </span><span class="nv">instead</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">from</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">left</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">right</span>.
 </code></pre></div>
 
-<h2 id="returns">RETURNS</h2>
+<h3 id="returns">RETURNS</h3>
 <div class="codehilite"><pre><span></span><code>  newline     allocatable string returned
   changes     count of changes made.
 </code></pre></div>
 
-<h2 id="examples">EXAMPLES</h2>
+<h3 id="examples">EXAMPLES</h3>
 <p>Sample Program:</p>
 <div class="codehilite"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">demo_replace</span>
 <span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">ut</span><span class="o">=&gt;</span><span class="nx">unicode_type</span>
@@ -309,11 +309,11 @@
 <span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">myforstuff</span><span class="p">.</span><span class="k">for</span><span class="p">.</span><span class="n">f90</span>
 </code></pre></div>
 
-<h2 id="author">AUTHOR</h2>
+<h3 id="author">AUTHOR</h3>
 <div class="codehilite"><pre><span></span><code> John S. Urban
 </code></pre></div>
 
-<h2 id="license">LICENSE</h2>
+<h3 id="license">LICENSE</h3>
 <div class="codehilite"><pre><span></span><code> MIT
 </code></pre></div>
 <br>
@@ -369,7 +369,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~17"></span>
+              <span class="anchor" id="variable-new~18"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -384,7 +384,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~11"></span>
+              <span class="anchor" id="variable-force_"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -533,7 +533,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~18"></span>
+              <span class="anchor" id="variable-new~19"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -548,7 +548,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~12"></span>
+              <span class="anchor" id="variable-force_~2"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -697,7 +697,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~20"></span>
+              <span class="anchor" id="variable-new~21"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -712,7 +712,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~14"></span>
+              <span class="anchor" id="variable-force_~4"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -861,7 +861,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~19"></span>
+              <span class="anchor" id="variable-new~20"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -876,7 +876,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~13"></span>
+              <span class="anchor" id="variable-force_~3"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -1025,7 +1025,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~21"></span>
+              <span class="anchor" id="variable-new~22"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1040,7 +1040,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~15"></span>
+              <span class="anchor" id="variable-force_~5"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -1189,7 +1189,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~22"></span>
+              <span class="anchor" id="variable-new~23"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1204,7 +1204,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~16"></span>
+              <span class="anchor" id="variable-force_~6"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -1353,7 +1353,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~23"></span>
+              <span class="anchor" id="variable-new~24"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1368,7 +1368,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~17"></span>
+              <span class="anchor" id="variable-force_~7"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -1517,7 +1517,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~24"></span>
+              <span class="anchor" id="variable-new~25"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1532,7 +1532,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~18"></span>
+              <span class="anchor" id="variable-force_~8"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -1651,7 +1651,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-str~11"></span>
+              <span class="anchor" id="variable-str~7"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1696,7 +1696,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~7"></span>
+              <span class="anchor" id="variable-new~8"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1740,7 +1740,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-str~12"></span>
+              <span class="anchor" id="variable-str~8"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1785,7 +1785,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~8"></span>
+              <span class="anchor" id="variable-new~9"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1829,7 +1829,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-str~13"></span>
+              <span class="anchor" id="variable-str~9"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1874,7 +1874,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~9"></span>
+              <span class="anchor" id="variable-new~10"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
 <td>intent(in)</td>
@@ -1918,7 +1918,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-str~14"></span>
+              <span class="anchor" id="variable-str~10"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -1963,7 +1963,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-new~10"></span>
+              <span class="anchor" id="variable-new~11"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -2005,7 +2005,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>

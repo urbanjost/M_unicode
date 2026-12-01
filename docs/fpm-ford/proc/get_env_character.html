@@ -165,13 +165,13 @@
 </h2>
     
 
-    <h2 id="name">NAME</h2>
+    <h3 id="name">NAME</h3>
 <div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">get_env</span><span class="p">(</span><span class="mi">3</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">[</span><span class="n">M_unicode</span><span class="p">:</span><span class="n">QUERY</span><span class="p">]</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="n">returning</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span>
 <span class="w">               </span><span class="n">an</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span>
 <span class="w"> </span><span class="p">(</span><span class="n">LICENSE</span><span class="p">:</span><span class="n">PD</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="syntax">SYNTAX</h2>
+<h3 id="syntax">SYNTAX</h3>
 <div class="codehilite"><pre><span></span><code><span class="k">function</span><span class="w"> </span><span class="nf">get_env</span><span class="p">(</span>NAME,DEFAULT,IERR=IERR<span class="p">)</span><span class="w"> </span><span class="n">result</span><span class="p">(</span><span class="n">VALUE</span><span class="p">)</span>
 
 <span class="w"> </span><span class="n">character</span><span class="p">(</span><span class="n">len</span><span class="p">=</span><span class="o">*</span><span class="p">),</span><span class="n">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">            </span><span class="p">::</span><span class="w"> </span><span class="n">NAME</span>
@@ -195,7 +195,7 @@
 <span class="w"> </span><span class="nb">type</span><span class="p">(</span><span class="n">unicode_type</span><span class="p">)</span><span class="w">                   </span><span class="p">::</span><span class="w"> </span><span class="n">VALUE</span>
 </code></pre></div>
 
-<h2 id="description">DESCRIPTION</h2>
+<h3 id="description">DESCRIPTION</h3>
 <div class="codehilite"><pre><span></span><code><span class="w"> </span><span class="n">Get</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">optionally</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span>
 <span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">set</span>
 <span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">blank</span><span class="w"> </span><span class="n">string</span><span class="o">.</span>
@@ -203,7 +203,7 @@
 <span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">returned</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">value</span><span class="o">.</span>
 </code></pre></div>
 
-<h2 id="options">OPTIONS</h2>
+<h3 id="options">OPTIONS</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">NAME</span><span class="w">     </span><span class="n">name</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span><span class="o">.</span>
 <span class="n">DEFAULT</span><span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">set</span>
 <span class="w">         </span><span class="n">to</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">empty</span><span class="w"> </span><span class="n">string</span><span class="o">.</span><span class="w"> </span><span class="n">May</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">CHARACTER</span><span class="p">,</span><span class="w"> </span><span class="n">REAL</span><span class="p">,</span><span class="w"> </span><span class="n">INTEGER</span><span class="p">,</span>
@@ -211,7 +211,7 @@
 <span class="w">         </span><span class="n">Defaults</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="nb nb-Type">null</span><span class="w"> </span><span class="n">CHARACTER</span><span class="w"> </span><span class="n">value</span><span class="o">.</span>
 </code></pre></div>
 
-<h2 id="returns">RETURNS</h2>
+<h3 id="returns">RETURNS</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">VALUE</span><span class="w">    </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">environment</span><span class="w"> </span><span class="n">variable</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">default</span><span class="o">.</span>
 <span class="w">         </span><span class="n">The</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">DEFAULT</span><span class="w"> </span><span class="n">unless</span><span class="w"> </span><span class="n">NAME</span>
 <span class="w">         </span><span class="k">is</span><span class="w"> </span><span class="n">CHARACTER</span><span class="w"> </span><span class="n">but</span><span class="w"> </span><span class="n">VALUE</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">DEFAULT</span><span class="p">,</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="n">case</span>
@@ -229,7 +229,7 @@
 <span class="w">         </span><span class="n">It</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">no</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="n">occurred</span><span class="o">.</span>
 </code></pre></div>
 
-<h2 id="examples">EXAMPLES</h2>
+<h3 id="examples">EXAMPLES</h3>
 <p>Sample program:</p>
 <div class="codehilite"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">demo_get_env</span>
 <span class="nx">use</span><span class="w"> </span><span class="nx">M_unicode</span><span class="p">,</span><span class="w"> </span><span class="nx">only</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="nx">get_env</span><span class="p">,</span><span class="w"> </span><span class="nx">get_arg</span>
@@ -482,18 +482,18 @@
 <span class="nv">&gt;</span><span class="c"> </span><span class="nb">------------------------------------------------------------</span>
 </code></pre></div>
 
-<h2 id="see-also">SEE ALSO</h2>
+<h3 id="see-also">SEE ALSO</h3>
 <div class="codehilite"><pre><span></span><code><span class="n">get_environment_variable</span><span class="p">(</span><span class="mi">3</span><span class="n">fortran</span><span class="p">),</span><span class="w"> </span><span class="n">system_getenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span>
 <span class="n">set_environment_variable</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span><span class="w"> </span><span class="n">system_putenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span>
 <span class="n">system_clearenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span><span class="w"> </span><span class="n">system_initenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span>
 <span class="n">system_getenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">),</span><span class="w"> </span><span class="n">system_unsetenv</span><span class="p">(</span><span class="mi">3</span><span class="n">m_system</span><span class="p">)</span>
 </code></pre></div>
 
-<h2 id="author">AUTHOR</h2>
+<h3 id="author">AUTHOR</h3>
 <div class="codehilite"><pre><span></span><code>John S. Urban
 </code></pre></div>
 
-<h2 id="license">LICENSE</h2>
+<h3 id="license">LICENSE</h3>
 <div class="codehilite"><pre><span></span><code>MIT
 </code></pre></div>
 
@@ -544,7 +544,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-force_~6"></span>
+              <span class="anchor" id="variable-force_~14"></span>
               type(force_keywords),
             </td>
 <td>intent(in),</td>
@@ -662,7 +662,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-11-16 14:32 +0000             </p>
+ on 2026-12-01 13:28 +0000             </p>
           </div>
         </div>
         <br>
