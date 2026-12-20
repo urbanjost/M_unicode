@@ -1926,7 +1926,7 @@ end interface verify
 !!     testsa = [ character(len=80) :: &
 !!     "-------------- Testing Pure Fortran Word Expansion --------------",&
 !!     " scratch space is $TMP for $USER with home directory  ${HOME}",    &
-!!     " DATE is $DATE TIME is 08:39:59 ZONE is $ZONE TIMESTAMP $TIMESTAMP",&
+!!     " DATE is $DATE TIME is 20:56:09 ZONE is $ZONE TIMESTAMP $TIMESTAMP",&
 !!     " FILE is $FILE ARGS: 0: $0 1: $1 2: $2 3: $3",                     &
 !!     " COMPILER is $COMPILER COMPILER_OPTIONS are ${COMPILER_OPTIONS}",  &
 !!     " ${0} versus M_unicode.FF  $0 versus $FILE",                            &
@@ -5690,8 +5690,10 @@ end interface regex_search
 !==================================================================================================================================!
 interface regex_replace
   procedure        :: regex_replace_codes
-  module procedure :: regex_replace_a
-  module procedure :: regex_replace_u
+  module procedure :: regex_replace_aa
+  module procedure :: regex_replace_uu
+  module procedure :: regex_replace_au
+  module procedure :: regex_replace_ua
 end interface regex_replace
 !==================================================================================================================================!
 !()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()!
@@ -14626,7 +14628,7 @@ function regex_search_u(re, utext, start_offset ) result(m)
 end function regex_search_u
 !-----------------------------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------------------------
-function regex_replace_a(re, atext, areplacement, replace_all ) result(aout_text)
+function regex_replace_aa(re, atext, areplacement, replace_all ) result(aout_text)
     type(regex_t), intent(in)     :: re
     character(len=*),intent(in)   :: atext
     character(len=*),intent(in)   :: areplacement
@@ -14642,9 +14644,37 @@ function regex_replace_a(re, atext, areplacement, replace_all ) result(aout_text
        out_text=regex_replace(re, text, replacement, replace_all)
        aout_text=ctou(out_text)
 
-end function regex_replace_a
+end function regex_replace_aa
 !-----------------------------------------------------------------------------------------------------------------------------------
-function regex_replace_u(re, utext, ureplacement, replace_all ) result(uout_text)
+function regex_replace_au(re, atext, ureplacement, replace_all ) result(uout_text)
+    type(regex_t), intent(in)     :: re
+    character(len=*),intent(in)   :: atext
+    type(unicode_type),intent(in) :: ureplacement
+    logical, intent(in), optional :: replace_all
+    type(unicode_type)            :: uout_text
+
+    integer(int32),allocatable    :: text(:)
+
+       text=utoc(atext)
+       uout_text%codes=regex_replace(re, text, ureplacement%codes, replace_all)
+
+end function regex_replace_au
+!-----------------------------------------------------------------------------------------------------------------------------------
+function regex_replace_ua(re, utext, areplacement, replace_all ) result(uout_text)
+    type(regex_t), intent(in)     :: re
+    type(unicode_type),intent(in) :: utext
+    character(len=*),intent(in)   :: areplacement
+    logical, intent(in), optional :: replace_all
+    type(unicode_type)            :: uout_text
+
+    integer(int32),allocatable    :: replacement(:)
+
+       replacement=utoc(areplacement)
+       uout_text%codes=regex_replace(re, utext%codes, replacement, replace_all)
+
+end function regex_replace_ua
+!-----------------------------------------------------------------------------------------------------------------------------------
+function regex_replace_uu(re, utext, ureplacement, replace_all ) result(uout_text)
     type(regex_t), intent(in)     :: re
     type(unicode_type),intent(in) :: utext
     type(unicode_type),intent(in) :: ureplacement
@@ -14656,7 +14686,7 @@ function regex_replace_u(re, utext, ureplacement, replace_all ) result(uout_text
        out_text=regex_replace(re, utext%codes, ureplacement%codes, replace_all)
        uout_text%codes=out_text
 
-end function regex_replace_u
+end function regex_replace_uu
 !-----------------------------------------------------------------------------------------------------------------------------------
 !-----------------------------------------------------------------------------------------------------------------------------------
 function regex_compile_a(apattern) result(re)

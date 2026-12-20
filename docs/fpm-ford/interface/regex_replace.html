@@ -94,7 +94,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.1% of total for procedures.</p>Including implementation: 72 statements,  1.6% of total for procedures.">5 statements</a>
+                 title="<p> 0.2% of total for procedures.</p>Including implementation: 94 statements,  2.1% of total for procedures.">7 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -154,8 +154,10 @@
       <div id="modprocs-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_codes">regex_replace_codes</a>
-            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_a">regex_replace_a</a>
-            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_u">regex_replace_u</a>
+            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_aa">regex_replace_aa</a>
+            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_uu">regex_replace_uu</a>
+            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_au">regex_replace_au</a>
+            <a class="list-group-item" href="../interface/regex_replace.html#moduleprocedure-regex_replace_ua">regex_replace_ua</a>
         </div>
       </div>
     </div>
@@ -200,7 +202,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-re~5"></span>
+              <span class="anchor" id="variable-re~26"></span>
               type(<a href='../type/regex_t.html'>regex_t</a>),
             </td>
 <td>intent(in)</td>
@@ -215,7 +217,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-text~4"></span>
+              <span class="anchor" id="variable-text~7"></span>
               integer(kind=int32),
             </td>
 <td>intent(in)</td>
@@ -230,7 +232,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-replacement"></span>
+              <span class="anchor" id="variable-replacement~3"></span>
               integer(kind=int32),
             </td>
 <td>intent(in)</td>
@@ -245,7 +247,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-replace_all"></span>
+              <span class="anchor" id="variable-replace_all~5"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -271,7 +273,7 @@
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_a"></span> <h3>private  function regex_replace_a(re, atext, areplacement, replace_all) result(aout_text)  
+    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_aa"></span> <h3>private  function regex_replace_aa(re, atext, areplacement, replace_all) result(aout_text)  
 </h3></div>
     <div class="card-body">
         
@@ -289,7 +291,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-re~9"></span>
+              <span class="anchor" id="variable-re~6"></span>
               type(<a href='../type/regex_t.html'>regex_t</a>),
             </td>
 <td>intent(in)</td>
@@ -334,7 +336,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-replace_all~2"></span>
+              <span class="anchor" id="variable-replace_all"></span>
               logical,
             </td>
 <td>intent(in),</td>
@@ -360,7 +362,7 @@
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_u"></span> <h3>private  function regex_replace_u(re, utext, ureplacement, replace_all) result(uout_text)  
+    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_uu"></span> <h3>private  function regex_replace_uu(re, utext, ureplacement, replace_all) result(uout_text)  
 </h3></div>
     <div class="card-body">
         
@@ -378,7 +380,185 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-re~10"></span>
+              <span class="anchor" id="variable-re~9"></span>
+              type(<a href='../type/regex_t.html'>regex_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>re</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-utext~3"></span>
+              type(<a href='../type/unicode_type.html'>unicode_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>utext</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ureplacement~2"></span>
+              type(<a href='../type/unicode_type.html'>unicode_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ureplacement</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-replace_all~4"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>replace_all</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_au"></span> <h3>private  function regex_replace_au(re, atext, ureplacement, replace_all) result(uout_text)  
+</h3></div>
+    <div class="card-body">
+        
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-re~7"></span>
+              type(<a href='../type/regex_t.html'>regex_t</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>re</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-atext~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>atext</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ureplacement"></span>
+              type(<a href='../type/unicode_type.html'>unicode_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ureplacement</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-replace_all~2"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>replace_all</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>type(<a href='../type/unicode_type.html'>unicode_type</a>)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-regex_replace_ua"></span> <h3>private  function regex_replace_ua(re, utext, areplacement, replace_all) result(uout_text)  
+</h3></div>
+    <div class="card-body">
+        
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-re~8"></span>
               type(<a href='../type/regex_t.html'>regex_t</a>),
             </td>
 <td>intent(in)</td>
@@ -408,15 +588,15 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ureplacement"></span>
-              type(<a href='../type/unicode_type.html'>unicode_type</a>),
+              <span class="anchor" id="variable-areplacement~2"></span>
+              character(len=*),
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>ureplacement</strong></td>
+            <td><strong>areplacement</strong></td>
             <td>
                 
             </td>
@@ -465,7 +645,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-01 13:43 +0000             </p>
+ on 2026-12-20 14:34 +0000             </p>
           </div>
         </div>
         <br>

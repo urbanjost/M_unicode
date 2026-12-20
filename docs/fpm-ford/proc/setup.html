@@ -137,10 +137,10 @@
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../proc/setup.html#variable-endrange">endrange</a>
-            <a class="list-group-item" href="../proc/setup.html#variable-help_text">help_text</a>
-            <a class="list-group-item" href="../proc/setup.html#variable-i~96">i</a>
+            <a class="list-group-item" href="../proc/setup.html#variable-help_text~2">help_text</a>
+            <a class="list-group-item" href="../proc/setup.html#variable-i~101">i</a>
             <a class="list-group-item" href="../proc/setup.html#variable-startrange">startrange</a>
-            <a class="list-group-item" href="../proc/setup.html#variable-ustr~7">ustr</a>
+            <a class="list-group-item" href="../proc/setup.html#variable-ustr~4">ustr</a>
             <a class="list-group-item" href="../proc/setup.html#variable-version_text">version_text</a>
         </div>
       </div>
@@ -221,7 +221,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-help_text"></span>
+              <span class="anchor" id="variable-help_text~2"></span>
               character(len=:),
             </td>
               <td>public,</td>
@@ -238,7 +238,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-i~96"></span>
+              <span class="anchor" id="variable-i~101"></span>
               integer,
             </td>
               <td>public</td>
@@ -272,7 +272,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ustr~7"></span>
+              <span class="anchor" id="variable-ustr~4"></span>
               type(<a href='../type/unicode_type.html'>unicode_type</a>),
             </td>
               <td>public</td>
@@ -326,6 +326,19 @@
 <span class="kt">integer</span><span class="w">                      </span><span class="kd">::</span><span class="w"> </span><span class="n">startrange</span><span class="p">,</span><span class="w"> </span><span class="n">endrange</span>
 <span class="kt">integer</span><span class="w">                      </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span>
 <span class="k">type</span><span class="p">(</span><span class="n">ut</span><span class="p">)</span><span class="w">                     </span><span class="kd">::</span><span class="w"> </span><span class="n">ustr</span>
+<span class="c">!.help arg="verbose" label="(Boolean)" order=10 description="Toggle T/F with Space, Enter, or mouse click"</span>
+<span class="c">!.help arg="count"   label="(Scalar Number)" order=20 description="Press [ Pad ] to open the scientific calculator"</span>
+<span class="c">!.help arg="coords"  label="(Numeric Array)" order=30 description="Comma-separated numbers; [ Pad ] opens keyboard editor"</span>
+<span class="c">!.help arg="mode"    label="(Dropdown Choices)" order=40 choices="fast,balanced,accurate" description="Press Enter/Space or click to open dropdown list"</span>
+<span class="c">!.help arg="title"   label="(String)" order=50 description="string; [ Pad ] opens full virtual keyboard"</span>
+<span class="c">!.help arg="infile"  label="(type=file)" type="file" order=60 description="Press [ Pad ] to launch interactive file browser"</span>
+<span class="c">!.help arg="outdir"  label="(type=dir)" type="dir" order=70 description="Press [ Pad ] to launch directory-only browser"</span>
+<span class="c">!.help arg="start_date" label="(type=date)" type="date" order=80 description="Press [ Pad ] to open YYYY-MM-DD calendar picker"</span>
+<span class="c">!.help arg="timestamp" label="(type=datetime)" type="datetime" order=90 description="Press [ Pad ] to open YYYY-MM-DDTHH:MM:SS date-time picker"</span>
+<span class="c">!.help arg="token"     label="(secret=T)" secret=T order=100 description="Masked input field; excluded from top command preview"</span>
+<span class="c">!.help arg="build_tag" label="(readonly=T)" readonly=T order=110 description="Locked informational field (cannot be edited)"</span>
+<span class="c">!.help arg="internal"  hide=T</span>
+<span class="c">!.help arg="unnamed" label="(unnamed)" type="file" order=120 description="Positional arguments collected into bash unnamed=(...) array"</span>
 <span class="n">help_text</span><span class="o">=</span><span class="p">[</span><span class="w"> </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="nb">LEN</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
 <span class="s1">'NAME                                                                            '</span><span class="p">,&amp;</span>
 <span class="s1">'   uni(1f) - [CONVERSION] identify and convert and format Unicode-related text  '</span><span class="p">,&amp;</span>
@@ -403,276 +416,303 @@
 <span class="s1">'OPTIONS                                                                         '</span><span class="p">,&amp;</span>
 <span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
 <span class="s1">'   ENCODE UTF-8                                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   --toescape,E  convert non-ASCII-7 characters to C-style escape sequences     '</span><span class="p">,&amp;</span>
-<span class="s1">'   --tohtml,h    convert non-printable and non-ASCII-7 characters to the        '</span><span class="p">,&amp;</span>
-<span class="s1">'                 HTML format &amp;#NNNNN;.                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'   --code,C STYLE  write as Fortran code using KIND=ISO_10646                   '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   DECODE ENCODINGS TO UTF-8                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'   --noescape,N  convert C-style escape sequences to UTF8 encoded data          '</span><span class="p">,&amp;</span>
-<span class="s1">'   --nohtml,H    expand text containing HTML character entities of the          '</span><span class="p">,&amp;</span>
-<span class="s1">'                 form &amp;NAME; and &amp;#NNNNN; to UTF-8                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   --nokeys,K    expand text containing text between "&lt;" and "&gt;" using the      '</span><span class="p">,&amp;</span>
-<span class="s1">'                 keyword dictionary                                             '</span><span class="p">,&amp;</span>
-<span class="s1">'   --keys_mode MODE  The optional mode for keyword output may be                '</span><span class="p">,&amp;</span>
-<span class="s1">'                     "default", "plain" or "raw",                               '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   CONVERSIONS                                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   --lcase,L     convert uppercase to lowercase                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   --ucase,U     convert lowercase to uppercase                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --reverse,R   reverse the glyphs on a line                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   IDENTIFY AND QUANTIFY INPUT                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   --findwide,W  identify and write lines not composed entirely of ASCII-7.     '</span><span class="p">,&amp;</span>
-<span class="s1">'                 Only lines containing non-ASCII-7 characters are printed;      '</span><span class="p">,&amp;</span>
-<span class="s1">'                 once as-is and once with non-ASCII-7 characters expanded       '</span><span class="p">,&amp;</span>
-<span class="s1">'                 to C-like escape sequences with a line number.                 '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                 If no parameters are specified this is the default.            '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --nowide,w    make reasonable conversions from UTF-8 to ASCII-7 in an        '</span><span class="p">,&amp;</span>
-<span class="s1">'                 attempt to make the file ASCII-7. Characters not               '</span><span class="p">,&amp;</span>
-<span class="s1">'                 substituted are converted to HTML decimal syntax               '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --length,L    prefix lines with line number, glyph and byte count            '</span><span class="p">,&amp;</span>
-<span class="s1">'                 of input line.                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   FORMATTING                                                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'   --box,B STYLE box style choice from set {"light","bold","double"}.           '</span><span class="p">,&amp;</span>
-<span class="s1">'                 Causes pound character to be used to construct boxes           '</span><span class="p">,&amp;</span>
-<span class="s1">'                 using box characters.                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                 Input characters are assumed to be monospaced.                 '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --border,b STYLE  place box around text, choosing box style from set         '</span><span class="p">,&amp;</span>
-<span class="s1">'                     {"light","bold","double"}.  Input characters are           '</span><span class="p">,&amp;</span>
-<span class="s1">'                     assumed to be monospaced.                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   Note when --box and/or --border are present only basic and input             '</span><span class="p">,&amp;</span>
-<span class="s1">'   source options are applied. Other options are ignored.                       '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   INPUT                                                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   FILENAMES     name(s) of files to read input from. Defaults to stdin         '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --text,t "STRING"  strings on the command that would be treated as           '</span><span class="p">,&amp;</span>
-<span class="s1">'                      filenames are treated as text instead.                    '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   OUTPUT                                                                       '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --noadvance,n  turn off line advance on output. Typically used with          '</span><span class="p">,&amp;</span>
-<span class="s1">'                  the --text and --noescape options to write terminal           '</span><span class="p">,&amp;</span>
-<span class="s1">'                  escape sequences.                                             '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   INFORMATION                                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   --start,S    starting codepoint to generate a list of glyphs from.           '</span><span class="p">,&amp;</span>
-<span class="s1">'                If specified other options are ignored except --finish          '</span><span class="p">,&amp;</span>
-<span class="s1">'                and --style.                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                Integer values may be of the form NNNN, bNNNN, oNNNN,           '</span><span class="p">,&amp;</span>
-<span class="s1">'                zFFFF, u+FFFF for decimal, binary, octal, hexadecimal           '</span><span class="p">,&amp;</span>
-<span class="s1">'                and an alternate hexadecimal form, as well as NN#MMMMM          '</span><span class="p">,&amp;</span>
-<span class="s1">'                where NN is a base from 2 to 36 in decimal and MMMMM is         '</span><span class="p">,&amp;</span>
-<span class="s1">'                a value in the specified base.                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --finish,F   ending codepoint to generate a list of glyphs from.             '</span><span class="p">,&amp;</span>
-<span class="s1">'                1 114 111, is the highest value that can be represented         '</span><span class="p">,&amp;</span>
-<span class="s1">'                using a single or a pair of 16-bit code units in the            '</span><span class="p">,&amp;</span>
-<span class="s1">'                UTF-16 encoding.                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                If specified other options are ignored except --start           '</span><span class="p">,&amp;</span>
-<span class="s1">'                and --style.                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --style,s    Styles to print range specified by --start and --finish         '</span><span class="p">,&amp;</span>
-<span class="s1">'                with. Default is "decimal,utf8,b,o,z".                          '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                See the following section "STYLES" for descriptions of          '</span><span class="p">,&amp;</span>
-<span class="s1">'                the various styles.                                             '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                Multiple names separated by commas are allowed.                 '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                If "test" is specified the glyphs of the specified values       '</span><span class="p">,&amp;</span>
-<span class="s1">'                are streamed to output separated by a space.                    '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   --entities,e  display table of HTML character entities and stop.             '</span><span class="p">,&amp;</span>
-<span class="s1">'                 Other parameters are ignored.                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   --show_keys   Dump the current dictionary of keys for the --nokeys           '</span><span class="p">,&amp;</span>
-<span class="s1">'                 mode. All ASCII-7 characters and HTML entities are defined.    '</span><span class="p">,&amp;</span>
-<span class="s1">'   --sample,x    display sample input file and stop.                            '</span><span class="p">,&amp;</span>
-<span class="s1">'                 Other parameters are ignored.                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   STANDARD                                                                     '</span><span class="p">,&amp;</span>
-<span class="s1">'   --verbose,V   display additional output                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   --help,h      display this help and exit                                     '</span><span class="p">,&amp;</span>
-<span class="s1">'   --usage,u     display state of command options and exit                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   --version,v   output version information and exit                            '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'STYLES                                                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'Unicode codepoints are primarily written in hexadecimal, often prefixed         '</span><span class="p">,&amp;</span>
-<span class="s1">'with "U+" followed by four to six digits (e.g., U+0041, U+1F600). They          '</span><span class="p">,&amp;</span>
-<span class="s1">'represent abstract characters (not glyphs!) across 17 planes, with              '</span><span class="p">,&amp;</span>
-<span class="s1">'the Basic Multilingual Plane (BMP) covering most modern text. They are          '</span><span class="p">,&amp;</span>
-<span class="s1">'encoded in storage as UTF-8, UTF-16, or UTF-32.                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'The available style names for the --style switch, based on common               '</span><span class="p">,&amp;</span>
-<span class="s1">'ways to represent Unicode Codepoints:                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'+ decimal,d,codepoint                                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'    + the codepoint value in decimal                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'+ binary,b                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'    + binary value with a "b" prefix                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'+ octal,o                                                                       '</span><span class="p">,&amp;</span>
-<span class="s1">'    + octal value with a "o" prefix                                             '</span><span class="p">,&amp;</span>
-<span class="s1">'+ hexadecimal,z                                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'    + hexadecimal value with a "z" prefix                                       '</span><span class="p">,&amp;</span>
-<span class="s1">'+ hex                                                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'    + hexadecimal value of codepoint                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'+ utf8,letter,l                                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'    + The Unicode codepoint value encoded as UTF-8 data                         '</span><span class="p">,&amp;</span>
-<span class="s1">'+ standard,u                                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'    + The standard format is U+ followed by the hexadecimal value.              '</span><span class="p">,&amp;</span>
-<span class="s1">'          Examples: U+0041 (letter ''A''), U+1F600 (😀 emoji).                '</span><span class="p">,&amp;</span>
-<span class="s1">'+ c,j,htmld,htmlx,ucs4,codex                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'    + Programming Escapes:                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'       + C: Python/C++/Java: \u0041 (4-digit format) or \U0001F600 (8-digit     '</span><span class="p">,&amp;</span>
-<span class="s1">'          format).                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'       + J: JavaScript: \u{1F600} (ES6+).                                       '</span><span class="p">,&amp;</span>
-<span class="s1">'       + HTMLD,HTMLD: CSS/HTML forms \0041 or &amp;#x1F600;.                        '</span><span class="p">,&amp;</span>
-<span class="s1">'       + UCS4: Fortran UCS4 Hex: char(int(''z1f600'',kind=ucs4)                 '</span><span class="p">,&amp;</span>
-<span class="s1">'       + CODEX: int(''z1f600'')                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'+ Special spacer names                                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'       + space,comma,colon,semicolon,nil,null                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'+ Unknown names                                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'       + if a name other than one of the above is specified of the form         '</span><span class="p">,&amp;</span>
-<span class="s1">'         "&lt;STRING&gt;" it will be interpreted as a new seperator assumed to        '</span><span class="p">,&amp;</span>
-<span class="s1">'         be encoded using keywords as displayed by --show_keys. This allows     '</span><span class="p">,&amp;</span>
-<span class="s1">'         circumventing the issues with defining a separator with an allowed     '</span><span class="p">,&amp;</span>
-<span class="s1">'         seperator or unprintable character that the command line parser        '</span><span class="p">,&amp;</span>
-<span class="s1">'         would interpret as a seperator for the list of styles or an            '</span><span class="p">,&amp;</span>
-<span class="s1">'         unprintable or multi-byte character.                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'+ Others for reference (not supported)                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'    + Normalization Forms:                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'      The same character might be represented as a single code point            '</span><span class="p">,&amp;</span>
-<span class="s1">'      (e.g., ñ U+00F1) or via normalization forms (NFC, NFD) which             '</span><span class="p">,&amp;</span>
-<span class="s1">'      break it into a base letter (n) and a combining mark (~).                 '</span><span class="p">,&amp;</span>
-<span class="s1">'    + UTF-16: 2-byte or 4-byte (surrogate pair) sequences.                      '</span><span class="p">,&amp;</span>
-<span class="s1">'    + UTF-32: Fixed 4-byte representation.                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'    + UTF-8: 1–4 byte sequences, often seen as 0x byte values                 '</span><span class="p">,&amp;</span>
-<span class="s1">'      (e.g., 0xD0A4).                                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'EXAMPLE                                                                         '</span><span class="p">,&amp;</span>
-<span class="s1">'  Sample runs:                                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   # find any lines with non-ASCII-7 characters (default behavior)              '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -W The_Crow_and_the_Fox.utf8                                             '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'       1 [“The Crow and the Fox” by Jean de la Fontaine]                    '</span><span class="p">,&amp;</span>
-<span class="s1">'         [\u201CThe Crow and the Fox\u201D by Jean de la Fontaine]              '</span><span class="p">,&amp;</span>
-<span class="s1">'       5 [   Maître Corbeau, sur un arbre perché,]                            '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Ma\xEEtre Corbeau, sur un arbre perch\xE9,]                        '</span><span class="p">,&amp;</span>
-<span class="s1">'       7 [   Maître Renard, par l’odeur alléché,]                          '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Ma\xEEtre Renard, par l\u2019odeur all\xE9ch\xE9,]                 '</span><span class="p">,&amp;</span>
-<span class="s1">'       8 [   Lui tint à peu près ce langage :]                                '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Lui tint \xE0 peu pr\xE8s ce langage :]                            '</span><span class="p">,&amp;</span>
-<span class="s1">'       9 [   «Hé ! bonjour, Monsieur du Corbeau.]                             '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   \xABH\xE9 ! bonjour, Monsieur du Corbeau.]                         '</span><span class="p">,&amp;</span>
-<span class="s1">'      10 [   Que vous êtes joli ! que vous me semblez beau !]                  '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Que vous \xEAtes joli ! que vous me semblez beau !]                '</span><span class="p">,&amp;</span>
-<span class="s1">'      12 [   Se rapporte à votre plumage,]                                     '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Se rapporte \xE0 votre plumage,]                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'      13 [   Vous êtes le Phénix des hôtes de ces bois.»]                   '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Vous \xEAtes le Ph\xE9nix des h\xF4tes de ces bois.\xBB]           '</span><span class="p">,&amp;</span>
-<span class="s1">'      17 [   Le Renard s’en saisit, et dit : «Mon bon Monsieur,]             '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Le Renard s\u2019en saisit, et dit : \xABMon bon Monsieur,]        '</span><span class="p">,&amp;</span>
-<span class="s1">'      19 [   Vit aux dépens de celui qui l’écoute :]                        '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Vit aux d\xE9pens de celui qui l\u2019\xE9coute :]                 '</span><span class="p">,&amp;</span>
-<span class="s1">'      20 [   Cette leçon vaut bien un fromage, sans doute.»]                  '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Cette le\xE7on vaut bien un fromage, sans doute.\xBB]              '</span><span class="p">,&amp;</span>
-<span class="s1">'      22 [   Jura, mais un peu tard, qu’on ne l’y prendrait plus.]          '</span><span class="p">,&amp;</span>
-<span class="s1">'         [   Jura, mais un peu tard, qu\u2019on ne l\u2019y prendrait plus.]    '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   # convert text containing HTML entities                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -t ''c=&amp;pi;&amp;times;d'' --nohtml                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'   c=π×d                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   # list all alphanumeric HTML entities                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --entitites                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   # convert a file with wide characters to C-style escape codes                '</span><span class="p">,&amp;</span>
-<span class="s1">'   # (that can be used with M_unicode module and Fortran or C code).            '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --toescape proverb.txt &gt;proverb.esc                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   cat proverb.esc                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   &gt;\u4E03\u8EE2\u3073\u516B\u8D77\u304D\u3002                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   &gt;\u8EE2\u3093\u3067\u3082\u307E\u305F\u7ACB\u3061\u4E0A\u304C                '</span><span class="p">,&amp;</span>
-<span class="s1">'   \u308B\u3002                                                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   &gt;\u304F\u3058\u3051\u305A\u306B\u524D\u3092\u5411\u3044\u3066                '</span><span class="p">,&amp;</span>
-<span class="s1">'   \u6B69\u3044\u3066\u3044\u3053\u3046\u3002                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   and back again:                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --noescape proverb.esc                                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'   七転び八起き。                                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   転んでもまた立ち上がる。                                         '</span><span class="p">,&amp;</span>
-<span class="s1">'   くじけずに前を向いて歩いていこう。                          '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --box bold &lt;&lt;\end_of_data                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   #################################                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'   # Warning: proceed with caution #                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'   #################################                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'   end_of_data                                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'  Sample output:                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓'</span><span class="p">,&amp;</span>
-<span class="s1">'   ┃ Warning: proceed with caution ┃                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛'</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -t "Warning. Warning Will Robinson!" --border double                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓'</span><span class="p">,&amp;</span>
-<span class="s1">'   ┃Warning. Warning Will Robinson!┃                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛'</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # listing a section of Unicode : box characters                                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'   # The majority of Unicode box-drawing characters are in the Box                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'   # Drawing block, which runs from decimal code points 9472 to 9599,                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   # corresponding to hexadecimal U+2500 to U+257F.                                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -S 9472 -F 9599                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # convert HTML entities to utf-8                                                                   '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -t ''&amp;#128512; &amp;#128516; &amp;#128525; &amp;#128151;'' -H                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   😀 😄 😍 💗                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # display codes for basic Greek alphabet                                                           '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --start 880 --finish 1023                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # test current font                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --start 32 --finish 1114111 --style utf8                                                       '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # German mneumonics                                                                                '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -t ''&lt;raquo&gt;&lt;ae oe ue ss Ae Oe Ue Ss&gt;&lt;laquo&gt;'' --nokeys                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -t ''&lt;raquo&gt;&lt;ae oe ue ss Ae Oe Ue Ss&gt;&lt;laquo&gt;'' --nokeys --keys_mode plain                      '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # Show information about a codepoint                                                               '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -S U+A5                                                                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -S 40                                                                                          '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # Clear screen and home cursor using ANSI terminal escape sequence                                 '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -nNt ''\e[H\e[2J\e[3J''                                                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -nkt ''&lt;esc lbrack H esc lbrack two J esc lbrack three J&gt;''                                    '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -nkt ''&lt; 27 91 72 27 91 50 74 27 91 51 74 &gt;''                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -nkt ''&lt;clear&gt;''                                                                               '</span><span class="p">,&amp;</span>
-<span class="s1">'   # turn xterm-compatible terminal background color green                                            '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni -nNt ''\e]11;green\a''                                                                         '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   # encode stdin                                                                                     '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --style comma,codepoint                                                                        '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --tohtml # convert non-ASCII-7 characters to HTML entities                                     '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --style htmlx # convert _all_ characters to HTML entities                                      '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --toescape # convert non-ASCII-7 characters to C-style escape codes                            '</span><span class="p">,&amp;</span>
-<span class="s1">'   uni --style codepoint,''&lt;comma&gt;'' --noadvance # convert file to codepoints                         '</span><span class="p">,&amp;</span>
-<span class="s1">'SEE ALSO                                                                                              '</span><span class="p">,&amp;</span>
-<span class="s1">'   dos2unix(1)/unix2dos(1), iconv(1)                                                                  '</span><span class="p">,&amp;</span>
-<span class="s1">'                                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="toescape"   label="toescape" order=10 description="if a character is not printable ASCII-7 convert to  C-style escape'</span><span class="p">,&amp;</span>
+<span class="s1">'   --toescape,E  convert non-ASCII-7 characters to C-style escape sequences                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="tohtml"   label="tohtml" order=20 description="if a character is not printable ASCII-7 convert to  HTML entities"    '</span><span class="p">,&amp;</span>
+<span class="s1">'   --tohtml,h    convert non-printable and non-ASCII-7 characters to the                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'                 HTML format &amp;#NNNNN;.                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="code"   label="code" order=30 description="Write as Fortran code using BOZ strings"                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   --code,C STYLE  write as Fortran code using KIND=ISO_10646                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   DECODE ENCODINGS TO UTF-8                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="noescape"   label="noescape" order=40 description="convert \ strings to UTF-8"                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'   --noescape,N  convert C-style escape sequences to UTF8 encoded data                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="nohtml"   label="nohtml" order=50 description="convert &amp;NAME; HTML entities to UTF-8"                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --nohtml,H    expand text containing HTML character entities of the                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                 form &amp;NAME; and &amp;#NNNNN; to UTF-8                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="nokeys"   label="nokeys" order=60 description="expand &lt;NAME&gt; strings to UTF-8"                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'   --nokeys,K    expand text containing text between "&lt;" and "&gt;" using the                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'                 keyword dictionary                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="keys_mode" label="keys_mode" order=70 choices="default,plain,raw" description="mode for processing &lt;...&gt; keys"       '</span><span class="p">,&amp;</span>
+<span class="s1">'   --keys_mode MODE  The optional mode for keyword output may be                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                     "default", "plain" or "raw",                                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   CONVERSIONS                                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="lcase" label="lcase" order=80 description="convert to uppercase"                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'   --lcase,L     convert uppercase to lowercase                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="ucase" label="ucase" order=90 description="convert to  lowecase"                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'   --ucase,U     convert lowercase to uppercase                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="reverse" label="reverse" order=100 description="reverse glyphs on a line"                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   --reverse,R   reverse the glyphs on a line                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   IDENTIFY AND QUANTIFY INPUT                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="findwide" label="findwide" order=110 description="find lines with wide characters"                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'   --findwide,W  identify and write lines not composed entirely of ASCII-7.                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'                 Only lines containing non-ASCII-7 characters are printed;                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'                 once as-is and once with non-ASCII-7 characters expanded                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'                 to C-like escape sequences with a line number.                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                 If no parameters are specified this is the default.                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="nowide" label="nowide" order=120 description="try to replace wide characters with ASCII=7 equivalents"               '</span><span class="p">,&amp;</span>
+<span class="s1">'   --nowide,w    make reasonable conversions from UTF-8 to ASCII-7 in an                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'                 attempt to make the file ASCII-7. Characters not                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'                 substituted are converted to HTML decimal syntax                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="length" label="length" order=130 description="show lengths in bytes and glyphs"                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'   --length,L    prefix lines with line number, glyph and byte count                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                 of input line.                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'   FORMATTING                                                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="box" label="box" order= 140 choices="light,bold,double" description="convert adjoining # characters to box characters'</span><span class="p">,&amp;</span>
+<span class="s1">'   --box,B STYLE box style choice from set {"light","bold","double"}.                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                 Causes pound character to be used to construct boxes                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                 using box characters.                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                 Input characters are assumed to be monospaced.                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="border" label="border" order=150 choices="light,bold,double" description="draw enclosing border with specified styl  '</span><span class="p">,&amp;</span>
+<span class="s1">'   --border,b STYLE  place box around text, choosing box style from set                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'                     {"light","bold","double"}.  Input characters are                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                     assumed to be monospaced.                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   Note when --box and/or --border are present only basic and input                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'   source options are applied. Other options are ignored.                                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   INPUT                                                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="unnamed"  label="FILENAMES" type="file" order=160 description="name(s) of files to read"                             '</span><span class="p">,&amp;</span>
+<span class="s1">'   FILENAMES     name(s) of files to read input from. Defaults to stdin                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --text,t "STRING"  strings on the command that would be treated as                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                      filenames are treated as text instead.                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="noadvance" label="noadvance" type="file" order=170 description="turn off line advance on output"                     '</span><span class="p">,&amp;</span>
+<span class="s1">'   OUTPUT                                                                                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --noadvance,n  turn off line advance on output. Typically used with                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                  the --text and --noescape options to write terminal                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                  escape sequences.                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   INFORMATION                                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="start" label="start" order=180 description="starting codepoint of list of characters"                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --start,S    starting codepoint to generate a list of glyphs from.                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                If specified other options are ignored except --finish                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                and --style.                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                Integer values may be of the form NNNN, bNNNN, oNNNN,                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                zFFFF, u+FFFF for decimal, binary, octal, hexadecimal                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                and an alternate hexadecimal form, as well as NN#MMMMM                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                where NN is a base from 2 to 36 in decimal and MMMMM is                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'                a value in the specified base.                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="finish" label="finish" order=190 description="ending codepoint of list of characters"                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --finish,F   ending codepoint to generate a list of glyphs from.                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                1 114 111, is the highest value that can be represented                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'                using a single or a pair of 16-bit code units in the                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                UTF-16 encoding.                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                If specified other options are ignored except --start                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                and --style.                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="style" label="style" order=190 description="style(s) to print codepoints from --start to N --finish M"               '</span><span class="p">,&amp;</span>
+<span class="s1">'   --style,s    Styles to print range specified by --start and --finish                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'                with. Default is "decimal,utf8,b,o,z".                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                See the following section "STYLES" for descriptions of                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                the various styles.                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                Multiple names separated by commas are allowed.                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                If "test" is specified the glyphs of the specified values                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'                are streamed to output separated by a space.                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="entitites" label="entitites" order=190 description="display table of HTML entities and stop"                         '</span><span class="p">,&amp;</span>
+<span class="s1">'   --entities,e  display table of HTML character entities and stop.                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                 Other parameters are ignored.                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="show" label="show" order=200 description="dump dictionary of keys for &lt;...&gt; substitutions"                           '</span><span class="p">,&amp;</span>
+<span class="s1">'   --show_keys   Dump the current dictionary of keys for the --nokeys                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                 mode. All ASCII-7 characters and HTML entities are defined.                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="sample" label="sample" order=210 description="display a sample of input for uni(1) and stop"                         '</span><span class="p">,&amp;</span>
+<span class="s1">'   --sample,x    display sample input file and stop.                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                 Other parameters are ignored.                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   STANDARD                                                                                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="verbose" label="verbose" order=220 description="turn on verbose mode"                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   --verbose,V   display additional output                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="help" label="help" order=230 description="display command help and exit"                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'   --help,h      display this help and exit                                                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="usage" label="usage" order=240 description="display table of command arguments and exit"                             '</span><span class="p">,&amp;</span>
+<span class="s1">'   --usage,u     display state of command options and exit                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'.help arg="version" label="version" order=250 description="display version of code and exit"                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'   --version,v   output version information and exit                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'STYLES                                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'Unicode codepoints are primarily written in hexadecimal, often prefixed                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'with "U+" followed by four to six digits (e.g., U+0041, U+1F600). They                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'represent abstract characters (not glyphs!) across 17 planes, with                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'the Basic Multilingual Plane (BMP) covering most modern text. They are                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'encoded in storage as UTF-8, UTF-16, or UTF-32.                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'The available style names for the --style switch, based on common                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'ways to represent Unicode Codepoints:                                                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'+ decimal,d,codepoint                                                                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'    + the codepoint value in decimal                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'+ binary,b                                                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'    + binary value with a "b" prefix                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'+ octal,o                                                                                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'    + octal value with a "o" prefix                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'+ hexadecimal,z                                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'    + hexadecimal value with a "z" prefix                                                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'+ hex                                                                                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'    + hexadecimal value of codepoint                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'+ utf8,letter,l                                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'    + The Unicode codepoint value encoded as UTF-8 data                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'+ standard,u                                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'    + The standard format is U+ followed by the hexadecimal value.                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'          Examples: U+0041 (letter ''A''), U+1F600 (😀 emoji).                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'+ c,j,htmld,htmlx,ucs4,codex                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'    + Programming Escapes:                                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'       + C: Python/C++/Java: \u0041 (4-digit format) or \U0001F600 (8-digit                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'          format).                                                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'       + J: JavaScript: \u{1F600} (ES6+).                                                                                       '</span><span class="p">,&amp;</span>
+<span class="s1">'       + HTMLD,HTMLD: CSS/HTML forms \0041 or &amp;#x1F600;.                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'       + UCS4: Fortran UCS4 Hex: char(int(''z1f600'',kind=ucs4)                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'       + CODEX: int(''z1f600'')                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'+ Special spacer names                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'       + space,comma,colon,semicolon,nil,null                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'+ Unknown names                                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'       + if a name other than one of the above is specified of the form                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'         "&lt;STRING&gt;" it will be interpreted as a new seperator assumed to                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'         be encoded using keywords as displayed by --show_keys. This allows                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'         circumventing the issues with defining a separator with an allowed                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'         seperator or unprintable character that the command line parser                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'         would interpret as a seperator for the list of styles or an                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'         unprintable or multi-byte character.                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'+ Others for reference (not supported)                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'    + Normalization Forms:                                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'      The same character might be represented as a single code point                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'      (e.g., ñ U+00F1) or via normalization forms (NFC, NFD) which                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'      break it into a base letter (n) and a combining mark (~).                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'    + UTF-16: 2-byte or 4-byte (surrogate pair) sequences.                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'    + UTF-32: Fixed 4-byte representation.                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'    + UTF-8: 1–4 byte sequences, often seen as 0x byte values                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'      (e.g., 0xD0A4).                                                                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'EXAMPLE                                                                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'  Sample runs:                                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # find any lines with non-ASCII-7 characters (default behavior)                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -W The_Crow_and_the_Fox.utf8                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'       1 [“The Crow and the Fox” by Jean de la Fontaine]                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'         [\u201CThe Crow and the Fox\u201D by Jean de la Fontaine]                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'       5 [   Maître Corbeau, sur un arbre perché,]                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Ma\xEEtre Corbeau, sur un arbre perch\xE9,]                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'       7 [   Maître Renard, par l’odeur alléché,]                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Ma\xEEtre Renard, par l\u2019odeur all\xE9ch\xE9,]                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'       8 [   Lui tint à peu près ce langage :]                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Lui tint \xE0 peu pr\xE8s ce langage :]                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'       9 [   «Hé ! bonjour, Monsieur du Corbeau.]                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   \xABH\xE9 ! bonjour, Monsieur du Corbeau.]                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'      10 [   Que vous êtes joli ! que vous me semblez beau !]                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Que vous \xEAtes joli ! que vous me semblez beau !]                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'      12 [   Se rapporte à votre plumage,]                                                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Se rapporte \xE0 votre plumage,]                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'      13 [   Vous êtes le Phénix des hôtes de ces bois.»]                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Vous \xEAtes le Ph\xE9nix des h\xF4tes de ces bois.\xBB]                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'      17 [   Le Renard s’en saisit, et dit : «Mon bon Monsieur,]                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Le Renard s\u2019en saisit, et dit : \xABMon bon Monsieur,]                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'      19 [   Vit aux dépens de celui qui l’écoute :]                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Vit aux d\xE9pens de celui qui l\u2019\xE9coute :]                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'      20 [   Cette leçon vaut bien un fromage, sans doute.»]                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Cette le\xE7on vaut bien un fromage, sans doute.\xBB]                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'      22 [   Jura, mais un peu tard, qu’on ne l’y prendrait plus.]                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'         [   Jura, mais un peu tard, qu\u2019on ne l\u2019y prendrait plus.]                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # convert text containing HTML entities                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -t ''c=&amp;pi;&amp;times;d'' --nohtml                                                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'   c=π×d                                                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # list all alphanumeric HTML entities                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --entitites                                                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # convert a file with wide characters to C-style escape codes                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # (that can be used with M_unicode module and Fortran or C code).                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --toescape proverb.txt &gt;proverb.esc                                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'   cat proverb.esc                                                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   &gt;\u4E03\u8EE2\u3073\u516B\u8D77\u304D\u3002                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   &gt;\u8EE2\u3093\u3067\u3082\u307E\u305F\u7ACB\u3061\u4E0A\u304C                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   \u308B\u3002                                                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'   &gt;\u304F\u3058\u3051\u305A\u306B\u524D\u3092\u5411\u3044\u3066                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   \u6B69\u3044\u3066\u3044\u3053\u3046\u3002                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   and back again:                                                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --noescape proverb.esc                                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'   七転び八起き。                                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   転んでもまた立ち上がる。                                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'   くじけずに前を向いて歩いていこう。                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --box bold &lt;&lt;\end_of_data                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   #################################                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   # Warning: proceed with caution #                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   #################################                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   end_of_data                                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'  Sample output:                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                          '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┃ Warning: proceed with caution ┃                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -t "Warning. Warning Will Robinson!" --border double                                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                          '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┃Warning. Warning Will Robinson!┃                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # listing a section of Unicode : box characters                                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   # The majority of Unicode box-drawing characters are in the Box                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   # Drawing block, which runs from decimal code points 9472 to 9599,                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'   # corresponding to hexadecimal U+2500 to U+257F.                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -S 9472 -F 9599                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # convert HTML entities to utf-8                                                                                             '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -t ''&amp;#128512; &amp;#128516; &amp;#128525; &amp;#128151;'' -H                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   😀 😄 😍 💗                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # display codes for basic Greek alphabet                                                                                     '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --start 880 --finish 1023                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # test current font                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --start 32 --finish 1114111 --style utf8                                                                                 '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # German mneumonics                                                                                                          '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -t ''&lt;raquo&gt;&lt;ae oe ue ss Ae Oe Ue Ss&gt;&lt;laquo&gt;'' --nokeys                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -t ''&lt;raquo&gt;&lt;ae oe ue ss Ae Oe Ue Ss&gt;&lt;laquo&gt;'' --nokeys --keys_mode plain                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # Show information about a codepoint                                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -S U+A5                                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -S 40                                                                                                                    '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # Clear screen and home cursor using ANSI terminal escape sequence                                                           '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -nNt ''\e[H\e[2J\e[3J''                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -nkt ''&lt;esc lbrack H esc lbrack two J esc lbrack three J&gt;''                                                              '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -nkt ''&lt; 27 91 72 27 91 50 74 27 91 51 74 &gt;''                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -nkt ''&lt;clear&gt;''                                                                                                         '</span><span class="p">,&amp;</span>
+<span class="s1">'   # turn xterm-compatible terminal background color green                                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni -nNt ''\e]11;green\a''                                                                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   # encode stdin                                                                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --style comma,codepoint                                                                                                  '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --tohtml # convert non-ASCII-7 characters to HTML entities                                                               '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --style htmlx # convert _all_ characters to HTML entities                                                                '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --toescape # convert non-ASCII-7 characters to C-style escape codes                                                      '</span><span class="p">,&amp;</span>
+<span class="s1">'   uni --style codepoint,''&lt;comma&gt;'' --noadvance # convert file to codepoints                                                   '</span><span class="p">,&amp;</span>
+<span class="s1">'SEE ALSO                                                                                                                        '</span><span class="p">,&amp;</span>
+<span class="s1">'   dos2unix(1)/unix2dos(1), iconv(1)                                                                                            '</span><span class="p">,&amp;</span>
+<span class="s1">'                                                                                                                                '</span><span class="p">,&amp;</span>
 <span class="s1">''</span><span class="p">]</span>
 <span class="n">version_text</span><span class="o">=</span><span class="p">[</span><span class="w"> </span><span class="kt">CHARACTER</span><span class="p">(</span><span class="nb">LEN</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="p">&amp;</span>
 <span class="s1">'@(#)PROGRAM:     uni(1)               &gt;'</span><span class="p">,&amp;</span>
@@ -817,7 +857,7 @@
             <p class="text-end">
               Documentation generated by
               <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
- on 2026-12-01 13:43 +0000             </p>
+ on 2026-12-20 14:34 +0000             </p>
           </div>
         </div>
         <br>

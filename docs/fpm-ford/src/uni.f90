@@ -9,7 +9,7 @@ use M_unicode, only : add_backslash, remove_backslash=>escape, replace
 use M_unicode, only : isascii, slurp, repeat, pound_to_box, add_border
 use M_unicode, only : ut => unicode_type, assignment(=), ch=>character
 use M_unicode, only : operator(==), operator(//)
-use M_CLI2,    only : set_mode, set_args, get_args, sget, sgets, specified, files=>unnamed
+use M_TUI2,    only : set_mode, set_args, get_args, sget, sgets, specified, files=>unnamed
 implicit none
 integer                      :: i, j, icode, ulen, alen, iostat, lun, linenum, knd
 integer,allocatable          :: ints(:)
@@ -1783,6 +1783,19 @@ character(len=:),allocatable :: help_text(:), version_text(:)
 integer                      :: startrange, endrange
 integer                      :: i
 type(ut)                     :: ustr
+!.help arg="verbose" label="(Boolean)" order=10 description="Toggle T/F with Space, Enter, or mouse click"
+!.help arg="count"   label="(Scalar Number)" order=20 description="Press [ Pad ] to open the scientific calculator"
+!.help arg="coords"  label="(Numeric Array)" order=30 description="Comma-separated numbers; [ Pad ] opens keyboard editor"
+!.help arg="mode"    label="(Dropdown Choices)" order=40 choices="fast,balanced,accurate" description="Press Enter/Space or click to open dropdown list"
+!.help arg="title"   label="(String)" order=50 description="string; [ Pad ] opens full virtual keyboard"
+!.help arg="infile"  label="(type=file)" type="file" order=60 description="Press [ Pad ] to launch interactive file browser"
+!.help arg="outdir"  label="(type=dir)" type="dir" order=70 description="Press [ Pad ] to launch directory-only browser"
+!.help arg="start_date" label="(type=date)" type="date" order=80 description="Press [ Pad ] to open YYYY-MM-DD calendar picker"
+!.help arg="timestamp" label="(type=datetime)" type="datetime" order=90 description="Press [ Pad ] to open YYYY-MM-DDTHH:MM:SS date-time picker"
+!.help arg="token"     label="(secret=T)" secret=T order=100 description="Masked input field; excluded from top command preview"
+!.help arg="build_tag" label="(readonly=T)" readonly=T order=110 description="Locked informational field (cannot be edited)"
+!.help arg="internal"  hide=T
+!.help arg="unnamed" label="(unnamed)" type="file" order=120 description="Positional arguments collected into bash unnamed=(...) array"
 help_text=[ CHARACTER(LEN=128) :: &
 'NAME                                                                            ',&
 '   uni(1f) - [CONVERSION] identify and convert and format Unicode-related text  ',&
@@ -1860,276 +1873,303 @@ help_text=[ CHARACTER(LEN=128) :: &
 'OPTIONS                                                                         ',&
 '                                                                                ',&
 '   ENCODE UTF-8                                                                 ',&
-'   --toescape,E  convert non-ASCII-7 characters to C-style escape sequences     ',&
-'   --tohtml,h    convert non-printable and non-ASCII-7 characters to the        ',&
-'                 HTML format &#NNNNN;.                                          ',&
-'   --code,C STYLE  write as Fortran code using KIND=ISO_10646                   ',&
-'                                                                                ',&
-'   DECODE ENCODINGS TO UTF-8                                                    ',&
-'   --noescape,N  convert C-style escape sequences to UTF8 encoded data          ',&
-'   --nohtml,H    expand text containing HTML character entities of the          ',&
-'                 form &NAME; and &#NNNNN; to UTF-8                              ',&
-'   --nokeys,K    expand text containing text between "<" and ">" using the      ',&
-'                 keyword dictionary                                             ',&
-'   --keys_mode MODE  The optional mode for keyword output may be                ',&
-'                     "default", "plain" or "raw",                               ',&
-'                                                                                ',&
-'   CONVERSIONS                                                                  ',&
-'   --lcase,L     convert uppercase to lowercase                                 ',&
-'   --ucase,U     convert lowercase to uppercase                                 ',&
-'                                                                                ',&
-'   --reverse,R   reverse the glyphs on a line                                   ',&
-'                                                                                ',&
-'   IDENTIFY AND QUANTIFY INPUT                                                  ',&
-'   --findwide,W  identify and write lines not composed entirely of ASCII-7.     ',&
-'                 Only lines containing non-ASCII-7 characters are printed;      ',&
-'                 once as-is and once with non-ASCII-7 characters expanded       ',&
-'                 to C-like escape sequences with a line number.                 ',&
-'                                                                                ',&
-'                 If no parameters are specified this is the default.            ',&
-'                                                                                ',&
-'   --nowide,w    make reasonable conversions from UTF-8 to ASCII-7 in an        ',&
-'                 attempt to make the file ASCII-7. Characters not               ',&
-'                 substituted are converted to HTML decimal syntax               ',&
-'                                                                                ',&
-'   --length,L    prefix lines with line number, glyph and byte count            ',&
-'                 of input line.                                                 ',&
-'   FORMATTING                                                                   ',&
-'   --box,B STYLE box style choice from set {"light","bold","double"}.           ',&
-'                 Causes pound character to be used to construct boxes           ',&
-'                 using box characters.                                          ',&
-'                                                                                ',&
-'                 Input characters are assumed to be monospaced.                 ',&
-'                                                                                ',&
-'   --border,b STYLE  place box around text, choosing box style from set         ',&
-'                     {"light","bold","double"}.  Input characters are           ',&
-'                     assumed to be monospaced.                                  ',&
-'                                                                                ',&
-'   Note when --box and/or --border are present only basic and input             ',&
-'   source options are applied. Other options are ignored.                       ',&
-'                                                                                ',&
-'   INPUT                                                                        ',&
-'                                                                                ',&
-'   FILENAMES     name(s) of files to read input from. Defaults to stdin         ',&
-'                                                                                ',&
-'   --text,t "STRING"  strings on the command that would be treated as           ',&
-'                      filenames are treated as text instead.                    ',&
-'                                                                                ',&
-'   OUTPUT                                                                       ',&
-'                                                                                ',&
-'   --noadvance,n  turn off line advance on output. Typically used with          ',&
-'                  the --text and --noescape options to write terminal           ',&
-'                  escape sequences.                                             ',&
-'                                                                                ',&
-'   INFORMATION                                                                  ',&
-'   --start,S    starting codepoint to generate a list of glyphs from.           ',&
-'                If specified other options are ignored except --finish          ',&
-'                and --style.                                                    ',&
-'                                                                                ',&
-'                Integer values may be of the form NNNN, bNNNN, oNNNN,           ',&
-'                zFFFF, u+FFFF for decimal, binary, octal, hexadecimal           ',&
-'                and an alternate hexadecimal form, as well as NN#MMMMM          ',&
-'                where NN is a base from 2 to 36 in decimal and MMMMM is         ',&
-'                a value in the specified base.                                  ',&
-'                                                                                ',&
-'   --finish,F   ending codepoint to generate a list of glyphs from.             ',&
-'                1 114 111, is the highest value that can be represented         ',&
-'                using a single or a pair of 16-bit code units in the            ',&
-'                UTF-16 encoding.                                                ',&
-'                                                                                ',&
-'                If specified other options are ignored except --start           ',&
-'                and --style.                                                    ',&
-'                                                                                ',&
-'   --style,s    Styles to print range specified by --start and --finish         ',&
-'                with. Default is "decimal,utf8,b,o,z".                          ',&
-'                                                                                ',&
-'                See the following section "STYLES" for descriptions of          ',&
-'                the various styles.                                             ',&
-'                                                                                ',&
-'                Multiple names separated by commas are allowed.                 ',&
-'                                                                                ',&
-'                If "test" is specified the glyphs of the specified values       ',&
-'                are streamed to output separated by a space.                    ',&
-'                                                                                ',&
-'   --entities,e  display table of HTML character entities and stop.             ',&
-'                 Other parameters are ignored.                                  ',&
-'   --show_keys   Dump the current dictionary of keys for the --nokeys           ',&
-'                 mode. All ASCII-7 characters and HTML entities are defined.    ',&
-'   --sample,x    display sample input file and stop.                            ',&
-'                 Other parameters are ignored.                                  ',&
-'   STANDARD                                                                     ',&
-'   --verbose,V   display additional output                                      ',&
-'   --help,h      display this help and exit                                     ',&
-'   --usage,u     display state of command options and exit                      ',&
-'   --version,v   output version information and exit                            ',&
-'                                                                                ',&
-'STYLES                                                                          ',&
-'                                                                                ',&
-'Unicode codepoints are primarily written in hexadecimal, often prefixed         ',&
-'with "U+" followed by four to six digits (e.g., U+0041, U+1F600). They          ',&
-'represent abstract characters (not glyphs!) across 17 planes, with              ',&
-'the Basic Multilingual Plane (BMP) covering most modern text. They are          ',&
-'encoded in storage as UTF-8, UTF-16, or UTF-32.                                 ',&
-'                                                                                ',&
-'The available style names for the --style switch, based on common               ',&
-'ways to represent Unicode Codepoints:                                           ',&
-'                                                                                ',&
-'+ decimal,d,codepoint                                                           ',&
-'    + the codepoint value in decimal                                            ',&
-'+ binary,b                                                                      ',&
-'    + binary value with a "b" prefix                                            ',&
-'+ octal,o                                                                       ',&
-'    + octal value with a "o" prefix                                             ',&
-'+ hexadecimal,z                                                                 ',&
-'    + hexadecimal value with a "z" prefix                                       ',&
-'+ hex                                                                           ',&
-'    + hexadecimal value of codepoint                                            ',&
-'+ utf8,letter,l                                                                 ',&
-'    + The Unicode codepoint value encoded as UTF-8 data                         ',&
-'+ standard,u                                                                    ',&
-'    + The standard format is U+ followed by the hexadecimal value.              ',&
-'          Examples: U+0041 (letter ''A''), U+1F600 (😀 emoji).                ',&
-'+ c,j,htmld,htmlx,ucs4,codex                                                    ',&
-'    + Programming Escapes:                                                      ',&
-'       + C: Python/C++/Java: \u0041 (4-digit format) or \U0001F600 (8-digit     ',&
-'          format).                                                              ',&
-'       + J: JavaScript: \u{1F600} (ES6+).                                       ',&
-'       + HTMLD,HTMLD: CSS/HTML forms \0041 or &#x1F600;.                        ',&
-'       + UCS4: Fortran UCS4 Hex: char(int(''z1f600'',kind=ucs4)                 ',&
-'       + CODEX: int(''z1f600'')                                                 ',&
-'+ Special spacer names                                                          ',&
-'       + space,comma,colon,semicolon,nil,null                                   ',&
-'+ Unknown names                                                                 ',&
-'       + if a name other than one of the above is specified of the form         ',&
-'         "<STRING>" it will be interpreted as a new seperator assumed to        ',&
-'         be encoded using keywords as displayed by --show_keys. This allows     ',&
-'         circumventing the issues with defining a separator with an allowed     ',&
-'         seperator or unprintable character that the command line parser        ',&
-'         would interpret as a seperator for the list of styles or an            ',&
-'         unprintable or multi-byte character.                                   ',&
-'+ Others for reference (not supported)                                          ',&
-'    + Normalization Forms:                                                      ',&
-'      The same character might be represented as a single code point            ',&
-'      (e.g., ñ U+00F1) or via normalization forms (NFC, NFD) which             ',&
-'      break it into a base letter (n) and a combining mark (~).                 ',&
-'    + UTF-16: 2-byte or 4-byte (surrogate pair) sequences.                      ',&
-'    + UTF-32: Fixed 4-byte representation.                                      ',&
-'    + UTF-8: 1–4 byte sequences, often seen as 0x byte values                 ',&
-'      (e.g., 0xD0A4).                                                           ',&
-'                                                                                ',&
-'EXAMPLE                                                                         ',&
-'  Sample runs:                                                                  ',&
-'                                                                                ',&
-'   # find any lines with non-ASCII-7 characters (default behavior)              ',&
-'   uni -W The_Crow_and_the_Fox.utf8                                             ',&
-'                                                                                ',&
-'       1 [“The Crow and the Fox” by Jean de la Fontaine]                    ',&
-'         [\u201CThe Crow and the Fox\u201D by Jean de la Fontaine]              ',&
-'       5 [   Maître Corbeau, sur un arbre perché,]                            ',&
-'         [   Ma\xEEtre Corbeau, sur un arbre perch\xE9,]                        ',&
-'       7 [   Maître Renard, par l’odeur alléché,]                          ',&
-'         [   Ma\xEEtre Renard, par l\u2019odeur all\xE9ch\xE9,]                 ',&
-'       8 [   Lui tint à peu près ce langage :]                                ',&
-'         [   Lui tint \xE0 peu pr\xE8s ce langage :]                            ',&
-'       9 [   «Hé ! bonjour, Monsieur du Corbeau.]                             ',&
-'         [   \xABH\xE9 ! bonjour, Monsieur du Corbeau.]                         ',&
-'      10 [   Que vous êtes joli ! que vous me semblez beau !]                  ',&
-'         [   Que vous \xEAtes joli ! que vous me semblez beau !]                ',&
-'      12 [   Se rapporte à votre plumage,]                                     ',&
-'         [   Se rapporte \xE0 votre plumage,]                                   ',&
-'      13 [   Vous êtes le Phénix des hôtes de ces bois.»]                   ',&
-'         [   Vous \xEAtes le Ph\xE9nix des h\xF4tes de ces bois.\xBB]           ',&
-'      17 [   Le Renard s’en saisit, et dit : «Mon bon Monsieur,]             ',&
-'         [   Le Renard s\u2019en saisit, et dit : \xABMon bon Monsieur,]        ',&
-'      19 [   Vit aux dépens de celui qui l’écoute :]                        ',&
-'         [   Vit aux d\xE9pens de celui qui l\u2019\xE9coute :]                 ',&
-'      20 [   Cette leçon vaut bien un fromage, sans doute.»]                  ',&
-'         [   Cette le\xE7on vaut bien un fromage, sans doute.\xBB]              ',&
-'      22 [   Jura, mais un peu tard, qu’on ne l’y prendrait plus.]          ',&
-'         [   Jura, mais un peu tard, qu\u2019on ne l\u2019y prendrait plus.]    ',&
-'                                                                                ',&
-'   # convert text containing HTML entities                                      ',&
-'   uni -t ''c=&pi;&times;d'' --nohtml                                           ',&
-'   c=π×d                                                                      ',&
-'                                                                                ',&
-'   # list all alphanumeric HTML entities                                        ',&
-'   uni --entitites                                                              ',&
-'                                                                                ',&
-'   # convert a file with wide characters to C-style escape codes                ',&
-'   # (that can be used with M_unicode module and Fortran or C code).            ',&
-'   uni --toescape proverb.txt >proverb.esc                                      ',&
-'   cat proverb.esc                                                              ',&
-'   >\u4E03\u8EE2\u3073\u516B\u8D77\u304D\u3002                                  ',&
-'   >\u8EE2\u3093\u3067\u3082\u307E\u305F\u7ACB\u3061\u4E0A\u304C                ',&
-'   \u308B\u3002                                                                 ',&
-'   >\u304F\u3058\u3051\u305A\u306B\u524D\u3092\u5411\u3044\u3066                ',&
-'   \u6B69\u3044\u3066\u3044\u3053\u3046\u3002                                   ',&
-'                                                                                ',&
-'   and back again:                                                              ',&
-'   uni --noescape proverb.esc                                                   ',&
-'   七転び八起き。                                                        ',&
-'   転んでもまた立ち上がる。                                         ',&
-'   くじけずに前を向いて歩いていこう。                          ',&
-'                                                                                ',&
-'   uni --box bold <<\end_of_data                                                ',&
-'   #################################                                            ',&
-'   # Warning: proceed with caution #                                            ',&
-'   #################################                                            ',&
-'   end_of_data                                                                  ',&
-'                                                                                ',&
-'  Sample output:                                                                ',&
-'                                                                                ',&
-'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓',&
-'   ┃ Warning: proceed with caution ┃                                                              ',&
-'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛',&
-'                                                                                                      ',&
-'   uni -t "Warning. Warning Will Robinson!" --border double                                           ',&
-'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓',&
-'   ┃Warning. Warning Will Robinson!┃                                                              ',&
-'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛',&
-'                                                                                                      ',&
-'   # listing a section of Unicode : box characters                                                    ',&
-'   # The majority of Unicode box-drawing characters are in the Box                                    ',&
-'   # Drawing block, which runs from decimal code points 9472 to 9599,                                 ',&
-'   # corresponding to hexadecimal U+2500 to U+257F.                                                   ',&
-'                                                                                                      ',&
-'   uni -S 9472 -F 9599                                                                                ',&
-'                                                                                                      ',&
-'   # convert HTML entities to utf-8                                                                   ',&
-'   uni -t ''&#128512; &#128516; &#128525; &#128151;'' -H                                              ',&
-'   😀 😄 😍 💗                                                                                ',&
-'                                                                                                      ',&
-'   # display codes for basic Greek alphabet                                                           ',&
-'   uni --start 880 --finish 1023                                                                      ',&
-'                                                                                                      ',&
-'   # test current font                                                                                ',&
-'   uni --start 32 --finish 1114111 --style utf8                                                       ',&
-'                                                                                                      ',&
-'   # German mneumonics                                                                                ',&
-'   uni -t ''<raquo><ae oe ue ss Ae Oe Ue Ss><laquo>'' --nokeys                                        ',&
-'   uni -t ''<raquo><ae oe ue ss Ae Oe Ue Ss><laquo>'' --nokeys --keys_mode plain                      ',&
-'                                                                                                      ',&
-'   # Show information about a codepoint                                                               ',&
-'   uni -S U+A5                                                                                        ',&
-'   uni -S 40                                                                                          ',&
-'                                                                                                      ',&
-'   # Clear screen and home cursor using ANSI terminal escape sequence                                 ',&
-'   uni -nNt ''\e[H\e[2J\e[3J''                                                                        ',&
-'   uni -nkt ''<esc lbrack H esc lbrack two J esc lbrack three J>''                                    ',&
-'   uni -nkt ''< 27 91 72 27 91 50 74 27 91 51 74 >''                                                  ',&
-'   uni -nkt ''<clear>''                                                                               ',&
-'   # turn xterm-compatible terminal background color green                                            ',&
-'   uni -nNt ''\e]11;green\a''                                                                         ',&
-'                                                                                                      ',&
-'   # encode stdin                                                                                     ',&
-'   uni --style comma,codepoint                                                                        ',&
-'   uni --tohtml # convert non-ASCII-7 characters to HTML entities                                     ',&
-'   uni --style htmlx # convert _all_ characters to HTML entities                                      ',&
-'   uni --toescape # convert non-ASCII-7 characters to C-style escape codes                            ',&
-'   uni --style codepoint,''<comma>'' --noadvance # convert file to codepoints                         ',&
-'SEE ALSO                                                                                              ',&
-'   dos2unix(1)/unix2dos(1), iconv(1)                                                                  ',&
-'                                                                                                      ',&
+'.help arg="toescape"   label="toescape" order=10 description="if a character is not printable ASCII-7 convert to  C-style escape',&
+'   --toescape,E  convert non-ASCII-7 characters to C-style escape sequences                                                     ',&
+'.help arg="tohtml"   label="tohtml" order=20 description="if a character is not printable ASCII-7 convert to  HTML entities"    ',&
+'   --tohtml,h    convert non-printable and non-ASCII-7 characters to the                                                        ',&
+'                 HTML format &#NNNNN;.                                                                                          ',&
+'.help arg="code"   label="code" order=30 description="Write as Fortran code using BOZ strings"                                  ',&
+'   --code,C STYLE  write as Fortran code using KIND=ISO_10646                                                                   ',&
+'                                                                                                                                ',&
+'   DECODE ENCODINGS TO UTF-8                                                                                                    ',&
+'.help arg="noescape"   label="noescape" order=40 description="convert \ strings to UTF-8"                                       ',&
+'   --noescape,N  convert C-style escape sequences to UTF8 encoded data                                                          ',&
+'.help arg="nohtml"   label="nohtml" order=50 description="convert &NAME; HTML entities to UTF-8"                                ',&
+'   --nohtml,H    expand text containing HTML character entities of the                                                          ',&
+'                 form &NAME; and &#NNNNN; to UTF-8                                                                              ',&
+'.help arg="nokeys"   label="nokeys" order=60 description="expand <NAME> strings to UTF-8"                                       ',&
+'   --nokeys,K    expand text containing text between "<" and ">" using the                                                      ',&
+'                 keyword dictionary                                                                                             ',&
+'.help arg="keys_mode" label="keys_mode" order=70 choices="default,plain,raw" description="mode for processing <...> keys"       ',&
+'   --keys_mode MODE  The optional mode for keyword output may be                                                                ',&
+'                     "default", "plain" or "raw",                                                                               ',&
+'                                                                                                                                ',&
+'   CONVERSIONS                                                                                                                  ',&
+'.help arg="lcase" label="lcase" order=80 description="convert to uppercase"                                                     ',&
+'   --lcase,L     convert uppercase to lowercase                                                                                 ',&
+'.help arg="ucase" label="ucase" order=90 description="convert to  lowecase"                                                     ',&
+'   --ucase,U     convert lowercase to uppercase                                                                                 ',&
+'                                                                                                                                ',&
+'.help arg="reverse" label="reverse" order=100 description="reverse glyphs on a line"                                            ',&
+'   --reverse,R   reverse the glyphs on a line                                                                                   ',&
+'                                                                                                                                ',&
+'   IDENTIFY AND QUANTIFY INPUT                                                                                                  ',&
+'.help arg="findwide" label="findwide" order=110 description="find lines with wide characters"                                   ',&
+'   --findwide,W  identify and write lines not composed entirely of ASCII-7.                                                     ',&
+'                 Only lines containing non-ASCII-7 characters are printed;                                                      ',&
+'                 once as-is and once with non-ASCII-7 characters expanded                                                       ',&
+'                 to C-like escape sequences with a line number.                                                                 ',&
+'                                                                                                                                ',&
+'                 If no parameters are specified this is the default.                                                            ',&
+'                                                                                                                                ',&
+'.help arg="nowide" label="nowide" order=120 description="try to replace wide characters with ASCII=7 equivalents"               ',&
+'   --nowide,w    make reasonable conversions from UTF-8 to ASCII-7 in an                                                        ',&
+'                 attempt to make the file ASCII-7. Characters not                                                               ',&
+'                 substituted are converted to HTML decimal syntax                                                               ',&
+'                                                                                                                                ',&
+'.help arg="length" label="length" order=130 description="show lengths in bytes and glyphs"                                      ',&
+'   --length,L    prefix lines with line number, glyph and byte count                                                            ',&
+'                 of input line.                                                                                                 ',&
+'   FORMATTING                                                                                                                   ',&
+'.help arg="box" label="box" order= 140 choices="light,bold,double" description="convert adjoining # characters to box characters',&
+'   --box,B STYLE box style choice from set {"light","bold","double"}.                                                           ',&
+'                 Causes pound character to be used to construct boxes                                                           ',&
+'                 using box characters.                                                                                          ',&
+'                                                                                                                                ',&
+'                 Input characters are assumed to be monospaced.                                                                 ',&
+'                                                                                                                                ',&
+'.help arg="border" label="border" order=150 choices="light,bold,double" description="draw enclosing border with specified styl  ',&
+'   --border,b STYLE  place box around text, choosing box style from set                                                         ',&
+'                     {"light","bold","double"}.  Input characters are                                                           ',&
+'                     assumed to be monospaced.                                                                                  ',&
+'                                                                                                                                ',&
+'   Note when --box and/or --border are present only basic and input                                                             ',&
+'   source options are applied. Other options are ignored.                                                                       ',&
+'                                                                                                                                ',&
+'   INPUT                                                                                                                        ',&
+'                                                                                                                                ',&
+'.help arg="unnamed"  label="FILENAMES" type="file" order=160 description="name(s) of files to read"                             ',&
+'   FILENAMES     name(s) of files to read input from. Defaults to stdin                                                         ',&
+'                                                                                                                                ',&
+'   --text,t "STRING"  strings on the command that would be treated as                                                           ',&
+'                      filenames are treated as text instead.                                                                    ',&
+'                                                                                                                                ',&
+'.help arg="noadvance" label="noadvance" type="file" order=170 description="turn off line advance on output"                     ',&
+'   OUTPUT                                                                                                                       ',&
+'                                                                                                                                ',&
+'   --noadvance,n  turn off line advance on output. Typically used with                                                          ',&
+'                  the --text and --noescape options to write terminal                                                           ',&
+'                  escape sequences.                                                                                             ',&
+'                                                                                                                                ',&
+'   INFORMATION                                                                                                                  ',&
+'.help arg="start" label="start" order=180 description="starting codepoint of list of characters"                                ',&
+'   --start,S    starting codepoint to generate a list of glyphs from.                                                           ',&
+'                If specified other options are ignored except --finish                                                          ',&
+'                and --style.                                                                                                    ',&
+'                                                                                                                                ',&
+'                Integer values may be of the form NNNN, bNNNN, oNNNN,                                                           ',&
+'                zFFFF, u+FFFF for decimal, binary, octal, hexadecimal                                                           ',&
+'                and an alternate hexadecimal form, as well as NN#MMMMM                                                          ',&
+'                where NN is a base from 2 to 36 in decimal and MMMMM is                                                         ',&
+'                a value in the specified base.                                                                                  ',&
+'                                                                                                                                ',&
+'.help arg="finish" label="finish" order=190 description="ending codepoint of list of characters"                                ',&
+'   --finish,F   ending codepoint to generate a list of glyphs from.                                                             ',&
+'                1 114 111, is the highest value that can be represented                                                         ',&
+'                using a single or a pair of 16-bit code units in the                                                            ',&
+'                UTF-16 encoding.                                                                                                ',&
+'                                                                                                                                ',&
+'                If specified other options are ignored except --start                                                           ',&
+'                and --style.                                                                                                    ',&
+'                                                                                                                                ',&
+'.help arg="style" label="style" order=190 description="style(s) to print codepoints from --start to N --finish M"               ',&
+'   --style,s    Styles to print range specified by --start and --finish                                                         ',&
+'                with. Default is "decimal,utf8,b,o,z".                                                                          ',&
+'                                                                                                                                ',&
+'                See the following section "STYLES" for descriptions of                                                          ',&
+'                the various styles.                                                                                             ',&
+'                                                                                                                                ',&
+'                Multiple names separated by commas are allowed.                                                                 ',&
+'                                                                                                                                ',&
+'                If "test" is specified the glyphs of the specified values                                                       ',&
+'                are streamed to output separated by a space.                                                                    ',&
+'                                                                                                                                ',&
+'.help arg="entitites" label="entitites" order=190 description="display table of HTML entities and stop"                         ',&
+'   --entities,e  display table of HTML character entities and stop.                                                             ',&
+'                 Other parameters are ignored.                                                                                  ',&
+'.help arg="show" label="show" order=200 description="dump dictionary of keys for <...> substitutions"                           ',&
+'   --show_keys   Dump the current dictionary of keys for the --nokeys                                                           ',&
+'                 mode. All ASCII-7 characters and HTML entities are defined.                                                    ',&
+'.help arg="sample" label="sample" order=210 description="display a sample of input for uni(1) and stop"                         ',&
+'   --sample,x    display sample input file and stop.                                                                            ',&
+'                 Other parameters are ignored.                                                                                  ',&
+'   STANDARD                                                                                                                     ',&
+'.help arg="verbose" label="verbose" order=220 description="turn on verbose mode"                                                ',&
+'   --verbose,V   display additional output                                                                                      ',&
+'.help arg="help" label="help" order=230 description="display command help and exit"                                             ',&
+'   --help,h      display this help and exit                                                                                     ',&
+'.help arg="usage" label="usage" order=240 description="display table of command arguments and exit"                             ',&
+'   --usage,u     display state of command options and exit                                                                      ',&
+'.help arg="version" label="version" order=250 description="display version of code and exit"                                    ',&
+'   --version,v   output version information and exit                                                                            ',&
+'                                                                                                                                ',&
+'STYLES                                                                                                                          ',&
+'                                                                                                                                ',&
+'Unicode codepoints are primarily written in hexadecimal, often prefixed                                                         ',&
+'with "U+" followed by four to six digits (e.g., U+0041, U+1F600). They                                                          ',&
+'represent abstract characters (not glyphs!) across 17 planes, with                                                              ',&
+'the Basic Multilingual Plane (BMP) covering most modern text. They are                                                          ',&
+'encoded in storage as UTF-8, UTF-16, or UTF-32.                                                                                 ',&
+'                                                                                                                                ',&
+'The available style names for the --style switch, based on common                                                               ',&
+'ways to represent Unicode Codepoints:                                                                                           ',&
+'                                                                                                                                ',&
+'+ decimal,d,codepoint                                                                                                           ',&
+'    + the codepoint value in decimal                                                                                            ',&
+'+ binary,b                                                                                                                      ',&
+'    + binary value with a "b" prefix                                                                                            ',&
+'+ octal,o                                                                                                                       ',&
+'    + octal value with a "o" prefix                                                                                             ',&
+'+ hexadecimal,z                                                                                                                 ',&
+'    + hexadecimal value with a "z" prefix                                                                                       ',&
+'+ hex                                                                                                                           ',&
+'    + hexadecimal value of codepoint                                                                                            ',&
+'+ utf8,letter,l                                                                                                                 ',&
+'    + The Unicode codepoint value encoded as UTF-8 data                                                                         ',&
+'+ standard,u                                                                                                                    ',&
+'    + The standard format is U+ followed by the hexadecimal value.                                                              ',&
+'          Examples: U+0041 (letter ''A''), U+1F600 (😀 emoji).                                                                ',&
+'+ c,j,htmld,htmlx,ucs4,codex                                                                                                    ',&
+'    + Programming Escapes:                                                                                                      ',&
+'       + C: Python/C++/Java: \u0041 (4-digit format) or \U0001F600 (8-digit                                                     ',&
+'          format).                                                                                                              ',&
+'       + J: JavaScript: \u{1F600} (ES6+).                                                                                       ',&
+'       + HTMLD,HTMLD: CSS/HTML forms \0041 or &#x1F600;.                                                                        ',&
+'       + UCS4: Fortran UCS4 Hex: char(int(''z1f600'',kind=ucs4)                                                                 ',&
+'       + CODEX: int(''z1f600'')                                                                                                 ',&
+'+ Special spacer names                                                                                                          ',&
+'       + space,comma,colon,semicolon,nil,null                                                                                   ',&
+'+ Unknown names                                                                                                                 ',&
+'       + if a name other than one of the above is specified of the form                                                         ',&
+'         "<STRING>" it will be interpreted as a new seperator assumed to                                                        ',&
+'         be encoded using keywords as displayed by --show_keys. This allows                                                     ',&
+'         circumventing the issues with defining a separator with an allowed                                                     ',&
+'         seperator or unprintable character that the command line parser                                                        ',&
+'         would interpret as a seperator for the list of styles or an                                                            ',&
+'         unprintable or multi-byte character.                                                                                   ',&
+'+ Others for reference (not supported)                                                                                          ',&
+'    + Normalization Forms:                                                                                                      ',&
+'      The same character might be represented as a single code point                                                            ',&
+'      (e.g., ñ U+00F1) or via normalization forms (NFC, NFD) which                                                             ',&
+'      break it into a base letter (n) and a combining mark (~).                                                                 ',&
+'    + UTF-16: 2-byte or 4-byte (surrogate pair) sequences.                                                                      ',&
+'    + UTF-32: Fixed 4-byte representation.                                                                                      ',&
+'    + UTF-8: 1–4 byte sequences, often seen as 0x byte values                                                                 ',&
+'      (e.g., 0xD0A4).                                                                                                           ',&
+'                                                                                                                                ',&
+'EXAMPLE                                                                                                                         ',&
+'  Sample runs:                                                                                                                  ',&
+'                                                                                                                                ',&
+'   # find any lines with non-ASCII-7 characters (default behavior)                                                              ',&
+'   uni -W The_Crow_and_the_Fox.utf8                                                                                             ',&
+'                                                                                                                                ',&
+'       1 [“The Crow and the Fox” by Jean de la Fontaine]                                                                    ',&
+'         [\u201CThe Crow and the Fox\u201D by Jean de la Fontaine]                                                              ',&
+'       5 [   Maître Corbeau, sur un arbre perché,]                                                                            ',&
+'         [   Ma\xEEtre Corbeau, sur un arbre perch\xE9,]                                                                        ',&
+'       7 [   Maître Renard, par l’odeur alléché,]                                                                          ',&
+'         [   Ma\xEEtre Renard, par l\u2019odeur all\xE9ch\xE9,]                                                                 ',&
+'       8 [   Lui tint à peu près ce langage :]                                                                                ',&
+'         [   Lui tint \xE0 peu pr\xE8s ce langage :]                                                                            ',&
+'       9 [   «Hé ! bonjour, Monsieur du Corbeau.]                                                                             ',&
+'         [   \xABH\xE9 ! bonjour, Monsieur du Corbeau.]                                                                         ',&
+'      10 [   Que vous êtes joli ! que vous me semblez beau !]                                                                  ',&
+'         [   Que vous \xEAtes joli ! que vous me semblez beau !]                                                                ',&
+'      12 [   Se rapporte à votre plumage,]                                                                                     ',&
+'         [   Se rapporte \xE0 votre plumage,]                                                                                   ',&
+'      13 [   Vous êtes le Phénix des hôtes de ces bois.»]                                                                   ',&
+'         [   Vous \xEAtes le Ph\xE9nix des h\xF4tes de ces bois.\xBB]                                                           ',&
+'      17 [   Le Renard s’en saisit, et dit : «Mon bon Monsieur,]                                                             ',&
+'         [   Le Renard s\u2019en saisit, et dit : \xABMon bon Monsieur,]                                                        ',&
+'      19 [   Vit aux dépens de celui qui l’écoute :]                                                                        ',&
+'         [   Vit aux d\xE9pens de celui qui l\u2019\xE9coute :]                                                                 ',&
+'      20 [   Cette leçon vaut bien un fromage, sans doute.»]                                                                  ',&
+'         [   Cette le\xE7on vaut bien un fromage, sans doute.\xBB]                                                              ',&
+'      22 [   Jura, mais un peu tard, qu’on ne l’y prendrait plus.]                                                          ',&
+'         [   Jura, mais un peu tard, qu\u2019on ne l\u2019y prendrait plus.]                                                    ',&
+'                                                                                                                                ',&
+'   # convert text containing HTML entities                                                                                      ',&
+'   uni -t ''c=&pi;&times;d'' --nohtml                                                                                           ',&
+'   c=π×d                                                                                                                      ',&
+'                                                                                                                                ',&
+'   # list all alphanumeric HTML entities                                                                                        ',&
+'   uni --entitites                                                                                                              ',&
+'                                                                                                                                ',&
+'   # convert a file with wide characters to C-style escape codes                                                                ',&
+'   # (that can be used with M_unicode module and Fortran or C code).                                                            ',&
+'   uni --toescape proverb.txt >proverb.esc                                                                                      ',&
+'   cat proverb.esc                                                                                                              ',&
+'   >\u4E03\u8EE2\u3073\u516B\u8D77\u304D\u3002                                                                                  ',&
+'   >\u8EE2\u3093\u3067\u3082\u307E\u305F\u7ACB\u3061\u4E0A\u304C                                                                ',&
+'   \u308B\u3002                                                                                                                 ',&
+'   >\u304F\u3058\u3051\u305A\u306B\u524D\u3092\u5411\u3044\u3066                                                                ',&
+'   \u6B69\u3044\u3066\u3044\u3053\u3046\u3002                                                                                   ',&
+'                                                                                                                                ',&
+'   and back again:                                                                                                              ',&
+'   uni --noescape proverb.esc                                                                                                   ',&
+'   七転び八起き。                                                                                                        ',&
+'   転んでもまた立ち上がる。                                                                                         ',&
+'   くじけずに前を向いて歩いていこう。                                                                          ',&
+'                                                                                                                                ',&
+'   uni --box bold <<\end_of_data                                                                                                ',&
+'   #################################                                                                                            ',&
+'   # Warning: proceed with caution #                                                                                            ',&
+'   #################################                                                                                            ',&
+'   end_of_data                                                                                                                  ',&
+'                                                                                                                                ',&
+'  Sample output:                                                                                                                ',&
+'                                                                                                                                ',&
+'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                          ',&
+'   ┃ Warning: proceed with caution ┃                                                                                        ',&
+'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                          ',&
+'                                                                                                                                ',&
+'   uni -t "Warning. Warning Will Robinson!" --border double                                                                     ',&
+'   ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓                          ',&
+'   ┃Warning. Warning Will Robinson!┃                                                                                        ',&
+'   ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛                          ',&
+'                                                                                                                                ',&
+'   # listing a section of Unicode : box characters                                                                              ',&
+'   # The majority of Unicode box-drawing characters are in the Box                                                              ',&
+'   # Drawing block, which runs from decimal code points 9472 to 9599,                                                           ',&
+'   # corresponding to hexadecimal U+2500 to U+257F.                                                                             ',&
+'                                                                                                                                ',&
+'   uni -S 9472 -F 9599                                                                                                          ',&
+'                                                                                                                                ',&
+'   # convert HTML entities to utf-8                                                                                             ',&
+'   uni -t ''&#128512; &#128516; &#128525; &#128151;'' -H                                                                        ',&
+'   😀 😄 😍 💗                                                                                                          ',&
+'                                                                                                                                ',&
+'   # display codes for basic Greek alphabet                                                                                     ',&
+'   uni --start 880 --finish 1023                                                                                                ',&
+'                                                                                                                                ',&
+'   # test current font                                                                                                          ',&
+'   uni --start 32 --finish 1114111 --style utf8                                                                                 ',&
+'                                                                                                                                ',&
+'   # German mneumonics                                                                                                          ',&
+'   uni -t ''<raquo><ae oe ue ss Ae Oe Ue Ss><laquo>'' --nokeys                                                                  ',&
+'   uni -t ''<raquo><ae oe ue ss Ae Oe Ue Ss><laquo>'' --nokeys --keys_mode plain                                                ',&
+'                                                                                                                                ',&
+'   # Show information about a codepoint                                                                                         ',&
+'   uni -S U+A5                                                                                                                  ',&
+'   uni -S 40                                                                                                                    ',&
+'                                                                                                                                ',&
+'   # Clear screen and home cursor using ANSI terminal escape sequence                                                           ',&
+'   uni -nNt ''\e[H\e[2J\e[3J''                                                                                                  ',&
+'   uni -nkt ''<esc lbrack H esc lbrack two J esc lbrack three J>''                                                              ',&
+'   uni -nkt ''< 27 91 72 27 91 50 74 27 91 51 74 >''                                                                            ',&
+'   uni -nkt ''<clear>''                                                                                                         ',&
+'   # turn xterm-compatible terminal background color green                                                                      ',&
+'   uni -nNt ''\e]11;green\a''                                                                                                   ',&
+'                                                                                                                                ',&
+'   # encode stdin                                                                                                               ',&
+'   uni --style comma,codepoint                                                                                                  ',&
+'   uni --tohtml # convert non-ASCII-7 characters to HTML entities                                                               ',&
+'   uni --style htmlx # convert _all_ characters to HTML entities                                                                ',&
+'   uni --toescape # convert non-ASCII-7 characters to C-style escape codes                                                      ',&
+'   uni --style codepoint,''<comma>'' --noadvance # convert file to codepoints                                                   ',&
+'SEE ALSO                                                                                                                        ',&
+'   dos2unix(1)/unix2dos(1), iconv(1)                                                                                            ',&
+'                                                                                                                                ',&
 '']
 version_text=[ CHARACTER(LEN=128) :: &
 '@(#)PROGRAM:     uni(1)               >',&
