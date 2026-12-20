@@ -43,11 +43,11 @@ DESCRIPTION
  integer error flag (ierr).
 
 OPTIONS
-     chars  input string to read numeric value from
+     str  input string to read numeric value from
 
 RETURNS
-     valu   DOUBLEPRECISION numeric value returned.
-     ierr   error flag (0 == no error)
+     val   DOUBLEPRECISION numeric value returned.
+     ierr  error flag (0 == no error)
  
   KEY FEATURES OF THIS IMPLEMENTATION
  
@@ -68,7 +68,7 @@ RETURNS
     directly, To maintain this feature the first and last non-space
     character indices are located directly on the input, avoiding dynamic
     heap allocation. The intent is to keeps the procedure completely
-    side-effect-free and reasonably fast while providing input valication.
+    side-effect-free and reasonably fast while providing input validation.
 
     Pure procedures are required for optimal performance or even appearance
     iin do concurrent loops, OpenMP simd/target regions, or directly on
@@ -81,7 +81,7 @@ RETURNS
   o overflow protection uses Fortran intrinsic inquiry functions (huge(),
     maxexponent(), and minexponent()) rather than hardcoded magic numbers.
  
-    overflow is guarded agains in in three places:
+    overflow is guarded against in three places:
 
      1. The Exponent Integer (exp_val):  Prevents integer overflow
      if a malicious or malformed string has a massive exponent like
@@ -91,7 +91,7 @@ RETURNS
      before the exponent is even applied (e.g., a 400-digit string with
      no e marker).
 
-     e. The Final Scaled Result (val):  Checks the combined order of
+     3. The Final Scaled Result (val):  Checks the combined order of
      magnitude against maxexponent(val) before raising 10.0 to a power
      that would produce Infinity or trigger a floating-point exception.
  

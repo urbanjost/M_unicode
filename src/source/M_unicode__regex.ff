@@ -300,7 +300,7 @@ Sample program
       print '(A)', 'Swapped: ' // ctou(out)
    end program demo_M_unicode__regex
 
-ONTRIBUTORS
+CONTRIBUTORS
 
  Developed with coding and debugging assistance from Gemini (Google).
 
